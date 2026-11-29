@@ -1,5 +1,5 @@
 {
-  "actualizadoEl": "2026-11-28T23:04:04-03:00",
+  "actualizadoEl": "2026-11-29T04:26:58-03:00",
   "poceados": {
     "quini6": {
       "nombre": "Quini 6",
@@ -289,80 +289,80 @@
       ],
       "cantidadBolillas": 6,
       "ultimo": {
-        "sorteo": 3938,
-        "fecha": "2026-11-25",
+        "sorteo": 3939,
+        "fecha": "2026-11-28",
         "modalidades": [
           {
             "nombre": "Tradicional",
             "bolillas": [
-              6,
+              0,
               7,
-              13,
               21,
-              28,
-              30
+              23,
+              42,
+              45
             ],
             "premios": [
               {
                 "aciertos": "6 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 4.828.656.489,00",
+                "pozo": "$ 4.878.300.293,00",
                 "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "5 aciertos",
-                "ganadores": 20,
-                "pozo": "$ 801.832,00",
-                "premioIndividual": "$ 801.832,00"
+                "ganadores": 4,
+                "pozo": "$ 5.432.382,00",
+                "premioIndividual": "$ 5.432.382,00"
               },
               {
                 "aciertos": "4 aciertos",
-                "ganadores": 689,
-                "pozo": "$ 4.655,00",
-                "premioIndividual": "$ 4.655,00"
+                "ganadores": 246,
+                "pozo": "$ 17.666,00",
+                "premioIndividual": "$ 17.666,00"
               }
             ]
           },
           {
             "nombre": "Match",
             "bolillas": [
-              2,
-              3,
-              4,
-              11,
-              12,
-              20
+              0,
+              16,
+              22,
+              23,
+              33,
+              39
             ],
             "premios": [
               {
                 "aciertos": "6 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 2.696.557.115,00",
+                "pozo": "$ 2.746.200.919,00",
                 "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "5 aciertos",
-                "ganadores": 10,
-                "pozo": "$ 1.603.663,00",
-                "premioIndividual": "$ 1.603.663,00"
+                "ganadores": 8,
+                "pozo": "$ 2.716.191,00",
+                "premioIndividual": "$ 2.716.191,00"
               },
               {
                 "aciertos": "4 aciertos",
-                "ganadores": 701,
-                "pozo": "$ 4.575,00",
-                "premioIndividual": "$ 4.575,00"
+                "ganadores": 291,
+                "pozo": "$ 14.934,00",
+                "premioIndividual": "$ 14.934,00"
               }
             ]
           },
           {
             "nombre": "Desquite",
             "bolillas": [
-              0,
-              4,
-              7,
+              2,
+              5,
               11,
-              33,
-              43
+              36,
+              39,
+              40
             ],
             "premios": [
               {
@@ -376,32 +376,144 @@
           {
             "nombre": "Sale o Sale",
             "bolillas": [
-              0,
+              5,
               9,
-              14,
-              28,
-              29,
-              44
+              10,
+              22,
+              40,
+              45
             ],
             "premios": [
               {
                 "aciertos": "6 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 41.306.481,00",
+                "pozo": "$ 55.970.001,00",
                 "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "5 aciertos",
-                "ganadores": 2,
-                "pozo": "$ 20.653.241,00",
-                "premioIndividual": "$ 20.653.241,00"
+                "ganadores": 3,
+                "pozo": "$ 18.656.667,00",
+                "premioIndividual": "$ 18.656.667,00"
               }
             ]
           }
-        ],
-        "numeroPlus": 0
+        ]
       },
       "historico": [
+        {
+          "sorteo": 3938,
+          "fecha": "2026-11-25",
+          "modalidades": [
+            {
+              "nombre": "Tradicional",
+              "bolillas": [
+                6,
+                7,
+                13,
+                21,
+                28,
+                30
+              ],
+              "premios": [
+                {
+                  "aciertos": "6 aciertos",
+                  "ganadores": "Vacante",
+                  "pozo": "$ 4.828.656.489,00",
+                  "premioIndividual": "Vacante"
+                },
+                {
+                  "aciertos": "5 aciertos",
+                  "ganadores": 20,
+                  "pozo": "$ 801.832,00",
+                  "premioIndividual": "$ 801.832,00"
+                },
+                {
+                  "aciertos": "4 aciertos",
+                  "ganadores": 689,
+                  "pozo": "$ 4.655,00",
+                  "premioIndividual": "$ 4.655,00"
+                }
+              ]
+            },
+            {
+              "nombre": "Match",
+              "bolillas": [
+                2,
+                3,
+                4,
+                11,
+                12,
+                20
+              ],
+              "premios": [
+                {
+                  "aciertos": "6 aciertos",
+                  "ganadores": "Vacante",
+                  "pozo": "$ 2.696.557.115,00",
+                  "premioIndividual": "Vacante"
+                },
+                {
+                  "aciertos": "5 aciertos",
+                  "ganadores": 10,
+                  "pozo": "$ 1.603.663,00",
+                  "premioIndividual": "$ 1.603.663,00"
+                },
+                {
+                  "aciertos": "4 aciertos",
+                  "ganadores": 701,
+                  "pozo": "$ 4.575,00",
+                  "premioIndividual": "$ 4.575,00"
+                }
+              ]
+            },
+            {
+              "nombre": "Desquite",
+              "bolillas": [
+                0,
+                4,
+                7,
+                11,
+                33,
+                43
+              ],
+              "premios": [
+                {
+                  "aciertos": "6 aciertos",
+                  "ganadores": "Vacante",
+                  "pozo": "$ 100.000.000,00",
+                  "premioIndividual": "Vacante"
+                }
+              ]
+            },
+            {
+              "nombre": "Sale o Sale",
+              "bolillas": [
+                0,
+                9,
+                14,
+                28,
+                29,
+                44
+              ],
+              "premios": [
+                {
+                  "aciertos": "6 aciertos",
+                  "ganadores": "Vacante",
+                  "pozo": "$ 41.306.481,00",
+                  "premioIndividual": "Vacante"
+                },
+                {
+                  "aciertos": "5 aciertos",
+                  "ganadores": 2,
+                  "pozo": "$ 20.653.241,00",
+                  "premioIndividual": "$ 20.653.241,00"
+                }
+              ]
+            }
+          ],
+          "numeroPlus": 0
+        },
         {
           "sorteo": 3937,
           "fecha": "2026-11-21",
@@ -829,42 +941,79 @@
       ],
       "cantidadBolillas": 5,
       "ultimo": {
-        "sorteo": 1471,
-        "fecha": "2026-11-21",
+        "sorteo": 1472,
+        "fecha": "2026-11-28",
         "modalidades": [
           {
             "nombre": "Sorteo Tradicional (00 al 36)",
             "bolillas": [
-              3,
+              2,
+              4,
+              5,
               8,
-              12,
-              18,
-              33
+              28
             ],
             "premios": [
               {
                 "aciertos": "5 aciertos",
-                "ganadores": 1,
+                "ganadores": "Vacante",
                 "pozo": "$ 35.000.000,00",
-                "premioIndividual": "$ 35.000.000,00"
+                "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "4 aciertos",
-                "ganadores": 21,
-                "pozo": "$ 4.328.639,91",
-                "premioIndividual": "$ 206.125,71"
+                "ganadores": 5,
+                "pozo": "$ 828.846,00",
+                "premioIndividual": "$ 828.846,00"
               },
               {
                 "aciertos": "3 aciertos",
-                "ganadores": 841,
-                "pozo": "$ 841.000,00",
+                "ganadores": 248,
+                "pozo": "$ 1.000,00",
                 "premioIndividual": "$ 1.000,00"
               }
             ]
           }
         ]
       },
-      "historico": []
+      "historico": [
+        {
+          "sorteo": 1471,
+          "fecha": "2026-11-21",
+          "modalidades": [
+            {
+              "nombre": "Sorteo Tradicional (00 al 36)",
+              "bolillas": [
+                3,
+                8,
+                12,
+                18,
+                33
+              ],
+              "premios": [
+                {
+                  "aciertos": "5 aciertos",
+                  "ganadores": 1,
+                  "pozo": "$ 35.000.000,00",
+                  "premioIndividual": "$ 35.000.000,00"
+                },
+                {
+                  "aciertos": "4 aciertos",
+                  "ganadores": 21,
+                  "pozo": "$ 4.328.639,91",
+                  "premioIndividual": "$ 206.125,71"
+                },
+                {
+                  "aciertos": "3 aciertos",
+                  "ganadores": 841,
+                  "pozo": "$ 841.000,00",
+                  "premioIndividual": "$ 1.000,00"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     "laPoceada": {
       "nombre": "La Poceada de la Ciudad",
@@ -4802,6 +4951,33 @@
               "6779",
               "2129",
               "0703"
+            ]
+          },
+          "turista": {
+            "nombre": "Turista",
+            "hora": "22:15",
+            "sorteo": 0,
+            "extracto": [
+              "3251",
+              "6218",
+              "0923",
+              "2751",
+              "4817",
+              "1696",
+              "0221",
+              "4797",
+              "5085",
+              "8816",
+              "7428",
+              "0221",
+              "5682",
+              "4403",
+              "5175",
+              "3798",
+              "6845",
+              "3230",
+              "8914",
+              "4389"
             ]
           }
         }
