@@ -1,98 +1,98 @@
 {
-  "actualizadoEl": "2026-12-02T18:34:12-03:00",
+  "actualizadoEl": "2026-12-03T12:52:05-03:00",
   "poceados": {
     "quini6": {
       "nombre": "Quini 6",
       "fuente": "Lotería de Santa Fe",
       "fuenteUrl": "https://www.loteriasantafe.gov.ar/quini-6-2/",
       "estadoFuente": "ok",
-      "pozoProximo": "$ 8.600.000.000",
+      "pozoProximo": "$ 10.200.000.000",
       "rango": [
         0,
         45
       ],
       "cantidadBolillas": 6,
       "ultimo": {
-        "sorteo": 3429,
-        "fecha": "2026-11-25",
+        "sorteo": 3431,
+        "fecha": "2026-12-02",
         "modalidades": [
           {
             "nombre": "Tradicional Primer Sorteo",
             "bolillas": [
               7,
-              10,
-              16,
-              34,
-              38,
+              9,
+              11,
+              20,
+              21,
               39
             ],
             "premios": [
               {
                 "aciertos": "6 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 1.458.955.663,20",
+                "pozo": "$ 2.063.279.307,60",
                 "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "5 aciertos",
-                "ganadores": 6,
-                "pozo": "$ 6.612.576,00",
-                "premioIndividual": "$ 6.612.576,00"
+                "ganadores": 40,
+                "pozo": "$ 1.044.717,30",
+                "premioIndividual": "$ 1.044.717,30"
               },
               {
                 "aciertos": "4 aciertos",
-                "ganadores": 596,
-                "pozo": "$ 19.970,87",
-                "premioIndividual": "$ 19.970,87"
+                "ganadores": 2114,
+                "pozo": "$ 5.930,28",
+                "premioIndividual": "$ 5.930,28"
               }
             ]
           },
           {
             "nombre": "La Segunda del Quini",
             "bolillas": [
-              1,
               9,
-              25,
-              32,
-              40,
+              17,
+              27,
+              30,
+              43,
               45
             ],
             "premios": [
               {
                 "aciertos": "6 aciertos",
-                "ganadores": 1,
+                "ganadores": "Vacante",
                 "pozo": "$ 1.100.000.000,00",
-                "premioIndividual": "$ 1.100.000.000,00"
+                "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "5 aciertos",
-                "ganadores": 41,
-                "pozo": "$ 967.694,05",
-                "premioIndividual": "$ 967.694,05"
+                "ganadores": 15,
+                "pozo": "$ 2.785.912,80",
+                "premioIndividual": "$ 2.785.912,80"
               },
               {
                 "aciertos": "4 aciertos",
-                "ganadores": 1185,
-                "pozo": "$ 10.044,42",
-                "premioIndividual": "$ 10.044,42"
+                "ganadores": 1009,
+                "pozo": "$ 12.424,78",
+                "premioIndividual": "$ 12.424,78"
               }
             ]
           },
           {
             "nombre": "Revancha",
             "bolillas": [
-              3,
-              6,
-              7,
-              10,
-              36,
-              37
+              14,
+              20,
+              28,
+              35,
+              40,
+              45
             ],
             "premios": [
               {
                 "aciertos": "6 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 4.123.453.651,20",
+                "pozo": "$ 5.158.285.329,60",
                 "premioIndividual": "Vacante"
               }
             ]
@@ -100,31 +100,143 @@
           {
             "nombre": "Siempre Sale",
             "bolillas": [
-              21,
-              24,
-              25,
-              32,
-              33,
-              43
+              3,
+              22,
+              39,
+              40,
+              41,
+              44
             ],
             "premios": [
               {
                 "aciertos": "6 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 355.958.064,00",
+                "pozo": "$ 374.909.148,00",
                 "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "5 aciertos",
-                "ganadores": 10,
-                "pozo": "$ 35.595.806,40",
-                "premioIndividual": "$ 35.595.806,40"
+                "ganadores": 9,
+                "pozo": "$ 41.656.572,00",
+                "premioIndividual": "$ 41.656.572,00"
               }
             ]
           }
         ]
       },
       "historico": [
+        {
+          "sorteo": 3429,
+          "fecha": "2026-11-25",
+          "modalidades": [
+            {
+              "nombre": "Tradicional Primer Sorteo",
+              "bolillas": [
+                7,
+                10,
+                16,
+                34,
+                38,
+                39
+              ],
+              "premios": [
+                {
+                  "aciertos": "6 aciertos",
+                  "ganadores": "Vacante",
+                  "pozo": "$ 1.458.955.663,20",
+                  "premioIndividual": "Vacante"
+                },
+                {
+                  "aciertos": "5 aciertos",
+                  "ganadores": 6,
+                  "pozo": "$ 6.612.576,00",
+                  "premioIndividual": "$ 6.612.576,00"
+                },
+                {
+                  "aciertos": "4 aciertos",
+                  "ganadores": 596,
+                  "pozo": "$ 19.970,87",
+                  "premioIndividual": "$ 19.970,87"
+                }
+              ]
+            },
+            {
+              "nombre": "La Segunda del Quini",
+              "bolillas": [
+                1,
+                9,
+                25,
+                32,
+                40,
+                45
+              ],
+              "premios": [
+                {
+                  "aciertos": "6 aciertos",
+                  "ganadores": 1,
+                  "pozo": "$ 1.100.000.000,00",
+                  "premioIndividual": "$ 1.100.000.000,00"
+                },
+                {
+                  "aciertos": "5 aciertos",
+                  "ganadores": 41,
+                  "pozo": "$ 967.694,05",
+                  "premioIndividual": "$ 967.694,05"
+                },
+                {
+                  "aciertos": "4 aciertos",
+                  "ganadores": 1185,
+                  "pozo": "$ 10.044,42",
+                  "premioIndividual": "$ 10.044,42"
+                }
+              ]
+            },
+            {
+              "nombre": "Revancha",
+              "bolillas": [
+                3,
+                6,
+                7,
+                10,
+                36,
+                37
+              ],
+              "premios": [
+                {
+                  "aciertos": "6 aciertos",
+                  "ganadores": "Vacante",
+                  "pozo": "$ 4.123.453.651,20",
+                  "premioIndividual": "Vacante"
+                }
+              ]
+            },
+            {
+              "nombre": "Siempre Sale",
+              "bolillas": [
+                21,
+                24,
+                25,
+                32,
+                33,
+                43
+              ],
+              "premios": [
+                {
+                  "aciertos": "6 aciertos",
+                  "ganadores": "Vacante",
+                  "pozo": "$ 355.958.064,00",
+                  "premioIndividual": "Vacante"
+                },
+                {
+                  "aciertos": "5 aciertos",
+                  "ganadores": 10,
+                  "pozo": "$ 35.595.806,40",
+                  "premioIndividual": "$ 35.595.806,40"
+                }
+              ]
+            }
+          ]
+        },
         {
           "sorteo": 3428,
           "fecha": "2026-11-22",
@@ -289,37 +401,37 @@
       ],
       "cantidadBolillas": 6,
       "ultimo": {
-        "sorteo": 3939,
-        "fecha": "2026-11-28",
+        "sorteo": 3940,
+        "fecha": "2026-12-02",
         "modalidades": [
           {
             "nombre": "Tradicional",
             "bolillas": [
-              0,
-              7,
-              21,
-              23,
-              42,
-              45
+              6,
+              11,
+              14,
+              24,
+              31,
+              32
             ],
             "premios": [
               {
                 "aciertos": "6 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 4.878.300.293,00",
+                "pozo": "$ 4.914.190.997,00",
                 "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "5 aciertos",
-                "ganadores": 4,
-                "pozo": "$ 5.432.382,00",
-                "premioIndividual": "$ 5.432.382,00"
+                "ganadores": 14,
+                "pozo": "$ 1.194.517,00",
+                "premioIndividual": "$ 1.194.517,00"
               },
               {
                 "aciertos": "4 aciertos",
-                "ganadores": 246,
-                "pozo": "$ 17.666,00",
-                "premioIndividual": "$ 17.666,00"
+                "ganadores": 677,
+                "pozo": "$ 4.940,00",
+                "premioIndividual": "$ 4.940,00"
               }
             ]
           },
@@ -327,48 +439,48 @@
             "nombre": "Match",
             "bolillas": [
               0,
-              16,
-              22,
-              23,
-              33,
-              39
+              15,
+              17,
+              27,
+              38,
+              43
             ],
             "premios": [
               {
                 "aciertos": "6 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 2.746.200.919,00",
+                "pozo": "$ 2.782.091.623,00",
                 "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "5 aciertos",
-                "ganadores": 8,
-                "pozo": "$ 2.716.191,00",
-                "premioIndividual": "$ 2.716.191,00"
+                "ganadores": 4,
+                "pozo": "$ 4.180.810,00",
+                "premioIndividual": "$ 4.180.810,00"
               },
               {
                 "aciertos": "4 aciertos",
-                "ganadores": 291,
-                "pozo": "$ 14.934,00",
-                "premioIndividual": "$ 14.934,00"
+                "ganadores": 156,
+                "pozo": "$ 21.440,00",
+                "premioIndividual": "$ 21.440,00"
               }
             ]
           },
           {
             "nombre": "Desquite",
             "bolillas": [
-              2,
-              5,
-              11,
-              36,
-              39,
-              40
+              8,
+              12,
+              19,
+              21,
+              25,
+              42
             ],
             "premios": [
               {
                 "aciertos": "6 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 100.000.000,00",
+                "pozo": "$ 122.940.086,00",
                 "premioIndividual": "Vacante"
               }
             ]
@@ -376,31 +488,143 @@
           {
             "nombre": "Sale o Sale",
             "bolillas": [
-              5,
-              9,
-              10,
-              22,
-              40,
-              45
+              6,
+              12,
+              14,
+              31,
+              36,
+              39
             ],
             "premios": [
               {
                 "aciertos": "6 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 55.970.001,00",
+                "pozo": "$ 43.075.008,00",
                 "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "5 aciertos",
-                "ganadores": 3,
-                "pozo": "$ 18.656.667,00",
-                "premioIndividual": "$ 18.656.667,00"
+                "ganadores": 5,
+                "pozo": "$ 8.615.002,00",
+                "premioIndividual": "$ 8.615.002,00"
               }
             ]
           }
         ]
       },
       "historico": [
+        {
+          "sorteo": 3939,
+          "fecha": "2026-11-28",
+          "modalidades": [
+            {
+              "nombre": "Tradicional",
+              "bolillas": [
+                0,
+                7,
+                21,
+                23,
+                42,
+                45
+              ],
+              "premios": [
+                {
+                  "aciertos": "6 aciertos",
+                  "ganadores": "Vacante",
+                  "pozo": "$ 4.878.300.293,00",
+                  "premioIndividual": "Vacante"
+                },
+                {
+                  "aciertos": "5 aciertos",
+                  "ganadores": 4,
+                  "pozo": "$ 5.432.382,00",
+                  "premioIndividual": "$ 5.432.382,00"
+                },
+                {
+                  "aciertos": "4 aciertos",
+                  "ganadores": 246,
+                  "pozo": "$ 17.666,00",
+                  "premioIndividual": "$ 17.666,00"
+                }
+              ]
+            },
+            {
+              "nombre": "Match",
+              "bolillas": [
+                0,
+                16,
+                22,
+                23,
+                33,
+                39
+              ],
+              "premios": [
+                {
+                  "aciertos": "6 aciertos",
+                  "ganadores": "Vacante",
+                  "pozo": "$ 2.746.200.919,00",
+                  "premioIndividual": "Vacante"
+                },
+                {
+                  "aciertos": "5 aciertos",
+                  "ganadores": 8,
+                  "pozo": "$ 2.716.191,00",
+                  "premioIndividual": "$ 2.716.191,00"
+                },
+                {
+                  "aciertos": "4 aciertos",
+                  "ganadores": 291,
+                  "pozo": "$ 14.934,00",
+                  "premioIndividual": "$ 14.934,00"
+                }
+              ]
+            },
+            {
+              "nombre": "Desquite",
+              "bolillas": [
+                2,
+                5,
+                11,
+                36,
+                39,
+                40
+              ],
+              "premios": [
+                {
+                  "aciertos": "6 aciertos",
+                  "ganadores": "Vacante",
+                  "pozo": "$ 100.000.000,00",
+                  "premioIndividual": "Vacante"
+                }
+              ]
+            },
+            {
+              "nombre": "Sale o Sale",
+              "bolillas": [
+                5,
+                9,
+                10,
+                22,
+                40,
+                45
+              ],
+              "premios": [
+                {
+                  "aciertos": "6 aciertos",
+                  "ganadores": "Vacante",
+                  "pozo": "$ 55.970.001,00",
+                  "premioIndividual": "Vacante"
+                },
+                {
+                  "aciertos": "5 aciertos",
+                  "ganadores": 3,
+                  "pozo": "$ 18.656.667,00",
+                  "premioIndividual": "$ 18.656.667,00"
+                }
+              ]
+            }
+          ]
+        },
         {
           "sorteo": 3938,
           "fecha": "2026-11-25",
@@ -1167,8 +1391,8 @@
           {
             "nombre": "Sorteo Tradicional (00 al 36)",
             "bolillas": [
-              0,
               2,
+              3,
               4,
               5,
               8
@@ -1247,57 +1471,108 @@
       ],
       "cantidadBolillas": 8,
       "ultimo": {
-        "sorteo": 9786,
-        "fecha": "2026-12-01",
+        "sorteo": 9787,
+        "fecha": "2026-12-02",
         "modalidades": [
           {
             "nombre": "Extracto de 20 números (00 al 99)",
             "bolillas": [
+              3,
+              4,
               5,
               6,
-              8,
-              10,
-              22,
-              29,
-              31,
-              32,
-              34,
-              39,
-              43,
-              53,
-              55,
-              60,
+              7,
+              11,
+              14,
+              20,
+              26,
+              30,
+              45,
               61,
-              62,
-              71,
-              74,
-              77,
-              92
+              65,
+              66,
+              67,
+              70,
+              73,
+              76,
+              81,
+              83
             ],
             "premios": [
               {
                 "aciertos": "8 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 1.012.252.533,00",
+                "pozo": "$ 1.031.170.839,00",
                 "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "7 aciertos",
-                "ganadores": 2,
-                "pozo": "$ 1.984.014,00",
-                "premioIndividual": "$ 1.984.014,00"
+                "ganadores": 3,
+                "pozo": "$ 1.393.488,00",
+                "premioIndividual": "$ 1.393.488,00"
               },
               {
                 "aciertos": "6 aciertos",
-                "ganadores": 28,
-                "pozo": "$ 82.667,00",
-                "premioIndividual": "$ 82.667,00"
+                "ganadores": 45,
+                "pozo": "$ 54.191,00",
+                "premioIndividual": "$ 54.191,00"
               }
             ]
           }
         ]
       },
       "historico": [
+        {
+          "sorteo": 9786,
+          "fecha": "2026-12-01",
+          "modalidades": [
+            {
+              "nombre": "Extracto de 20 números (00 al 99)",
+              "bolillas": [
+                5,
+                6,
+                8,
+                10,
+                22,
+                29,
+                31,
+                32,
+                34,
+                39,
+                43,
+                53,
+                55,
+                60,
+                61,
+                62,
+                71,
+                74,
+                77,
+                92
+              ],
+              "premios": [
+                {
+                  "aciertos": "8 aciertos",
+                  "ganadores": "Vacante",
+                  "pozo": "$ 1.012.252.533,00",
+                  "premioIndividual": "Vacante"
+                },
+                {
+                  "aciertos": "7 aciertos",
+                  "ganadores": 2,
+                  "pozo": "$ 1.984.014,00",
+                  "premioIndividual": "$ 1.984.014,00"
+                },
+                {
+                  "aciertos": "6 aciertos",
+                  "ganadores": 28,
+                  "pozo": "$ 82.667,00",
+                  "premioIndividual": "$ 82.667,00"
+                }
+              ]
+            }
+          ]
+        },
         {
           "sorteo": 9785,
           "fecha": "2026-11-30",
@@ -1573,139 +1848,145 @@
       ],
       "cantidadBolillas": 8,
       "ultimo": {
-        "sorteo": 12929,
-        "fecha": "2026-12-01",
+        "sorteo": 12930,
+        "fecha": "2026-12-02",
         "modalidades": [
           {
             "nombre": "Quiniela Plus (Tradicional)",
             "bolillas": [
               0,
-              3,
-              7,
-              8,
-              15,
-              16,
-              17,
-              18,
-              30,
-              32,
-              39,
-              56,
-              61,
-              63,
-              67,
-              73,
-              80,
-              83,
-              84,
-              87
-            ],
-            "premios": [
-              {
-                "aciertos": "8 aciertos",
-                "ganadores": "Vacante",
-                "pozo": "$ 60.000.000,00",
-                "premioIndividual": "Vacante"
-              },
-              {
-                "aciertos": "7 aciertos",
-                "ganadores": 5,
-                "pozo": "$ 2.000.000,00",
-                "premioIndividual": "$ 2.000.000,00"
-              },
-              {
-                "aciertos": "6 aciertos",
-                "ganadores": 126,
-                "pozo": "$ 50.000,00",
-                "premioIndividual": "$ 50.000,00"
-              },
-              {
-                "aciertos": "5 aciertos",
-                "ganadores": 133,
-                "pozo": "$ 5.000,00",
-                "premioIndividual": "$ 5.000,00"
-              },
-              {
-                "aciertos": "8 aciertos",
-                "ganadores": 1,
-                "pozo": "A confirmar",
-                "premioIndividual": "A confirmar"
-              }
-            ]
-          },
-          {
-            "nombre": "Super Plus",
-            "bolillas": [
-              2,
-              6,
-              9,
-              11,
+              10,
+              12,
               14,
-              37,
-              41,
-              44,
-              51,
-              56,
-              58,
-              59,
-              61,
-              74,
-              76,
-              80,
-              84,
-              85,
-              89,
-              94
-            ],
-            "premios": [
-              {
-                "aciertos": "8 aciertos",
-                "ganadores": 2,
-                "pozo": "$ 5.824.215,00",
-                "premioIndividual": "$ 5.824.215,00"
-              }
-            ]
-          },
-          {
-            "nombre": "Chance Plus",
-            "bolillas": [
-              1,
-              11,
-              16,
-              18,
-              23,
+              19,
+              30,
+              31,
               33,
+              37,
+              38,
+              39,
               40,
-              41,
               43,
-              46,
+              45,
               53,
-              61,
-              65,
-              67,
+              54,
+              60,
               78,
-              80,
-              90,
-              91,
-              96,
+              82,
               97
             ],
             "premios": [
               {
                 "aciertos": "8 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 178.463.601,00",
+                "pozo": "$ 79.903.443,60",
                 "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "7 aciertos",
-                "ganadores": 52,
+                "ganadores": 4,
+                "pozo": "$ 2.000.000,00",
+                "premioIndividual": "$ 2.000.000,00"
+              },
+              {
+                "aciertos": "6 aciertos",
+                "ganadores": 88,
+                "pozo": "$ 50.000,00",
+                "premioIndividual": "$ 50.000,00"
+              },
+              {
+                "aciertos": "5 aciertos",
+                "ganadores": 935,
+                "pozo": "$ 5.000,00",
+                "premioIndividual": "$ 5.000,00"
+              }
+            ]
+          },
+          {
+            "nombre": "Super Plus",
+            "bolillas": [
+              3,
+              9,
+              12,
+              17,
+              18,
+              26,
+              37,
+              40,
+              46,
+              49,
+              55,
+              64,
+              70,
+              75,
+              84,
+              85,
+              86,
+              87,
+              93,
+              94
+            ],
+            "premios": [
+              {
+                "aciertos": "8 aciertos",
+                "ganadores": "Vacante",
+                "pozo": "$ 12.598.920,00",
+                "premioIndividual": "Vacante"
+              },
+              {
+                "aciertos": "7 aciertos",
+                "ganadores": 1,
+                "pozo": "$ 12.598.920,00",
+                "premioIndividual": "$ 12.598.920,00"
+              }
+            ]
+          },
+          {
+            "nombre": "Chance Plus",
+            "bolillas": [
+              0,
+              2,
+              9,
+              15,
+              31,
+              36,
+              43,
+              44,
+              46,
+              48,
+              51,
+              54,
+              55,
+              63,
+              64,
+              67,
+              71,
+              73,
+              74,
+              93
+            ],
+            "premios": [
+              {
+                "aciertos": "8 aciertos",
+                "ganadores": "Vacante",
+                "pozo": "$ 188.122.773,00",
+                "premioIndividual": "Vacante"
+              },
+              {
+                "aciertos": "7 aciertos",
+                "ganadores": 4,
+                "pozo": "$ 700.000,00",
+                "premioIndividual": "$ 700.000,00"
+              },
+              {
+                "aciertos": "6 aciertos",
+                "ganadores": 56,
                 "pozo": "$ 30.000,00",
                 "premioIndividual": "$ 30.000,00"
               },
               {
-                "aciertos": "6 aciertos",
-                "ganadores": 651,
+                "aciertos": "5 aciertos",
+                "ganadores": 645,
                 "pozo": "$ 5.000,00",
                 "premioIndividual": "$ 5.000,00"
               }
@@ -1714,6 +1995,147 @@
         ]
       },
       "historico": [
+        {
+          "sorteo": 12929,
+          "fecha": "2026-12-01",
+          "modalidades": [
+            {
+              "nombre": "Quiniela Plus (Tradicional)",
+              "bolillas": [
+                0,
+                3,
+                7,
+                8,
+                15,
+                16,
+                17,
+                18,
+                30,
+                32,
+                39,
+                56,
+                61,
+                63,
+                67,
+                73,
+                80,
+                83,
+                84,
+                87
+              ],
+              "premios": [
+                {
+                  "aciertos": "8 aciertos",
+                  "ganadores": "Vacante",
+                  "pozo": "$ 60.000.000,00",
+                  "premioIndividual": "Vacante"
+                },
+                {
+                  "aciertos": "7 aciertos",
+                  "ganadores": 5,
+                  "pozo": "$ 2.000.000,00",
+                  "premioIndividual": "$ 2.000.000,00"
+                },
+                {
+                  "aciertos": "6 aciertos",
+                  "ganadores": 126,
+                  "pozo": "$ 50.000,00",
+                  "premioIndividual": "$ 50.000,00"
+                },
+                {
+                  "aciertos": "5 aciertos",
+                  "ganadores": 133,
+                  "pozo": "$ 5.000,00",
+                  "premioIndividual": "$ 5.000,00"
+                },
+                {
+                  "aciertos": "8 aciertos",
+                  "ganadores": 1,
+                  "pozo": "A confirmar",
+                  "premioIndividual": "A confirmar"
+                }
+              ]
+            },
+            {
+              "nombre": "Super Plus",
+              "bolillas": [
+                2,
+                6,
+                9,
+                11,
+                14,
+                37,
+                41,
+                44,
+                51,
+                56,
+                58,
+                59,
+                61,
+                74,
+                76,
+                80,
+                84,
+                85,
+                89,
+                94
+              ],
+              "premios": [
+                {
+                  "aciertos": "8 aciertos",
+                  "ganadores": 2,
+                  "pozo": "$ 5.824.215,00",
+                  "premioIndividual": "$ 5.824.215,00"
+                }
+              ]
+            },
+            {
+              "nombre": "Chance Plus",
+              "bolillas": [
+                1,
+                11,
+                16,
+                18,
+                23,
+                33,
+                40,
+                41,
+                43,
+                46,
+                53,
+                61,
+                65,
+                67,
+                78,
+                80,
+                90,
+                91,
+                96,
+                97
+              ],
+              "premios": [
+                {
+                  "aciertos": "8 aciertos",
+                  "ganadores": "Vacante",
+                  "pozo": "$ 178.463.601,00",
+                  "premioIndividual": "Vacante"
+                },
+                {
+                  "aciertos": "7 aciertos",
+                  "ganadores": 52,
+                  "pozo": "$ 30.000,00",
+                  "premioIndividual": "$ 30.000,00"
+                },
+                {
+                  "aciertos": "6 aciertos",
+                  "ganadores": 651,
+                  "pozo": "$ 5.000,00",
+                  "premioIndividual": "$ 5.000,00"
+                }
+              ]
+            }
+          ]
+        },
         {
           "sorteo": 12928,
           "fecha": "2026-11-30",
@@ -3651,6 +4073,120 @@
               "3900",
               "5036"
             ]
+          },
+          "nocturna": {
+            "nombre": "Nocturna",
+            "hora": "21:00",
+            "sorteo": 0,
+            "letras": "M-N-N-Z",
+            "extracto": [
+              "8673",
+              "9530",
+              "4870",
+              "9303",
+              "5507",
+              "1267",
+              "9145",
+              "9183",
+              "4461",
+              "1526",
+              "3403",
+              "2506",
+              "1881",
+              "7476",
+              "8883",
+              "7604",
+              "0405",
+              "6120",
+              "5765",
+              "2266"
+            ]
+          },
+          "vespertina": {
+            "nombre": "Vespertina",
+            "hora": "18:00",
+            "sorteo": 0,
+            "letras": "U-C-L-N",
+            "extracto": [
+              "6071",
+              "0088",
+              "6762",
+              "1291",
+              "5987",
+              "1637",
+              "8247",
+              "8233",
+              "3819",
+              "0367",
+              "7451",
+              "1559",
+              "2669",
+              "9177",
+              "3491",
+              "9015",
+              "2952",
+              "1832",
+              "3341",
+              "6330"
+            ]
+          }
+        },
+        "2026-12-03": {
+          "primera": {
+            "nombre": "La Primera",
+            "hora": "12:00",
+            "sorteo": 0,
+            "letras": "C-P-W-Z",
+            "extracto": [
+              "1636",
+              "0218",
+              "3424",
+              "1466",
+              "0941",
+              "2229",
+              "0941",
+              "9606",
+              "4177",
+              "6004",
+              "5233",
+              "2748",
+              "0773",
+              "2263",
+              "8663",
+              "3793",
+              "7609",
+              "8501",
+              "2060",
+              "5463"
+            ]
+          },
+          "previa": {
+            "nombre": "La Previa",
+            "hora": "10:15",
+            "sorteo": 0,
+            "letras": "I-U-L-T",
+            "extracto": [
+              "3584",
+              "5444",
+              "1797",
+              "0541",
+              "8889",
+              "1179",
+              "8458",
+              "2023",
+              "1889",
+              "9713",
+              "4674",
+              "9849",
+              "9295",
+              "2911",
+              "9167",
+              "6585",
+              "1161",
+              "0985",
+              "7422",
+              "9471"
+            ]
           }
         }
       }
@@ -4837,6 +5373,116 @@
               "4153",
               "9301"
             ]
+          },
+          "nocturna": {
+            "nombre": "Nocturna",
+            "hora": "21:00",
+            "sorteo": 0,
+            "extracto": [
+              "8443",
+              "4633",
+              "5540",
+              "1739",
+              "9360",
+              "9437",
+              "8745",
+              "8710",
+              "5519",
+              "0310",
+              "4630",
+              "6482",
+              "7000",
+              "0931",
+              "8678",
+              "2640",
+              "8554",
+              "7512",
+              "4938",
+              "4097"
+            ]
+          },
+          "vespertina": {
+            "nombre": "Vespertina",
+            "hora": "18:00",
+            "sorteo": 0,
+            "extracto": [
+              "3183",
+              "6644",
+              "8644",
+              "6490",
+              "9874",
+              "1404",
+              "3250",
+              "8902",
+              "8709",
+              "7767",
+              "6572",
+              "2509",
+              "8572",
+              "9607",
+              "9470",
+              "2409",
+              "7612",
+              "7920",
+              "8877",
+              "1454"
+            ]
+          }
+        },
+        "2026-12-03": {
+          "primero": {
+            "nombre": "El Primero",
+            "hora": "12:00",
+            "sorteo": 0,
+            "extracto": [
+              "6660",
+              "3402",
+              "8873",
+              "2616",
+              "5634",
+              "2740",
+              "8091",
+              "8802",
+              "8089",
+              "2644",
+              "3659",
+              "6815",
+              "3918",
+              "2779",
+              "8434",
+              "4303",
+              "3200",
+              "0718",
+              "3385",
+              "5937"
+            ]
+          },
+          "previa": {
+            "nombre": "La Previa",
+            "hora": "10:15",
+            "sorteo": 0,
+            "extracto": [
+              "9678",
+              "6895",
+              "1492",
+              "5904",
+              "1018",
+              "5337",
+              "3303",
+              "9989",
+              "1148",
+              "5602",
+              "0252",
+              "8963",
+              "8777",
+              "5678",
+              "8983",
+              "0782",
+              "8177",
+              "5305",
+              "8659",
+              "8636"
+            ]
           }
         }
       }
@@ -5864,6 +6510,116 @@
               "6537",
               "0617",
               "6565"
+            ]
+          },
+          "nocturna": {
+            "nombre": "Nocturna",
+            "hora": "21:00",
+            "sorteo": 0,
+            "extracto": [
+              "7124",
+              "8684",
+              "6551",
+              "6962",
+              "3706",
+              "3130",
+              "9857",
+              "7735",
+              "3303",
+              "1590",
+              "3587",
+              "3216",
+              "3971",
+              "0841",
+              "2355",
+              "2012",
+              "0598",
+              "2234",
+              "6999",
+              "9872"
+            ]
+          },
+          "vespertina": {
+            "nombre": "Vespertina",
+            "hora": "18:00",
+            "sorteo": 0,
+            "extracto": [
+              "3354",
+              "2251",
+              "3237",
+              "0805",
+              "8367",
+              "5587",
+              "2524",
+              "8052",
+              "5222",
+              "9620",
+              "5611",
+              "0046",
+              "2902",
+              "0297",
+              "2156",
+              "6025",
+              "5584",
+              "7008",
+              "4220",
+              "9675"
+            ]
+          }
+        },
+        "2026-12-03": {
+          "primera": {
+            "nombre": "La Primera",
+            "hora": "12:00",
+            "sorteo": 0,
+            "extracto": [
+              "0131",
+              "9593",
+              "9666",
+              "1708",
+              "5768",
+              "0004",
+              "7457",
+              "6604",
+              "4289",
+              "3510",
+              "5110",
+              "5567",
+              "7382",
+              "8642",
+              "3273",
+              "1607",
+              "5191",
+              "1910",
+              "1846",
+              "1759"
+            ]
+          },
+          "previa": {
+            "nombre": "La Previa",
+            "hora": "10:15",
+            "sorteo": 0,
+            "extracto": [
+              "8167",
+              "1347",
+              "4917",
+              "8632",
+              "0756",
+              "6020",
+              "8944",
+              "8944",
+              "9101",
+              "3281",
+              "5240",
+              "3273",
+              "6432",
+              "0638",
+              "1592",
+              "5971",
+              "4562",
+              "1126",
+              "5548",
+              "7317"
             ]
           }
         }
@@ -7084,6 +7840,143 @@
               "2591",
               "9766"
             ]
+          },
+          "turista": {
+            "nombre": "Turista",
+            "hora": "22:15",
+            "sorteo": 0,
+            "extracto": [
+              "5443",
+              "1035",
+              "6398",
+              "8800",
+              "6587",
+              "9526",
+              "5322",
+              "5660",
+              "3475",
+              "6621",
+              "5483",
+              "8630",
+              "6988",
+              "9763",
+              "2779",
+              "3304",
+              "2043",
+              "8529",
+              "1453",
+              "5273"
+            ]
+          },
+          "nocturna": {
+            "nombre": "Nocturna",
+            "hora": "21:00",
+            "sorteo": 0,
+            "extracto": [
+              "3952",
+              "6167",
+              "6301",
+              "2763",
+              "1428",
+              "8221",
+              "3264",
+              "4086",
+              "0711",
+              "6220",
+              "4039",
+              "9902",
+              "2444",
+              "5561",
+              "4838",
+              "3164",
+              "7208",
+              "8419",
+              "7049",
+              "5299"
+            ]
+          },
+          "vespertina": {
+            "nombre": "Vespertina",
+            "hora": "18:00",
+            "sorteo": 0,
+            "extracto": [
+              "5479",
+              "8790",
+              "9722",
+              "7058",
+              "9640",
+              "3180",
+              "8816",
+              "5502",
+              "5503",
+              "0830",
+              "5829",
+              "5705",
+              "9418",
+              "7718",
+              "7808",
+              "4586",
+              "8601",
+              "3326",
+              "6151",
+              "5343"
+            ]
+          }
+        },
+        "2026-12-03": {
+          "primera": {
+            "nombre": "La Primera",
+            "hora": "12:00",
+            "sorteo": 0,
+            "extracto": [
+              "9844",
+              "4429",
+              "5354",
+              "1954",
+              "3891",
+              "2267",
+              "5060",
+              "7162",
+              "8232",
+              "9148",
+              "1521",
+              "7867",
+              "9846",
+              "5554",
+              "2058",
+              "3704",
+              "8565",
+              "2022",
+              "3359",
+              "7859"
+            ]
+          },
+          "previa": {
+            "nombre": "La Previa",
+            "hora": "10:15",
+            "sorteo": 0,
+            "extracto": [
+              "7531",
+              "3665",
+              "9831",
+              "1824",
+              "5896",
+              "1298",
+              "0916",
+              "8806",
+              "9497",
+              "9906",
+              "6207",
+              "6888",
+              "8839",
+              "8576",
+              "4699",
+              "1145",
+              "1145",
+              "1394",
+              "8045",
+              "8880"
+            ]
           }
         }
       }
@@ -8140,6 +9033,62 @@
               "3865"
             ]
           }
+        },
+        "2026-12-03": {
+          "previa": {
+            "nombre": "La Previa",
+            "hora": "10:15",
+            "sorteo": 0,
+            "extracto": [
+              "1688",
+              "4002",
+              "2805",
+              "9965",
+              "4795",
+              "1486",
+              "8946",
+              "7372",
+              "3270",
+              "2824",
+              "6353",
+              "3579",
+              "3657",
+              "1702",
+              "6293",
+              "0471",
+              "2884",
+              "6873",
+              "4299",
+              "1435"
+            ]
+          },
+          "primera": {
+            "nombre": "La Primera",
+            "hora": "12:00",
+            "sorteo": 0,
+            "extracto": [
+              "8367",
+              "0261",
+              "1010",
+              "6107",
+              "2602",
+              "6537",
+              "4644",
+              "2513",
+              "2733",
+              "2764",
+              "7843",
+              "5977",
+              "8022",
+              "7719",
+              "2161",
+              "8816",
+              "0654",
+              "4206",
+              "2179",
+              "9826"
+            ]
+          }
         }
       }
     },
@@ -9031,6 +9980,35 @@
               "9947",
               "2836",
               "7973"
+            ]
+          }
+        },
+        "2026-12-03": {
+          "primera": {
+            "nombre": "La Primera",
+            "hora": "12:00",
+            "sorteo": 0,
+            "extracto": [
+              "4373",
+              "6244",
+              "9057",
+              "3307",
+              "8572",
+              "0206",
+              "3734",
+              "8847",
+              "1749",
+              "3756",
+              "9305",
+              "7272",
+              "6416",
+              "3113",
+              "6709",
+              "0747",
+              "2294",
+              "0111",
+              "9711",
+              "7761"
             ]
           }
         }
@@ -10032,6 +11010,62 @@
               "5383",
               "4834",
               "4246"
+            ]
+          }
+        },
+        "2026-12-03": {
+          "previa": {
+            "nombre": "La Previa",
+            "hora": "10:15",
+            "sorteo": 0,
+            "extracto": [
+              "9245",
+              "8866",
+              "8331",
+              "5488",
+              "9869",
+              "4859",
+              "7437",
+              "1223",
+              "5168",
+              "9717",
+              "4916",
+              "0048",
+              "3088",
+              "7615",
+              "4618",
+              "0039",
+              "7485",
+              "8248",
+              "3598",
+              "2243"
+            ]
+          },
+          "primera": {
+            "nombre": "La Primera",
+            "hora": "12:00",
+            "sorteo": 0,
+            "extracto": [
+              "6386",
+              "3557",
+              "5218",
+              "1255",
+              "2668",
+              "8455",
+              "5277",
+              "5252",
+              "4796",
+              "4787",
+              "8408",
+              "3627",
+              "8709",
+              "5811",
+              "1457",
+              "9904",
+              "7450",
+              "0271",
+              "4578",
+              "5136"
             ]
           }
         }
