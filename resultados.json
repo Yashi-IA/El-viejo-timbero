@@ -1,5 +1,5 @@
 {
-  "actualizadoEl": "2026-12-05T23:23:34-03:00",
+  "actualizadoEl": "2026-12-06T04:30:20-03:00",
   "poceados": {
     "quini6": {
       "nombre": "Quini 6",
@@ -394,7 +394,7 @@
       "fuente": "Lotería de la Ciudad",
       "fuenteUrl": "https://www.loteriadelaciudad.gob.ar/",
       "estadoFuente": "ok",
-      "pozoProximo": "$ 22.759.000.000",
+      "pozoProximo": "$ 24.202.000.000",
       "rango": [
         0,
         45
@@ -1484,7 +1484,7 @@
       "fuente": "Lotería de la Ciudad",
       "fuenteUrl": "https://www.loteriadelaciudad.gob.ar/",
       "estadoFuente": "ok",
-      "pozoProximo": "$ 35.000.000",
+      "pozoProximo": "$ 50.000.000",
       "rango": [
         0,
         36
@@ -9380,6 +9380,33 @@
               "4314",
               "3972",
               "5649"
+            ]
+          },
+          "turista": {
+            "nombre": "Turista",
+            "hora": "22:15",
+            "sorteo": 0,
+            "extracto": [
+              "8038",
+              "8687",
+              "7313",
+              "0200",
+              "6711",
+              "7028",
+              "5369",
+              "0525",
+              "5497",
+              "3203",
+              "0094",
+              "4611",
+              "4842",
+              "3387",
+              "6999",
+              "5862",
+              "0348",
+              "9147",
+              "0169",
+              "7138"
             ]
           }
         }
