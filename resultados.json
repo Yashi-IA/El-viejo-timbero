@@ -1,5 +1,5 @@
 {
-  "actualizadoEl": "2026-12-06T23:36:00-03:00",
+  "actualizadoEl": "2026-12-07T05:08:09-03:00",
   "poceados": {
     "quini6": {
       "nombre": "Quini 6",
@@ -1443,7 +1443,7 @@
       "fuente": "Lotería de Santa Fe",
       "fuenteUrl": "https://www.loteriasantafe.gov.ar/brinco-3/",
       "estadoFuente": "ok",
-      "pozoProximo": "$ 900.000.000",
+      "pozoProximo": "$ 950.000.000",
       "rango": [
         0,
         39
