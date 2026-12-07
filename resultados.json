@@ -1,5 +1,5 @@
 {
-  "actualizadoEl": "2026-12-06T04:30:20-03:00",
+  "actualizadoEl": "2026-12-06T23:36:00-03:00",
   "poceados": {
     "quini6": {
       "nombre": "Quini 6",
@@ -957,63 +957,63 @@
       "fuente": "IPLyC / Extracto Oficial",
       "fuenteUrl": "https://cas.gob.ar/juegos/sorteos/resultados?juego=telekino",
       "estadoFuente": "ok",
-      "pozoProximo": "$ 1.800.000.000",
+      "pozoProximo": "$ 650.000.000",
       "rango": [
         1,
         25
       ],
       "cantidadBolillas": 15,
       "ultimo": {
-        "sorteo": 2456,
-        "fecha": "2026-11-29",
+        "sorteo": 2457,
+        "fecha": "2026-12-06",
         "modalidades": [
           {
             "nombre": "Telekino Tradicional",
             "bolillas": [
-              1,
-              4,
+              2,
+              5,
               6,
               7,
               8,
               9,
+              11,
               12,
               13,
-              14,
               15,
-              19,
+              17,
+              20,
               21,
-              23,
               24,
               25
             ],
             "premios": [
               {
                 "aciertos": "15 aciertos",
-                "ganadores": 1,
-                "pozo": "$ 1.838.447.559,00",
-                "premioIndividual": "$ 1.838.447.559,00"
+                "ganadores": "Vacante",
+                "pozo": "$ 314.583.410,00",
+                "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "14 aciertos",
                 "ganadores": 24,
-                "pozo": "$ 601.400,00",
-                "premioIndividual": "$ 601.400,00"
+                "pozo": "$ 722.257,00",
+                "premioIndividual": "$ 722.257,00"
               },
               {
                 "aciertos": "13 aciertos",
-                "ganadores": 698,
-                "pozo": "$ 62.418,00",
-                "premioIndividual": "$ 62.418,00"
+                "ganadores": 597,
+                "pozo": "$ 87.644,00",
+                "premioIndividual": "$ 87.644,00"
               },
               {
                 "aciertos": "12 aciertos",
-                "ganadores": 790,
-                "pozo": "$ 18.896,00",
-                "premioIndividual": "$ 18.896,00"
+                "ganadores": 706,
+                "pozo": "$ 25.412,00",
+                "premioIndividual": "$ 25.412,00"
               },
               {
                 "aciertos": "15 aciertos",
-                "ganadores": 7,
+                "ganadores": 1,
                 "pozo": "A confirmar",
                 "premioIndividual": "A confirmar"
               }
@@ -1024,84 +1024,84 @@
             "bolillas": [
               1,
               2,
-              4,
-              6,
+              3,
+              5,
               7,
-              10,
+              9,
+              11,
               12,
-              13,
               14,
-              15,
               16,
-              19,
               20,
               21,
-              22
+              23,
+              24,
+              25
             ],
             "premios": [
               {
                 "aciertos": "15 aciertos",
-                "ganadores": 24,
-                "pozo": "$ 222.740,00",
-                "premioIndividual": "$ 222.740,00"
+                "ganadores": 21,
+                "pozo": "$ 305.717,00",
+                "premioIndividual": "$ 305.717,00"
               },
               {
                 "aciertos": "14 aciertos",
-                "ganadores": 112,
-                "pozo": "$ 3.000.000,00",
-                "premioIndividual": "$ 3.000.000,00"
+                "ganadores": 114,
+                "pozo": "$ 4.000.000,00",
+                "premioIndividual": "$ 4.000.000,00"
               },
               {
                 "aciertos": "13 aciertos",
-                "ganadores": 788,
-                "pozo": "$ 3.000.000,00",
-                "premioIndividual": "$ 3.000.000,00"
+                "ganadores": 509,
+                "pozo": "$ 4.000.000,00",
+                "premioIndividual": "$ 4.000.000,00"
               },
               {
                 "aciertos": "12 aciertos",
-                "ganadores": 362,
-                "pozo": "$ 3.000.000,00",
-                "premioIndividual": "$ 3.000.000,00"
+                "ganadores": 212,
+                "pozo": "$ 4.000.000,00",
+                "premioIndividual": "$ 4.000.000,00"
               },
               {
                 "aciertos": "11 aciertos",
-                "ganadores": 17,
-                "pozo": "$ 3.000.000,00",
-                "premioIndividual": "$ 3.000.000,00"
+                "ganadores": 229,
+                "pozo": "$ 4.000.000,00",
+                "premioIndividual": "$ 4.000.000,00"
               },
               {
                 "aciertos": "10 aciertos",
-                "ganadores": 621,
-                "pozo": "$ 3.000.000,00",
-                "premioIndividual": "$ 3.000.000,00"
+                "ganadores": 468,
+                "pozo": "$ 4.000.000,00",
+                "premioIndividual": "$ 4.000.000,00"
               },
               {
                 "aciertos": "15 aciertos",
-                "ganadores": 552,
+                "ganadores": 279,
                 "pozo": "A confirmar",
                 "premioIndividual": "A confirmar"
               },
               {
                 "aciertos": "15 aciertos",
-                "ganadores": 705,
+                "ganadores": 717,
                 "pozo": "A confirmar",
                 "premioIndividual": "A confirmar"
               },
               {
                 "aciertos": "15 aciertos",
-                "ganadores": 137,
+                "ganadores": 755,
                 "pozo": "A confirmar",
                 "premioIndividual": "A confirmar"
               },
               {
                 "aciertos": "15 aciertos",
-                "ganadores": 825,
+                "ganadores": 768,
                 "pozo": "A confirmar",
                 "premioIndividual": "A confirmar"
               },
               {
                 "aciertos": "15 aciertos",
-                "ganadores": 643,
+                "ganadores": 533,
                 "pozo": "A confirmar",
                 "premioIndividual": "A confirmar"
               }
@@ -1110,6 +1110,152 @@
         ]
       },
       "historico": [
+        {
+          "sorteo": 2456,
+          "fecha": "2026-11-29",
+          "modalidades": [
+            {
+              "nombre": "Telekino Tradicional",
+              "bolillas": [
+                1,
+                4,
+                6,
+                7,
+                8,
+                9,
+                12,
+                13,
+                14,
+                15,
+                19,
+                21,
+                23,
+                24,
+                25
+              ],
+              "premios": [
+                {
+                  "aciertos": "15 aciertos",
+                  "ganadores": 1,
+                  "pozo": "$ 1.838.447.559,00",
+                  "premioIndividual": "$ 1.838.447.559,00"
+                },
+                {
+                  "aciertos": "14 aciertos",
+                  "ganadores": 24,
+                  "pozo": "$ 601.400,00",
+                  "premioIndividual": "$ 601.400,00"
+                },
+                {
+                  "aciertos": "13 aciertos",
+                  "ganadores": 698,
+                  "pozo": "$ 62.418,00",
+                  "premioIndividual": "$ 62.418,00"
+                },
+                {
+                  "aciertos": "12 aciertos",
+                  "ganadores": 790,
+                  "pozo": "$ 18.896,00",
+                  "premioIndividual": "$ 18.896,00"
+                },
+                {
+                  "aciertos": "15 aciertos",
+                  "ganadores": 7,
+                  "pozo": "A confirmar",
+                  "premioIndividual": "A confirmar"
+                }
+              ]
+            },
+            {
+              "nombre": "Rekino",
+              "bolillas": [
+                1,
+                2,
+                4,
+                6,
+                7,
+                10,
+                12,
+                13,
+                14,
+                15,
+                16,
+                19,
+                20,
+                21,
+                22
+              ],
+              "premios": [
+                {
+                  "aciertos": "15 aciertos",
+                  "ganadores": 24,
+                  "pozo": "$ 222.740,00",
+                  "premioIndividual": "$ 222.740,00"
+                },
+                {
+                  "aciertos": "14 aciertos",
+                  "ganadores": 112,
+                  "pozo": "$ 3.000.000,00",
+                  "premioIndividual": "$ 3.000.000,00"
+                },
+                {
+                  "aciertos": "13 aciertos",
+                  "ganadores": 788,
+                  "pozo": "$ 3.000.000,00",
+                  "premioIndividual": "$ 3.000.000,00"
+                },
+                {
+                  "aciertos": "12 aciertos",
+                  "ganadores": 362,
+                  "pozo": "$ 3.000.000,00",
+                  "premioIndividual": "$ 3.000.000,00"
+                },
+                {
+                  "aciertos": "11 aciertos",
+                  "ganadores": 17,
+                  "pozo": "$ 3.000.000,00",
+                  "premioIndividual": "$ 3.000.000,00"
+                },
+                {
+                  "aciertos": "10 aciertos",
+                  "ganadores": 621,
+                  "pozo": "$ 3.000.000,00",
+                  "premioIndividual": "$ 3.000.000,00"
+                },
+                {
+                  "aciertos": "15 aciertos",
+                  "ganadores": 552,
+                  "pozo": "A confirmar",
+                  "premioIndividual": "A confirmar"
+                },
+                {
+                  "aciertos": "15 aciertos",
+                  "ganadores": 705,
+                  "pozo": "A confirmar",
+                  "premioIndividual": "A confirmar"
+                },
+                {
+                  "aciertos": "15 aciertos",
+                  "ganadores": 137,
+                  "pozo": "A confirmar",
+                  "premioIndividual": "A confirmar"
+                },
+                {
+                  "aciertos": "15 aciertos",
+                  "ganadores": 825,
+                  "pozo": "A confirmar",
+                  "premioIndividual": "A confirmar"
+                },
+                {
+                  "aciertos": "15 aciertos",
+                  "ganadores": 643,
+                  "pozo": "A confirmar",
+                  "premioIndividual": "A confirmar"
+                }
+              ]
+            }
+          ]
+        },
         {
           "sorteo": 2455,
           "fecha": "2026-11-22",
@@ -1304,49 +1450,49 @@
       ],
       "cantidadBolillas": 6,
       "ultimo": {
-        "sorteo": 1382,
-        "fecha": "2026-11-29",
+        "sorteo": 1383,
+        "fecha": "2026-12-06",
         "modalidades": [
           {
             "nombre": "Brinco Tradicional",
             "bolillas": [
+              0,
               1,
-              3,
+              4,
               8,
               10,
-              26,
-              35
+              22
             ],
             "premios": [
               {
                 "aciertos": "6 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 801.596.709,19",
+                "pozo": "$ 848.394.404,06",
                 "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "5 aciertos",
-                "ganadores": 7,
-                "pozo": "$ 960.644,89",
-                "premioIndividual": "$ 960.644,89"
+                "ganadores": 5,
+                "pozo": "$ 1.382.428,81",
+                "premioIndividual": "$ 1.382.428,81"
               },
               {
                 "aciertos": "4 aciertos",
-                "ganadores": 311,
-                "pozo": "$ 7.135,34",
-                "premioIndividual": "$ 7.135,34"
+                "ganadores": 332,
+                "pozo": "$ 6.870,50",
+                "premioIndividual": "$ 6.870,50"
               },
               {
                 "aciertos": "3 aciertos",
-                "ganadores": 468,
+                "ganadores": 500,
                 "pozo": "$ 2.080,44",
                 "premioIndividual": "$ 2.080,44"
               },
               {
                 "aciertos": "2 aciertos",
-                "ganadores": 6,
-                "pozo": "$ 8.850.592,49",
-                "premioIndividual": "$ 8.850.592,49"
+                "ganadores": 9,
+                "pozo": "$ 9.369.003,30",
+                "premioIndividual": "$ 9.369.003,30"
               },
               {
                 "aciertos": "6 aciertos",
@@ -1359,18 +1505,18 @@
           {
             "nombre": "Brinco Junior Siempre Sale",
             "bolillas": [
-              1,
               10,
-              13,
-              14,
-              26,
-              35
+              23,
+              25,
+              29,
+              32,
+              36
             ],
             "premios": [
               {
                 "aciertos": "6 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 33.612.021,23",
+                "pozo": "$ 34.549.876,08",
                 "premioIndividual": "Vacante"
               }
             ]
@@ -1378,6 +1524,80 @@
         ]
       },
       "historico": [
+        {
+          "sorteo": 1382,
+          "fecha": "2026-11-29",
+          "modalidades": [
+            {
+              "nombre": "Brinco Tradicional",
+              "bolillas": [
+                1,
+                3,
+                8,
+                10,
+                26,
+                35
+              ],
+              "premios": [
+                {
+                  "aciertos": "6 aciertos",
+                  "ganadores": "Vacante",
+                  "pozo": "$ 801.596.709,19",
+                  "premioIndividual": "Vacante"
+                },
+                {
+                  "aciertos": "5 aciertos",
+                  "ganadores": 7,
+                  "pozo": "$ 960.644,89",
+                  "premioIndividual": "$ 960.644,89"
+                },
+                {
+                  "aciertos": "4 aciertos",
+                  "ganadores": 311,
+                  "pozo": "$ 7.135,34",
+                  "premioIndividual": "$ 7.135,34"
+                },
+                {
+                  "aciertos": "3 aciertos",
+                  "ganadores": 468,
+                  "pozo": "$ 2.080,44",
+                  "premioIndividual": "$ 2.080,44"
+                },
+                {
+                  "aciertos": "2 aciertos",
+                  "ganadores": 6,
+                  "pozo": "$ 8.850.592,49",
+                  "premioIndividual": "$ 8.850.592,49"
+                },
+                {
+                  "aciertos": "6 aciertos",
+                  "ganadores": "Vacante",
+                  "pozo": "Vacante",
+                  "premioIndividual": "Vacante"
+                }
+              ]
+            },
+            {
+              "nombre": "Brinco Junior Siempre Sale",
+              "bolillas": [
+                1,
+                10,
+                13,
+                14,
+                26,
+                35
+              ],
+              "premios": [
+                {
+                  "aciertos": "6 aciertos",
+                  "ganadores": "Vacante",
+                  "pozo": "$ 33.612.021,23",
+                  "premioIndividual": "Vacante"
+                }
+              ]
+            }
+          ]
+        },
         {
           "sorteo": 1381,
           "fecha": "2026-11-22",
