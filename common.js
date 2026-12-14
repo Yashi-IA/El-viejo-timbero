@@ -503,21 +503,21 @@ export const JUEGO_LABELS = {
 };
 
 export const JUEGO_LOGOS = {
-  quini6: '/logos/quini6.svg',
-  lotoPlus: '/logos/lotoplus.svg',
-  telekino: '/logos/telekino.svg',
-  brinco: '/logos/brinco.svg',
-  loto5: '/logos/loto5.svg',
-  laPoceada: '/logos/lapoceada.svg',
-  quinielaPlus: '/logos/quinielaplus.svg',
-  quinielas: '/logos/quinielas.svg'
+  quini6: 'https://images.seeklogo.com/logo-png/23/1/quini-6-logo-png_seeklogo-230523.png',
+  lotoPlus: 'https://loto.loteriadelaciudad.gob.ar/images/logos/logo-LOTO-plus.svg',
+  telekino: 'https://images.seeklogo.com/logo-png/20/1/telekino-logo-png_seeklogo-200519.png',
+  brinco: null,
+  loto5: 'https://images.seeklogo.com/logo-png/22/1/loto-5-logo-png_seeklogo-229514.png',
+  laPoceada: 'https://poceada.loteriadelaciudad.gob.ar/images/logos/logoPoceada.svg',
+  quinielaPlus: null,
+  quinielas: null
 };
 
 export function getGameLogoHtml(gameKey, size = 24, cls = 'game-logo-badge') {
   const src = JUEGO_LOGOS[gameKey];
   if (!src) return '';
   const alt = JUEGO_LABELS[gameKey] || gameKey;
-  return `<img class="${cls}" src="${src}" alt="${alt}" width="${size}" height="${size}" loading="lazy">`;
+  return `<img class="${cls}" src="${src}" alt="${alt}" height="${size}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'">`;
 }
 
 /**

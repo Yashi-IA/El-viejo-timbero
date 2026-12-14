@@ -32,9 +32,21 @@ let currentCombo = [];
 
 function syncGameLogo(gameKey) {
   const logoImg = document.getElementById('sim-game-logo');
-  if (logoImg && JUEGO_LOGOS[gameKey]) {
-    logoImg.src = JUEGO_LOGOS[gameKey];
+  if (!logoImg) return;
+  const src = JUEGO_LOGOS[gameKey];
+  if (src) {
+    logoImg.onerror = () => {
+      logoImg.style.display = 'none';
+      logoImg.hidden = true;
+    };
+    logoImg.hidden = false;
+    logoImg.style.display = '';
     logoImg.alt = JUEGO_LABELS[gameKey] || gameKey;
+    logoImg.src = src;
+  } else {
+    logoImg.removeAttribute('src');
+    logoImg.style.display = 'none';
+    logoImg.hidden = true;
   }
 }
 

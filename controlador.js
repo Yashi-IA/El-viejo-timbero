@@ -120,9 +120,22 @@ async function boot() {
     const g = gameSel.value;
     const cfg = GAME_CONFIG[g];
     const logoImg = document.getElementById('ctrl-game-logo');
-    if (logoImg && JUEGO_LOGOS[g]) {
-      logoImg.src = JUEGO_LOGOS[g];
-      logoImg.alt = JUEGO_LABELS[g] || g;
+    if (logoImg) {
+      const logoSrc = JUEGO_LOGOS[g];
+      if (logoSrc) {
+        logoImg.onerror = () => {
+          logoImg.style.display = 'none';
+          logoImg.hidden = true;
+        };
+        logoImg.hidden = false;
+        logoImg.style.display = '';
+        logoImg.alt = JUEGO_LABELS[g] || g;
+        logoImg.src = logoSrc;
+      } else {
+        logoImg.removeAttribute('src');
+        logoImg.style.display = 'none';
+        logoImg.hidden = true;
+      }
     }
     populateDrawSelectors();
     document.getElementById('ctrl-hint').textContent = cfg.hint;

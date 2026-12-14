@@ -1261,25 +1261,41 @@ main {
 }
 
 .qg-logo-img {
-  width: 38px;
-  height: 38px;
+  width: auto;
+  max-width: 78px;
+  height: 36px;
+  padding: 4px 7px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
   border-radius: 10px;
   object-fit: contain;
   flex-shrink: 0;
   box-shadow: var(--shadow-xs);
 }
 
+.qg-logo-img[hidden] {
+  display: none !important;
+}
+
 .game-logo-badge {
-  width: 24px;
+  width: auto;
+  max-width: 56px;
   height: 24px;
+  padding: 2px 5px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
   border-radius: 6px;
   object-fit: contain;
   flex-shrink: 0;
 }
 
 .game-logo-lg {
-  width: 46px;
-  height: 46px;
+  width: auto;
+  max-width: 116px;
+  height: 44px;
+  padding: 5px 10px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
   border-radius: 12px;
   object-fit: contain;
   flex-shrink: 0;
@@ -3845,17 +3861,20 @@ textarea.input-control:focus {
 
 @media (max-width: 640px) {
   .qg-logo-img {
-    width: 32px;
-    height: 32px;
+    max-width: 66px;
+    height: 30px;
+    padding: 3px 5px;
     border-radius: 8px;
   }
   .game-logo-badge {
-    width: 20px;
+    max-width: 48px;
     height: 20px;
+    padding: 2px 4px;
   }
   .game-logo-lg {
-    width: 38px;
-    height: 38px;
+    max-width: 96px;
+    height: 36px;
+    padding: 4px 8px;
   }
 }
 

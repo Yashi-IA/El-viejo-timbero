@@ -1,10 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://elviejotimbero.netlify.app/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://elviejotimbero.netlify.app/og-image.png</image:loc>
+      <image:title>El Viejo Timbero — Resultados Oficiales de Loterías y Quinielas de Argentina</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://elviejotimbero.netlify.app/quinielas.html</loc>
