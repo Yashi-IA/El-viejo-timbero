@@ -1,0 +1,102 @@
+{
+  "actualizadoEl": "2026-12-14T10:00:00-03:00",
+  "fuentesConsultadas": 4,
+  "destacadoEspecial": {
+    "etiqueta": "Sorteo Especial · Fin de Año",
+    "titulo": "Quini 6 Especial de Navidad y Fin de Año: cómo funciona el pozo multimillonario asegurado",
+    "descripcion": "Como cada diciembre, Lotería de Santa Fe celebra las ediciones extraordinarias de fin de año del Quini 6 con un Siempre Sale reforzado que reparte premios sí o sí entre quienes logren la mayor cantidad de aciertos. Repasá reglas, horarios y cómo controlar tu boleta.",
+    "url": "/reglas.html#quini6",
+    "fuente": "Redacción El Viejo Timbero",
+    "juegoRelacionado": "quini6"
+  },
+  "articulos": [
+    {
+      "id": "n-quini6-especial-fin-ano",
+      "titulo": "Quini 6 Especial de Navidad y Fin de Año: qué modalidades participan y cuándo cierra la recepción de apuestas",
+      "resumen": "El sorteo extraordinario de diciembre del Quini 6 concentra uno de los pozos más esperados del calendario argentino, con un Siempre Sale especial que se reparte sin quedar vacante y premios millonarios en Tradicional, La Segunda y Revancha.",
+      "categoria": "especiales",
+      "etiqueta": "Sorteo Especial",
+      "destacada": true,
+      "fuente": "Lotería de Santa Fe / Guía Especial",
+      "url": "/reglas.html#quini6",
+      "fecha": "2026-12-14T11:30:00-03:00"
+    },
+    {
+      "id": "n-lotoplus-pozo-record",
+      "titulo": "Loto Plus supera los $23.000 millones acumulados: cómo multiplica el Número Plus del 0 al 9",
+      "resumen": "El juego poceado de Lotería de la Ciudad de Buenos Aires mantiene un pozo histórico entre sus cuatro modalidades (Tradicional, Match, Desquite y Sale o Sale). Conocé cómo funciona el multiplicador del Número Plus.",
+      "categoria": "lotoPlus",
+      "etiqueta": "Pozo Récord",
+      "destacada": true,
+      "fuente": "Lotería de la Ciudad (LOTBA)",
+      "url": "/reglas.html#lotoplus",
+      "fecha": "2026-12-13T18:00:00-03:00"
+    },
+    {
+      "id": "n-telekino-navidad-extra",
+      "titulo": "Telekino de fin de año: premios adicionales al número de cartón y pozo especial en Rekino",
+      "resumen": "Además del pozo principal para los 15 aciertos, las ediciones extraordinarias de diciembre del Telekino suelen incorporar premios extra al número de cartón —como viviendas, vehículos y bonos en efectivo— junto al Rekino que siempre tiene ganadores.",
+      "categoria": "telekino",
+      "etiqueta": "Sorteo Especial",
+      "destacada": true,
+      "fuente": "Actualidad Telekino",
+      "url": "/reglas.html#telekino",
+      "fecha": "2026-12-12T16:15:00-03:00"
+    },
+    {
+      "id": "n-gordo-navidad-provincias",
+      "titulo": "Gordo de Navidad en Provincia, Ciudad y Santa Fe: qué tener en cuenta al controlar billetes enteros y fracciones",
+      "resumen": "Las loterías provinciales lanzan sus sorteos extraordinarios de Navidad y Reyes con billetes fraccionados. Revisá el número de sorteo, la fracción adquirida y los plazos oficiales de prescripción para cobrar sin inconvenientes.",
+      "categoria": "especiales",
+      "etiqueta": "Sorteo Especial",
+      "destacada": true,
+      "fuente": "Panorama Loterías Argentinas",
+      "url": "/reglas.html#impuestos",
+      "fecha": "2026-12-11T14:00:00-03:00"
+    },
+    {
+      "id": "n-brinco-junior-domingo",
+      "titulo": "Brinco Junior Siempre Sale: cómo funciona la segunda oportunidad de los domingos a las 21 hs",
+      "resumen": "Con el mismo ticket del Brinco tradicional, cada domingo participás automáticamente de Brinco Junior Siempre Sale, una modalidad pensada para asegurar ganadores con 5 aciertos cuando el pozo mayor queda vacante.",
+      "categoria": "brinco",
+      "etiqueta": "Agenda y Reglas",
+      "destacada": false,
+      "fuente": "Lotería de Santa Fe",
+      "url": "/reglas.html#brinco",
+      "fecha": "2026-12-10T19:00:00-03:00"
+    },
+    {
+      "id": "n-quinielas-feriados-fiestas",
+      "titulo": "Quinielas en diciembre y enero: horarios habituales de los 5 turnos diarios y avisos por feriados",
+      "resumen": "Durante los días previos a las fiestas, los sorteos de La Previa (10:15), Primera (12:00), Matutina (15:00), Vespertina (18:00) y Nocturna (21:00) pueden ajustar su cronograma en feriados nacionales. Verificá cada extracto oficial en vivo.",
+      "categoria": "quinielas",
+      "etiqueta": "Agenda y Reglas",
+      "destacada": false,
+      "fuente": "Guía de Quinielas AR",
+      "url": "/quinielas.html",
+      "fecha": "2026-12-09T12:30:00-03:00"
+    },
+    {
+      "id": "n-impuesto-premios-ley20630",
+      "titulo": "Si ganás un pozo millonario: cuánto descuenta la Ley 20.630 y qué documentación pide la agencia",
+      "resumen": "Todo premio que supera el mínimo no imponible tiene una retención efectiva del 27,9% aplicada directamente por el organismo oficial al momento del pago. Conocé los pasos y cuidados para conservar intacto tu comprobante.",
+      "categoria": "quini6",
+      "etiqueta": "Agenda y Reglas",
+      "destacada": false,
+      "fuente": "Guía Legal y Cobros",
+      "url": "/reglas.html#impuestos",
+      "fecha": "2026-12-08T10:45:00-03:00"
+    },
+    {
+      "id": "n-poceada-ciudad-diaria",
+      "titulo": "La Poceada de la Ciudad y Quiniela Plus: dos alternativas diarias que sortean de lunes a sábados",
+      "resumen": "A diferencia del Quini 6 o Loto Plus que sortean dos veces por semana, La Poceada de LOTBA y la Quiniela Plus bonaerense ofrecen extracciones diarias nocturnas con pozos acumulados y premios desde 5 o 6 aciertos.",
+      "categoria": "quinielas",
+      "etiqueta": "Actualidad",
+      "destacada": false,
+      "fuente": "Redacción El Viejo Timbero",
+      "url": "/reglas.html#otros",
+      "fecha": "2026-12-07T17:20:00-03:00"
+    }
+  ]
+}
