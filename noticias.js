@@ -75,7 +75,7 @@ function badgeClassFor(tipo) {
 }
 
 function renderBlogArticle(post, index) {
-  const isLead = Boolean(post.destacada) || index === 0;
+  const isLead = index === 0;
   const cats = Array.isArray(post.categorias) && post.categorias.length > 0 ? post.categorias.join(' ') : 'especiales';
   const fechaTexto = formatLongDateAR(post.fecha);
   const bodyHtml = renderBodyBlocks(post.cuerpo);
