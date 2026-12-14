@@ -1,0 +1,89 @@
+name: Actualizar Noticias de Loterías (El Viejo Timbero)
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 4 veces al día (08:23, 14:23, 20:23 y 00:23 hora Argentina)
+    - cron: '23 3,11,17,23 * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar-noticias:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio (main)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Recuperar último noticias.json desde rama datos (si existe)
+        run: |
+          if git ls-remote --exit-code --heads origin datos >/dev/null 2>&1; then
+            git fetch origin datos:refs/remotes/origin/datos
+            if git cat-file -e origin/datos:noticias.json 2>/dev/null; then
+              git show origin/datos:noticias.json > noticias.json
+              echo "Cargado noticias.json previo desde origin/datos."
+            else
+              echo "origin/datos aún no tiene noticias.json; se parte de main."
+            fi
+          else
+            echo "Rama datos aún no existe; se parte de main."
+          fi
+
+      - name: Instalar dependencias
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
+
+      - name: Buscar y actualizar noticias de loterías argentinas
+        run: npm run actualizar-noticias
+
+      - name: Publicar noticias.json únicamente en rama datos (0 deploys en Netlify)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          HAS_DATOS=false
+          if git show-ref --verify --quiet refs/remotes/origin/datos; then
+            HAS_DATOS=true
+          fi
+
+          if [ "$HAS_DATOS" = true ] && git cat-file -e origin/datos:noticias.json 2>/dev/null; then
+            if cmp -s <(git show origin/datos:noticias.json) noticias.json; then
+              echo "Sin noticias nuevas respecto a origin/datos."
+              exit 0
+            fi
+          fi
+
+          TMP_WT=$(mktemp -d)
+          if [ "$HAS_DATOS" = true ]; then
+            git worktree add -B datos "$TMP_WT" origin/datos
+          else
+            git worktree add --orphan -b datos "$TMP_WT"
+            (cd "$TMP_WT" && git rm -rf . >/dev/null 2>&1 || true)
+          fi
+
+          cp noticias.json "$TMP_WT/noticias.json"
+          cd "$TMP_WT"
+          git add noticias.json
+
+          if git diff --cached --quiet; then
+            echo "Sin cambios en noticias.json dentro del worktree."
+          else
+            git commit -m "chore(datos): actualizar noticias de loterías [skip netlify] [skip ci]"
+            git push origin datos
+            curl -sS "https://purge.jsdelivr.net/gh/Yashi-IA/El-viejo-timbero@datos/noticias.json" || true
+          fi
+
+          cd "$GITHUB_WORKSPACE"
+          git worktree remove --force "$TMP_WT"
