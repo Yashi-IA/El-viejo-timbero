@@ -1,9 +1,15 @@
 [build]
   publish = "."
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':!resultados.json' ':!sitemap.xml' ':!scripts' ':!.github' ':!README.md'"
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':!resultados.json' ':!noticias.json' ':!sitemap.xml' ':!scripts' ':!.github' ':!README.md'"
 
 [[headers]]
   for = "/resultados.json"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+    Content-Type = "application/json; charset=utf-8"
+
+[[headers]]
+  for = "/noticias.json"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
     Content-Type = "application/json; charset=utf-8"

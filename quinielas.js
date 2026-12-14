@@ -37,60 +37,73 @@ function updateLastUpdatedBadge() {
   }
 }
 
-async function boot() {
+async function boot(force = false) {
   initSuenosSearch();
+  const params = new URLSearchParams(window.location.search);
+  const paramProv = params.get('prov');
+  const initialProv = paramProv && ORDER.includes(paramProv) ? paramProv : 'ciudad';
+
   try {
-    data = await fetchResultados();
+    data = await fetchResultados({ force });
     updateLastUpdatedBadge();
     renderProvPills();
-    selectProvince('ciudad');
+    selectProvince(initialProv);
 
-    startAutoRefresh((freshData) => {
-      const prevProv = data?.quinielas?.[currentProv];
-      const prevFechas = Object.keys(prevProv?.fechas || {}).sort().reverse();
-      const prevLatestFecha = prevFechas[0] || null;
-      const prevLatestTurno = prevLatestFecha
-        ? getLatestPublishedTurno(prevProv.fechas[prevLatestFecha])
-        : null;
-      const wasViewingLatestFecha = !currentFecha || currentFecha === prevLatestFecha;
-      const wasViewingLatestTurno = wasViewingLatestFecha && (!currentTurno || currentTurno === prevLatestTurno);
+    if (!force) {
+      startAutoRefresh((freshData) => {
+        const prevProv = data?.quinielas?.[currentProv];
+        const prevFechas = Object.keys(prevProv?.fechas || {}).sort().reverse();
+        const prevLatestFecha = prevFechas[0] || null;
+        const prevLatestTurno = prevLatestFecha
+          ? getLatestPublishedTurno(prevProv.fechas[prevLatestFecha])
+          : null;
+        const wasViewingLatestFecha = !currentFecha || currentFecha === prevLatestFecha;
+        const wasViewingLatestTurno = wasViewingLatestFecha && (!currentTurno || currentTurno === prevLatestTurno);
 
-      data = freshData;
-      updateLastUpdatedBadge();
+        data = freshData;
+        updateLastUpdatedBadge();
 
-      const nextProv = data?.quinielas?.[currentProv];
-      const nextFechas = Object.keys(nextProv?.fechas || {}).sort().reverse();
-      const nextLatestFecha = nextFechas[0] || null;
+        const nextProv = data?.quinielas?.[currentProv];
+        const nextFechas = Object.keys(nextProv?.fechas || {}).sort().reverse();
+        const nextLatestFecha = nextFechas[0] || null;
 
-      if (wasViewingLatestFecha && nextLatestFecha) {
-        currentFecha = nextLatestFecha;
-        const nextLatestTurno = getLatestPublishedTurno(nextProv.fechas[currentFecha]);
-        if (wasViewingLatestTurno || !nextProv.fechas[currentFecha]?.[currentTurno]) {
-          currentTurno = nextLatestTurno;
+        if (wasViewingLatestFecha && nextLatestFecha) {
+          currentFecha = nextLatestFecha;
+          const nextLatestTurno = getLatestPublishedTurno(nextProv.fechas[currentFecha]);
+          if (wasViewingLatestTurno || !nextProv.fechas[currentFecha]?.[currentTurno]) {
+            currentTurno = nextLatestTurno;
+          }
+        } else if (currentFecha && !nextProv?.fechas?.[currentFecha]) {
+          currentFecha = nextLatestFecha;
+          currentTurno = currentFecha ? getLatestPublishedTurno(nextProv.fechas[currentFecha]) : null;
         }
-      } else if (currentFecha && !nextProv?.fechas?.[currentFecha]) {
-        currentFecha = nextLatestFecha;
-        currentTurno = currentFecha ? getLatestPublishedTurno(nextProv.fechas[currentFecha]) : null;
-      }
 
-      renderProvPills();
-      renderQuiniela();
-    });
+        renderProvPills();
+        renderQuiniela();
+      });
+    }
   } catch (err) {
     const root = document.getElementById('quiniela-root');
     if (root) {
-      root.innerHTML = `<div class="card">No se pudieron cargar los extractos de quinielas. Verificá tu conexión o reintentá en unos segundos.</div>`;
+      root.innerHTML = `
+        <div class="error-state-card">
+          <h3>No se pudieron cargar los extractos de quinielas</h3>
+          <p>Verificá tu conexión o reintentá en unos segundos.</p>
+          <button type="button" class="btn btn-primary" id="btn-retry-quinielas">Reintentar</button>
+        </div>
+      `;
+      document.getElementById('btn-retry-quinielas')?.addEventListener('click', () => boot(true));
     }
   }
 }
 
 function renderProvPills() {
   const wrap = document.getElementById('prov-pills');
-  if (!wrap) return;
+  if (!wrap || !data?.quinielas) return;
   wrap.innerHTML = ORDER.map(key => {
     const p = data.quinielas[key];
     if (!p) return '';
-    return `<button class="game-pill ${key === currentProv ? 'active' : ''}" data-prov="${key}">${p.nombre}</button>`;
+    return `<button type="button" class="game-pill ${key === currentProv ? 'active' : ''}" data-prov="${key}">${p.nombre}</button>`;
   }).join('');
 
   wrap.querySelectorAll('button[data-prov]').forEach(btn => {
@@ -137,7 +150,7 @@ function renderQuiniela() {
   const fechaOpts = fechas.map(f => `<option value="${f}" ${f === currentFecha ? 'selected' : ''}>${formatFechaAR(f)}</option>`).join('');
   const turnoPills = turnoKeys.map(k => {
     const t = turnosObj[k];
-    return `<button class="game-pill ${k === currentTurno ? 'active' : ''}" data-turno="${k}">${t.nombre} (${t.hora})</button>`;
+    return `<button type="button" class="game-pill ${k === currentTurno ? 'active' : ''}" data-turno="${k}">${t.nombre} (${t.hora})</button>`;
   }).join('');
 
   const extracto = turno.extracto || [];
@@ -170,7 +183,7 @@ function renderQuiniela() {
   root.innerHTML = `
     <section class="game-banner">
       <div class="banner-left">
-        <h1>Quiniela de ${prov.nombre}</h1>
+        <h2>Quiniela de ${prov.nombre}</h2>
         <div class="banner-meta">
           <span>Sorteo Nº <strong>${turno.sorteo || '-'}</strong></span>
           <span>•</span>
@@ -180,7 +193,7 @@ function renderQuiniela() {
       </div>
       <div class="banner-right">
         <div>
-          <label for="fecha-select" style="display:block;font-size:0.74rem;color:var(--muted);margin-bottom:4px;">Fecha del sorteo</label>
+          <label for="fecha-select" style="display:block;font-size:0.74rem;font-weight:700;color:var(--muted);margin-bottom:4px;">Fecha del sorteo</label>
           <select id="fecha-select" class="select-control">${fechaOpts}</select>
         </div>
       </div>
@@ -205,7 +218,8 @@ function renderQuiniela() {
 function initSuenosSearch() {
   const input = document.getElementById('suenos-search');
   const grid = document.getElementById('suenos-grid');
-  if (!grid) return;
+  if (!grid || grid.dataset.boundSuenos) return;
+  grid.dataset.boundSuenos = '1';
 
   const render = (q = '') => {
     const term = q.trim().toLowerCase();
@@ -217,7 +231,11 @@ function initSuenosSearch() {
       </div>
     `).join('');
   };
-  render();
+
+  const params = new URLSearchParams(window.location.search);
+  const initialQ = params.get('sueno') || '';
+  if (input && initialQ) input.value = initialQ;
+  render(initialQ);
   input?.addEventListener('input', (e) => render(e.target.value));
 }
 

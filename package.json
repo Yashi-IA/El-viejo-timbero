@@ -5,7 +5,8 @@
   "type": "module",
   "description": "Actualizador automático de resultados reales para El Viejo Timbero vía GitHub Actions",
   "scripts": {
-    "actualizar": "node scripts/actualizar-sorteos.mjs"
+    "actualizar": "node scripts/actualizar-sorteos.mjs",
+    "actualizar-noticias": "node scripts/actualizar-noticias.mjs"
   },
   "dependencies": {
     "cheerio": "^1.0.0"

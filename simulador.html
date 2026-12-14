@@ -1,56 +1,94 @@
 <!DOCTYPE html>
-<html lang="es-AR" data-theme="dark">
+<html lang="es-AR" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Simulador de Jugadas y Combinaciones — El Viejo Timbero</title>
   <meta name="description" content="Armá combinaciones recreativas para Quini 6, Loto Plus, Brinco, Loto 5, La Poceada y Quiniela Plus usando candados de números fijos, exclusiones y filtros estadísticos.">
   <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0F766E">
   <link rel="canonical" href="https://elviejotimbero.netlify.app/simulador.html">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
   <meta property="og:site_name" content="El Viejo Timbero">
   <meta property="og:title" content="Simulador de Jugadas y Combinaciones — El Viejo Timbero">
   <meta property="og:description" content="Armá combinaciones recreativas para Quini 6, Loto Plus, Brinco, Loto 5, La Poceada y Quiniela Plus usando candados de números fijos, exclusiones y filtros estadísticos.">
   <meta property="og:url" content="https://elviejotimbero.netlify.app/simulador.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
-  
 </head>
 <body>
+  <div class="top-ticker" role="region" aria-label="Pozos destacados en juego">
+    <div class="container top-ticker-inner">
+      <span class="ticker-tag">Pozos en juego</span>
+      <span id="ticker-text" class="ticker-text">Armá combinaciones recreativas con candados de números fijos y filtros de distribución</span>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/index.html" aria-label="Inicio de El Viejo Timbero">
-        <span class="brand-badge">TIMBERO</span>
-        <span>
-          <span class="brand-title"><span class="el-viejo">EL VIEJO</span> <span class="timbero">TIMBERO</span></span>
-          <span class="brand-sub">Resultados, control de boletas y guías oficiales</span>
-        </span>
+        <img class="brand-logo-img" src="/logo-horizontal.svg" alt="El Viejo Timbero — Resultados de Lotería y Quinielas Argentina" width="220" height="50">
       </a>
+
       <nav class="main-nav" aria-label="Navegación principal">
-          <a class="nav-pill" href="/index.html">Sorteos</a>
-          <a class="nav-pill" href="/quinielas.html">Quinielas</a>
-          <a class="nav-pill" href="/controlar-boleta.html">Controlar Boleta</a>
-          <a class="nav-pill active" href="/simulador.html">Simulador</a>
-          <a class="nav-pill" href="/mis-jugadas.html">Mis Jugadas</a>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Cambiar tema">☀️</button>
+        <a class="nav-pill" href="/index.html">Sorteos</a>
+        <a class="nav-pill" href="/quinielas.html">Quinielas <span class="live-badge"><span class="live-dot"></span>EN VIVO</span></a>
+        <a class="nav-pill" href="/noticias.html">Noticias</a>
+        <a class="nav-pill" href="/reglas.html">Reglas</a>
+        <a class="nav-pill active" href="/simulador.html">Simulador</a>
+        <a class="nav-pill" href="/mis-jugadas.html">Mis Jugadas</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="header-search-wrap">
+          <svg class="header-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="header-search" class="header-search-input" type="search" placeholder="Buscar sorteo, número o sueño..." aria-label="Buscar sorteo, número o sueño" autocomplete="off">
+          <div id="header-search-dropdown" class="search-dropdown" role="listbox" aria-label="Resultados de búsqueda"></div>
+        </div>
+        <a class="btn btn-primary btn-sm header-cta-desktop" href="/controlar-boleta.html">Controlar Boleta</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Cambiar a modo oscuro">🌙</button>
+        <button id="mobile-menu-toggle" class="mobile-menu-btn" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-drawer">☰</button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <div class="header-search-wrap" style="display:block;width:100%;">
+        <svg class="header-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="mobile-search" class="header-search-input" type="search" placeholder="Buscar sorteo, número o sueño..." aria-label="Buscar en el sitio" autocomplete="off">
+        <div id="mobile-search-dropdown" class="search-dropdown" role="listbox" aria-label="Resultados de búsqueda móvil"></div>
+      </div>
+      <nav class="mobile-drawer-links" aria-label="Navegación móvil">
+        <a class="nav-pill" href="/index.html">Sorteos</a>
+        <a class="nav-pill" href="/quinielas.html">Quinielas <span class="live-badge">EN VIVO</span></a>
+        <a class="nav-pill" href="/controlar-boleta.html">Controlar Boleta</a>
+        <a class="nav-pill" href="/noticias.html">Noticias</a>
+        <a class="nav-pill" href="/reglas.html">Reglas y Guías</a>
+        <a class="nav-pill active" href="/simulador.html">Simulador</a>
+        <a class="nav-pill" href="/mis-jugadas.html">Mis Jugadas</a>
+        <a class="nav-pill" href="/index.html#estadisticas">Estadísticas</a>
       </nav>
     </div>
   </header>
 
-  <!-- Contenedor publicitario oculto por CSS hasta que AdSense entregue un anuncio activo -->
-  <div class="container">
-    <div class="ad-slot" aria-label="Publicidad"></div>
-  </div>
-
   <main class="container">
-    
-    <section class="card">
-      <h1 style="margin-top:0;color:var(--amber);">Simulador de Boletas</h1>
+    <section class="card" style="border-top:4px solid var(--amber);">
+      <h1 style="margin-top:0;font-family:var(--font-serif);font-size:1.75rem;color:var(--text);">Simulador de Boletas</h1>
       <p style="color:var(--muted);margin-top:0;">Herramienta recreativa para armar combinaciones personalizadas: bloqueá tus números fijos con el candado, excluí los que no quieras usar y aplicá filtros de paridad, rango o suma total.</p>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:16px;">
         <div>
-          <label for="sim-juego" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:6px;">Juego de destino</label>
+          <label for="sim-juego" style="display:block;font-size:0.84rem;font-weight:700;margin-bottom:6px;">Juego de destino</label>
           <select id="sim-juego" class="select-control" style="width:100%;">
             <option value="quini6">Quini 6 (6 números / 00-45)</option>
             <option value="lotoPlus">Loto Plus (6 números / 00-45)</option>
@@ -61,11 +99,11 @@
           </select>
         </div>
         <div>
-          <label for="sim-nombre" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:6px;">Nombre de tu estrategia</label>
+          <label for="sim-nombre" style="display:block;font-size:0.84rem;font-weight:700;margin-bottom:6px;">Nombre de tu estrategia</label>
           <input id="sim-nombre" type="text" class="input-control" style="width:100%;" placeholder="Ej: Mi jugada equilibrada">
         </div>
         <div>
-          <label for="sim-excluir" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:6px;">Excluir números (separados por coma)</label>
+          <label for="sim-excluir" style="display:block;font-size:0.84rem;font-weight:700;margin-bottom:6px;">Excluir números (separados por coma)</label>
           <input id="sim-excluir" type="text" class="input-control" style="width:100%;" placeholder="Ej: 0, 13, 45">
         </div>
       </div>
@@ -73,9 +111,9 @@
       <div id="sim-slots" class="num-inputs-row"></div>
       <div id="sim-stats" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;"></div>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;padding:14px;background:var(--surface-2);border-radius:var(--radius-sm);border:1px solid var(--border);margin-bottom:16px;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;padding:16px;background:var(--surface-2);border-radius:var(--radius-sm);border:1px solid var(--border);margin-bottom:16px;">
         <div>
-          <label for="sim-paridad" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:6px;">Pares / Impares</label>
+          <label for="sim-paridad" style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:6px;">Pares / Impares</label>
           <select id="sim-paridad" class="select-control" style="width:100%;">
             <option value="any">Indistinto</option>
             <option value="equilibrado">Equilibrado (mitad y mitad)</option>
@@ -84,7 +122,7 @@
           </select>
         </div>
         <div>
-          <label for="sim-rango" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:6px;">Altos / Bajos</label>
+          <label for="sim-rango" style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:6px;">Altos / Bajos</label>
           <select id="sim-rango" class="select-control" style="width:100%;">
             <option value="any">Indistinto</option>
             <option value="equilibrado">Equilibrado</option>
@@ -93,8 +131,8 @@
           </select>
         </div>
         <div>
-          <label for="sim-suma" style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:6px;">Suma objetivo: <strong id="sim-suma-val">Sin límite</strong></label>
-          <input id="sim-suma" type="range" min="0" max="450" step="10" value="0" style="width:100%;">
+          <label for="sim-suma" style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:6px;">Suma objetivo: <strong id="sim-suma-val">Sin límite</strong></label>
+          <input id="sim-suma" type="range" min="0" max="450" step="10" value="0" style="width:100%;accent-color:var(--emerald);min-height:40px;">
         </div>
       </div>
 
@@ -104,6 +142,14 @@
         <button id="btn-sim-guardar" type="button" class="btn btn-amber">Guardar en Mis Jugadas</button>
       </div>
     </section>
+
+    <!-- Espacio publicitario reservado sin CLS -->
+    <div class="ad-zone">
+      <div class="ad-slot-reserved" role="complementary" aria-label="Espacio publicitario">
+        <span class="ad-label">Publicidad</span>
+        <div class="ad-slot" id="ad-simulador-mid"></div>
+      </div>
+    </div>
 
     <section class="editorial-section">
       <h2>¿Cómo funciona la probabilidad en los juegos poceados?</h2>
@@ -118,24 +164,32 @@
         </div>
       </div>
     </section>
-    
   </main>
-
-  <div class="container">
-    <div class="ad-slot" aria-label="Publicidad"></div>
-  </div>
 
   <footer class="site-footer">
     <div class="container">
-      <nav class="footer-links" aria-label="Enlaces legales e institucionales">
-        <a href="/acerca.html">Acerca del Proyecto</a>
-        <a href="/juego-responsable.html">Juego Responsable (+18)</a>
-        <a href="/privacidad.html">Política de Privacidad</a>
-        <a href="/terminos.html">Términos y Condiciones</a>
-        <a href="/contacto.html">Contacto</a>
-      </nav>
-      <p class="footer-legal">
-        <strong>Aviso Legal y Juego Responsable (+18):</strong> El Viejo Timbero es un portal informativo e independiente de consulta recreativa. No somos una entidad oficial de lotería, no vendemos boletos ni recibimos apuestas online. Ante cualquier discrepancia, siempre tiene validez exclusiva el extracto publicado por cada lotería oficial.
+      <div class="footer-top">
+        <div class="footer-brand-wrap">
+          <img class="footer-logo-img" src="/logo-horizontal.svg" alt="El Viejo Timbero" width="180" height="40">
+        </div>
+        <nav class="footer-links" aria-label="Enlaces legales e institucionales">
+          <a href="/reglas.html">Reglas y Guías</a>
+          <a href="/noticias.html">Noticias</a>
+          <a href="/acerca.html">Acerca del Proyecto</a>
+          <a href="/juego-responsable.html">Juego Responsable (+18)</a>
+          <a href="/privacidad.html">Política de Privacidad</a>
+          <a href="/terminos.html">Términos y Condiciones</a>
+          <a href="/contacto.html">Contacto</a>
+        </nav>
+      </div>
+      <div class="footer-legal-box">
+        <p class="footer-legal">
+          <strong>Aviso Legal y Juego Responsable (+18):</strong> El Viejo Timbero es un portal informativo e independiente de consulta recreativa destinado exclusivamente a mayores de 18 años. No somos una entidad oficial de lotería, no vendemos boletos ni recibimos apuestas online. Ante cualquier discrepancia, siempre tiene validez exclusiva el extracto oficial publicado por cada lotería reguladora.
+        </p>
+      </div>
+      <p class="footer-copy">
+        <span>© 2026 El Viejo Timbero — Portal informativo independiente de resultados de Argentina.</span>
+        <span>Ayuda gratuita: 0800-666-6006 (CABA) · 0800-444-4000 (PBA)</span>
       </p>
     </div>
   </footer>
