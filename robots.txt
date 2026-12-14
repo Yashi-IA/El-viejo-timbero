@@ -21,4 +21,4 @@ Allow: /
 Disallow: /superadmin
 Disallow: /panel-timbero.html
 
-Sitemap: https://elviejotimbero.netlify.app/sitemap.xml
+Sitemap: https://elviejotimbero.com.ar/sitemap.xml
