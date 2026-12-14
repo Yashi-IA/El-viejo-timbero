@@ -3,6 +3,18 @@
   ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':!resultados.json' ':!noticias.json' ':!blog.json' ':!agencias.json' ':!img-noticias' ':!sitemap.xml' ':!scripts' ':!.github' ':!README.md'"
 
 [[redirects]]
+  from = "https://elviejotimbero.netlify.app/*"
+  to = "https://elviejotimbero.com.ar/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.elviejotimbero.com.ar/*"
+  to = "https://elviejotimbero.com.ar/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/superadmin"
   to = "/panel-timbero.html"
   status = 200
