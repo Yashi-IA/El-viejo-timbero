@@ -1875,24 +1875,56 @@ async function runQuinielaWithFallbacks(provKey, data) {
   const attempts = [];
 
   if (cfg.laNacionUrl) {
-    attempts.push(['lanacion', () => updateQuinielaFromLaNacion(provKey, cfg.laNacionUrl, data)]);
+    attempts.push(['lanacion', async () => {
+      const html = await fetchHtml(cfg.laNacionUrl);
+      return parseQuinielaFromLaNacionHtml(provKey, html);
+    }]);
   }
   for (const lmUrl of cfg.loteriasMundialesUrls || []) {
-    attempts.push([`loteriasmundiales(${lmUrl.split('/').pop()})`, () => updateQuinielaFromLoteriasMundiales(provKey, lmUrl, data)]);
+    attempts.push([`loteriasmundiales(${lmUrl.split('/').pop()})`, async () => {
+      const html = await fetchHtml(lmUrl);
+      return parseQuinielaFromLoteriasMundialesHtml(provKey, html);
+    }]);
   }
 
+  const prov = data.quinielas[provKey];
+  if (!prov) return false;
+
+  const allParsed = [];
+  const usedSources = [];
   const errors = [];
+
   for (const [label, fn] of attempts) {
     try {
-      const res = await fn();
-      console.log(`[${res.updated ? 'ACTUALIZADO' : 'SIN CAMBIOS'}] quiniela:${provKey} | fuente=${label} | ${res.info}`);
-      return res.updated;
+      const parsedTurnos = await fn();
+      if (Array.isArray(parsedTurnos) && parsedTurnos.length > 0) {
+        allParsed.push(...parsedTurnos);
+        usedSources.push(`${label}:${parsedTurnos.length}`);
+      }
     } catch (err) {
       errors.push(`${label}: ${err.message}`);
     }
   }
-  console.warn(`[AVISO] quiniela:${provKey} falló en todas las fuentes -> ${errors.join(' | ')}`);
-  return false;
+
+  if (allParsed.length === 0) {
+    console.warn(`[AVISO] quiniela:${provKey} falló en todas las fuentes -> ${errors.join(' | ')}`);
+    return false;
+  }
+
+  // Combinar todos los turnos de todas las fuentes (priorizando entradas con letras si hay duplicado mismo fecha+turno)
+  const dedupMap = new Map();
+  for (const item of allParsed) {
+    if (!isValidIsoDate(item.fecha) || !item.spec?.key) continue;
+    const k = `${item.fecha}|${item.spec.key}`;
+    const prev = dedupMap.get(k);
+    if (!prev || (!prev.letras && item.letras)) {
+      dedupMap.set(k, item);
+    }
+  }
+
+  const res = mergeQuinielaTurnos(prov, [...dedupMap.values()]);
+  console.log(`[${res.updated ? 'ACTUALIZADO' : 'SIN CAMBIOS'}] quiniela:${provKey} | fuentes=[${usedSources.join(', ')}] | ${res.info}${errors.length ? ` | fallos=[${errors.join(' | ')}]` : ''}`);
+  return res.updated;
 }
 
 async function main() {

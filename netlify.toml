@@ -1,6 +1,16 @@
 [build]
   publish = "."
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':!resultados.json' ':!noticias.json' ':!sitemap.xml' ':!scripts' ':!.github' ':!README.md'"
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':!resultados.json' ':!noticias.json' ':!blog.json' ':!img-noticias' ':!sitemap.xml' ':!scripts' ':!.github' ':!README.md'"
+
+[[redirects]]
+  from = "/superadmin"
+  to = "/panel-timbero.html"
+  status = 200
+
+[[redirects]]
+  from = "/superadmin/"
+  to = "/panel-timbero.html"
+  status = 200
 
 [[headers]]
   for = "/resultados.json"
@@ -13,6 +23,24 @@
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
     Content-Type = "application/json; charset=utf-8"
+
+[[headers]]
+  for = "/blog.json"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+    Content-Type = "application/json; charset=utf-8"
+
+[[headers]]
+  for = "/panel-timbero.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/superadmin"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    Cache-Control = "no-store"
 
 [[headers]]
   for = "/*"

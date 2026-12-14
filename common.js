@@ -5,6 +5,9 @@ const RAW_DATOS_URL = 'https://raw.githubusercontent.com/Yashi-IA/El-viejo-timbe
 const JSDELIVR_DATOS_URL = 'https://cdn.jsdelivr.net/gh/Yashi-IA/El-viejo-timbero@datos/resultados.json';
 const RAW_NOTICIAS_URL = 'https://raw.githubusercontent.com/Yashi-IA/El-viejo-timbero/datos/noticias.json';
 const JSDELIVR_NOTICIAS_URL = 'https://cdn.jsdelivr.net/gh/Yashi-IA/El-viejo-timbero@datos/noticias.json';
+const RAW_BLOG_URL = 'https://raw.githubusercontent.com/Yashi-IA/El-viejo-timbero/datos/blog.json';
+const JSDELIVR_BLOG_URL = 'https://cdn.jsdelivr.net/gh/Yashi-IA/El-viejo-timbero@datos/blog.json';
+export const BLOG_PREVIEW_KEY = 'evt_admin_blog_preview';
 
 let _chromeInitialized = false;
 
@@ -279,6 +282,45 @@ export async function fetchNoticias({ force = false } = {}) {
 
   _cacheNoticias = await fetchGenericJson(`/noticias.json?t=${Date.now()}`, isValid, 4500);
   return _cacheNoticias;
+}
+
+let _cacheBlog = null;
+export async function fetchBlog({ force = false, ignorePreview = false } = {}) {
+  if (!ignorePreview) {
+    try {
+      const rawPreview = localStorage.getItem(BLOG_PREVIEW_KEY);
+      if (rawPreview) {
+        const parsed = JSON.parse(rawPreview);
+        if (parsed && Array.isArray(parsed.articulos)) {
+          return { ...parsed, _isPreview: true };
+        }
+      }
+    } catch (_) {
+      // Ignorar borrador local corrupto
+    }
+  }
+
+  if (!force && _cacheBlog) return _cacheBlog;
+  const isValid = (j) => j && typeof j === 'object' && Array.isArray(j.articulos);
+  const ts = Date.now();
+
+  const settled = await Promise.allSettled([
+    fetchGenericJson(`${JSDELIVR_BLOG_URL}?t=${ts}`, isValid, 4500),
+    fetchGenericJson(`${RAW_BLOG_URL}?t=${ts}`, isValid, 4500)
+  ]);
+
+  const valid = settled
+    .filter(r => r.status === 'fulfilled' && r.value)
+    .map(r => r.value);
+
+  if (valid.length > 0) {
+    valid.sort((a, b) => (new Date(b.actualizadoEl || 0).getTime() || 0) - (new Date(a.actualizadoEl || 0).getTime() || 0));
+    _cacheBlog = valid[0];
+    return _cacheBlog;
+  }
+
+  _cacheBlog = await fetchGenericJson(`/blog.json?t=${Date.now()}`, isValid, 4500);
+  return _cacheBlog;
 }
 
 export function startAutoRefresh(onUpdate, intervalMs = 60000) {
