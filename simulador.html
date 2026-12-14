@@ -1,25 +1,84 @@
 <!DOCTYPE html>
-<html lang="es-AR" data-theme="light">
+<html lang="es-AR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simulador de Jugadas, Filtros y Agencia Cercana — El Viejo Timbero</title>
-  <meta name="description" content="Armá tu boleta recreativa para Quini 6, Loto Plus, Brinco, Loto 5, La Poceada y Quiniela Plus con candados de números fijos, filtros estadísticos, prueba histórica y buscador de agencia oficial cercana.">
-  <meta name="robots" content="index, follow">
+  <title>Simulador de Quini 6, Loto Plus, Brinco y Mapa de Agencias Cercanas — El Viejo Timbero</title>
+  <meta name="description" content="Armá tu jugada para Quini 6, Loto Plus, Brinco, Loto 5, La Poceada y Quiniela Plus con candados de números fijos, filtros estadísticos, prueba histórica y mapa con ruta a las 3 agencias oficiales más cercanas.">
+  <meta name="keywords" content="simulador quini 6, generador numeros quini 6, simulador loto plus, agencias de loteria cercanas, como llegar agencia quiniela, combinar numeros brinco">
+  <meta name="author" content="El Viejo Timbero">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="geo.region" content="AR">
+  <meta name="geo.placename" content="Argentina">
   <meta name="theme-color" content="#0F766E">
+  <script>(function(){try{var t=localStorage.getItem('evt_theme')||'light';var r=document.documentElement;r.setAttribute('data-theme',t);r.style.colorScheme=t;r.style.backgroundColor=t==='dark'?'#0B1120':'#F8F9FA';var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#0B1120':'#0F766E');}catch(e){}})();</script>
   <link rel="canonical" href="https://elviejotimbero.netlify.app/simulador.html">
+  <link rel="alternate" hreflang="es-AR" href="https://elviejotimbero.netlify.app/simulador.html">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
   <meta property="og:site_name" content="El Viejo Timbero">
-  <meta property="og:title" content="Simulador de Jugadas y Combinaciones — El Viejo Timbero">
-  <meta property="og:description" content="El Laboratorio del Timbero: bloqueá tus números fijos, aplicá filtros, probá tu boleta contra sorteos recientes y encontrá tu agencia oficial más cercana.">
+  <meta property="og:title" content="Simulador de Jugadas y Agencias Cercanas — El Viejo Timbero">
+  <meta property="og:description" content="Generá combinaciones con filtros estadísticos, probalas contra sorteos anteriores y trazá la ruta a las 3 agencias oficiales más cercanas.">
   <meta property="og:url" content="https://elviejotimbero.netlify.app/simulador.html">
+  <meta property="og:image" content="https://elviejotimbero.netlify.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Simulador de Jugadas y Agencias Cercanas — El Viejo Timbero">
+  <meta name="twitter:description" content="Armá tu boleta recreativa de Quini 6, Loto Plus o Brinco y encontrá el recorrido hacia las 3 agencias oficiales más cercanas.">
+  <meta name="twitter:image" content="https://elviejotimbero.netlify.app/og-image.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Simulador de Jugadas y Buscador de Agencias Oficiales — El Viejo Timbero",
+        "url": "https://elviejotimbero.netlify.app/simulador.html",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "inLanguage": "es-AR",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "ARS" },
+        "description": "Generador estadístico de combinaciones para Quini 6, Loto Plus, Brinco, Loto 5 Plus, La Poceada y Quiniela Plus con buscador de ruta hacia las 3 agencias oficiales más cercanas."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://elviejotimbero.netlify.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Simulador de Jugadas", "item": "https://elviejotimbero.netlify.app/simulador.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Cómo encuentro las 3 agencias oficiales más cercanas para hacer mi jugada?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Luego de generar tu combinación en el simulador, usá el buscador de agencias con tu ubicación actual o escribiendo tu barrio/localidad. El mapa muestra las 3 agencias oficiales más cercanas con su distancia y recorrido paso a paso a pie o en auto."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿El simulador realiza apuestas con dinero real?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. El simulador es una herramienta gratuita y recreativa para armar y probar combinaciones numéricas. La jugada oficial debe validarse en una agencia de lotería habilitada."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <div class="top-ticker" role="region" aria-label="Pozos destacados en juego">
@@ -54,8 +113,8 @@
           <div id="header-search-dropdown" class="search-dropdown" role="listbox" aria-label="Resultados de búsqueda"></div>
         </div>
         <a class="btn btn-primary btn-sm header-cta-desktop" href="/controlar-boleta.html">Controlar Boleta</a>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Cambiar a modo oscuro">🌙</button>
-        <button id="mobile-menu-toggle" class="mobile-menu-btn" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-drawer">☰</button>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Cambiar a modo oscuro"><svg class="ui-icon icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="ui-icon icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+        <button id="mobile-menu-toggle" class="mobile-menu-btn" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-drawer"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
       </div>
     </div>
 
@@ -96,14 +155,17 @@
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:16px;">
         <div>
           <label for="sim-juego" style="display:block;font-size:0.84rem;font-weight:700;margin-bottom:6px;">Juego de destino</label>
-          <select id="sim-juego" class="select-control" style="width:100%;">
-            <option value="quini6">Quini 6 (6 números / 00-45)</option>
-            <option value="lotoPlus">Loto Plus (6 números / 00-45)</option>
-            <option value="brinco">Brinco (6 números / 00-39)</option>
-            <option value="loto5">Loto 5 Plus (5 números / 00-36)</option>
-            <option value="laPoceada">La Poceada (8 números / 00-99)</option>
-            <option value="quinielaPlus">Quiniela Plus (8 números / 00-99)</option>
-          </select>
+          <div class="sim-juego-row">
+            <img id="sim-game-logo" class="qg-logo-img" src="https://images.seeklogo.com/logo-png/23/1/quini-6-logo-png_seeklogo-230523.png" alt="Quini 6" height="36" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.hidden=true">
+            <select id="sim-juego" class="select-control">
+              <option value="quini6">Quini 6 (6 números / 00-45)</option>
+              <option value="lotoPlus">Loto Plus (6 números / 00-45)</option>
+              <option value="brinco">Brinco (6 números / 00-39)</option>
+              <option value="loto5">Loto 5 Plus (5 números / 00-36)</option>
+              <option value="laPoceada">La Poceada (8 números / 00-99)</option>
+              <option value="quinielaPlus">Quiniela Plus (8 números / 00-99)</option>
+            </select>
+          </div>
         </div>
         <div>
           <label for="sim-nombre" style="display:block;font-size:0.84rem;font-weight:700;margin-bottom:6px;">Nombre de tu estrategia</label>
@@ -153,31 +215,45 @@
         <button id="btn-sim-probar" type="button" class="btn btn-outline">Probar en últimos sorteos</button>
       </div>
 
+      <!-- Indicación directa para ir a jugar la boleta a las 3 agencias más cercanas -->
+      <div class="sim-agency-nudge" id="sim-agency-nudge">
+        <div class="sim-agency-nudge-text">
+          <svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div>
+            <strong>¿Ya tenés tu jugada? Mirá cómo llegar a las 3 agencias más cercanas</strong>
+            <span>Marcamos el camino en el mapa y te mostramos la distancia exacta a cada una.</span>
+          </div>
+        </div>
+        <button id="btn-nudge-agencias" type="button" class="btn btn-primary btn-sm">Ver 3 agencias y ruta</button>
+      </div>
+
       <!-- Resultado de prueba histórica -->
       <div id="sim-history-result"></div>
     </section>
 
-    <!-- MÓDULO: LLEVÁ TU BOLETA A LA AGENCIA OFICIAL MÁS CERCANA + RED DE AGENCIEROS -->
-    <section id="agencia-cercana-card" class="agency-bridge-grid" aria-label="Encontrar agencia oficial cercana y red de agencieros">
+    <!-- MÓDULO: LLEVÁ TU BOLETA A LAS 3 AGENCIAS MÁS CERCANAS + RED DE AGENCIEROS -->
+    <section id="agencia-cercana-card" class="agency-bridge-grid" aria-label="Encontrar las 3 agencias oficiales más cercanas y red de agencieros">
       <article class="card agency-finder-card">
         <span class="badge badge-ultimo" style="margin-bottom:8px;">Juego oficial presencial (+18)</span>
-        <h2>¿Te gustó tu boleta? Jugala en tu agencia oficial más cercana</h2>
-        <p>El Viejo Timbero no vende boletos online. Una vez que elegís tu combinación en el simulador, podés encontrar rápidamente la agencia oficial habilitada más cercana a tu ubicación o barrio para realizar tu jugada legalmente.</p>
+        <h2>¿Te gustó tu boleta? Llegá directo a las 3 agencias más cercanas</h2>
+        <p>El Viejo Timbero no vende boletos online. Ingresá tu barrio o activá tu ubicación para ver las <strong>3 agencias oficiales más cercanas</strong>, a cuánta distancia está cada una y el <strong>camino marcado en el mapa paso a paso</strong>.</p>
         <div class="agency-search-row">
-          <input id="agencia-zona-input" type="text" class="input-control" placeholder="Tu barrio o ciudad (ej: Palermo, Rosario, Córdoba)..." aria-label="Ingresar barrio o ciudad">
-          <button id="btn-buscar-zona" type="button" class="btn btn-primary">Buscar en Mapa</button>
-          <button id="btn-buscar-gps" type="button" class="btn btn-outline">Cerca mío (GPS)</button>
+          <input id="agencia-zona-input" type="text" class="input-control" placeholder="Tu calle, barrio o ciudad (ej: Palermo, Rosario, Córdoba)..." aria-label="Ingresar calle, barrio o ciudad">
+          <button id="btn-buscar-zona" type="button" class="btn btn-primary">Ver 3 agencias y ruta</button>
+          <button id="btn-buscar-gps" type="button" class="btn btn-outline">Usar mi ubicación (GPS)</button>
         </div>
-        <p style="margin:10px 0 0;font-size:0.78rem;color:var(--muted);">Se abre Google Maps mostrando agencias oficiales de lotería y quiniela en tu zona. No guardamos ni rastreamos tu ubicación.</p>
+        <p style="margin:10px 0 0;font-size:0.78rem;color:var(--muted);">No guardamos ni rastreamos tu ubicación. Calculamos las distancias en vivo en tu navegador.</p>
       </article>
 
       <article class="card agency-partner-card">
         <span class="badge badge-warn" style="margin-bottom:8px;">Red de Agencias Oficiales</span>
         <h2>¿Sos agenciero oficial?</h2>
-        <p>Estamos construyendo el directorio geolocalizado de agencias oficiales de toda la Argentina para que los vecinos que arman su boleta en nuestro simulador encuentren tu local con dirección, horarios y número de agencia.</p>
+        <p>Sumá tu agencia al directorio geolocalizado para que los vecinos que arman su boleta en el simulador vean tu local primero, con dirección, horarios y ruta marcada en el mapa.</p>
         <a class="btn btn-amber" href="/contacto.html?motivo=agencia">Sumar mi agencia al directorio →</a>
       </article>
     </section>
+
+    <section id="agency-results-panel" class="card agency-results-panel" style="margin-top:16px;" hidden aria-live="polite"></section>
 
     <section class="editorial-section">
       <h2>¿Cómo funciona la probabilidad y la combinatoria en los juegos poceados?</h2>

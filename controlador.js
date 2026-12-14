@@ -1,4 +1,4 @@
-import { initTheme, fetchResultados, startAutoRefresh, formatFechaAR, pad2, showToast, computeQuini6PremioExtra } from '/common.js';
+import { initTheme, fetchResultados, startAutoRefresh, formatFechaAR, pad2, showToast, computeQuini6PremioExtra, JUEGO_LOGOS, JUEGO_LABELS } from '/common.js';
 import { saveJugada } from '/storage.js';
 
 initTheme();
@@ -119,6 +119,24 @@ async function boot() {
   const updateInputs = (prefill = []) => {
     const g = gameSel.value;
     const cfg = GAME_CONFIG[g];
+    const logoImg = document.getElementById('ctrl-game-logo');
+    if (logoImg) {
+      const logoSrc = JUEGO_LOGOS[g];
+      if (logoSrc) {
+        logoImg.onerror = () => {
+          logoImg.style.display = 'none';
+          logoImg.hidden = true;
+        };
+        logoImg.hidden = false;
+        logoImg.style.display = '';
+        logoImg.alt = JUEGO_LABELS[g] || g;
+        logoImg.src = logoSrc;
+      } else {
+        logoImg.removeAttribute('src');
+        logoImg.style.display = 'none';
+        logoImg.hidden = true;
+      }
+    }
     populateDrawSelectors();
     document.getElementById('ctrl-hint').textContent = cfg.hint;
     const wrap = document.getElementById('ctrl-inputs');

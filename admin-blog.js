@@ -1,17 +1,21 @@
 import {
   fetchBlog,
   fetchNoticias,
+  fetchAgencias,
   formatDateTimeAR,
   showToast,
   BLOG_PREVIEW_KEY,
-  NOTICIAS_PREVIEW_KEY
+  NOTICIAS_PREVIEW_KEY,
+  AGENCIAS_PREVIEW_KEY
 } from '/common.js';
+import { geocodeAddressAR } from '/agencias-finder.js';
 
 const REPO_OWNER = 'Yashi-IA';
 const REPO_NAME = 'El-viejo-timbero';
 const DATA_BRANCH = 'datos';
 const BLOG_PATH = 'blog.json';
 const WIRE_PATH = 'noticias.json';
+const AGENCIAS_PATH = 'agencias.json';
 const IMG_DIR = 'img-noticias';
 const JSDELIVR_BASE = `https://cdn.jsdelivr.net/gh/${REPO_OWNER}/${REPO_NAME}@${DATA_BRANCH}`;
 
@@ -23,7 +27,7 @@ const TOKEN_KEY = 'evt_admin_gh_token';
 const THEME_KEY = 'evt_theme';
 
 let state = {
-  mode: 'blog', // 'blog' | 'wire'
+  mode: 'blog', // 'blog' | 'wire' | 'agencias'
   actualizadoEl: new Date().toISOString(),
   articulos: [],
   editingId: null,
@@ -37,6 +41,11 @@ let state = {
   wireEditingId: null,
   wireFormDirty: false,
   wireDirty: false,
+  agActualizadoEl: new Date().toISOString(),
+  agencias: [],
+  agEditingId: null,
+  agFormDirty: false,
+  agDirty: false,
   publishing: false
 };
 
@@ -175,20 +184,22 @@ function nowISOAR() {
 // ============================================================================
 function initAdminTheme() {
   const saved = localStorage.getItem(THEME_KEY) || 'light';
-  document.documentElement.setAttribute('data-theme', saved);
-  const btn = document.getElementById('admin-theme-btn');
-  const syncBtn = () => {
-    if (!btn) return;
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    btn.textContent = isDark ? '☀️' : '🌙';
+  const apply = (theme) => {
+    const normalized = theme === 'dark' ? 'dark' : 'light';
+    const root = document.documentElement;
+    root.setAttribute('data-theme', normalized);
+    root.style.colorScheme = normalized;
+    root.style.backgroundColor = normalized === 'dark' ? '#0B1120' : '#F8F9FA';
+    const m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', normalized === 'dark' ? '#0B1120' : '#0F172A');
   };
-  syncBtn();
+  apply(saved);
+  const btn = document.getElementById('admin-theme-btn');
   if (btn) {
     btn.addEventListener('click', () => {
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
+      apply(next);
       localStorage.setItem(THEME_KEY, next);
-      syncBtn();
     });
   }
 }
@@ -412,7 +423,12 @@ function setImagePreview(src, metaText = '') {
 function syncDirtyBar() {
   const bar = document.getElementById('admin-dirty-bar');
   if (!bar) return;
-  const hasDirty = state.mode === 'wire' ? state.wireDirty : state.dirty;
+  const hasDirty =
+    state.mode === 'wire'
+      ? state.wireDirty
+      : state.mode === 'agencias'
+        ? state.agDirty
+        : state.dirty;
   bar.hidden = !hasDirty;
 }
 
@@ -426,12 +442,19 @@ function setWireDirty(flag) {
   syncDirtyBar();
 }
 
+function setAgDirty(flag) {
+  state.agDirty = flag;
+  syncDirtyBar();
+}
+
 function switchAdminMode(mode) {
-  state.mode = mode === 'wire' ? 'wire' : 'blog';
+  state.mode = mode === 'wire' ? 'wire' : mode === 'agencias' ? 'agencias' : 'blog';
   document.getElementById('tab-mode-blog')?.classList.toggle('active', state.mode === 'blog');
   document.getElementById('tab-mode-wire')?.classList.toggle('active', state.mode === 'wire');
+  document.getElementById('tab-mode-agencias')?.classList.toggle('active', state.mode === 'agencias');
   document.getElementById('admin-panel-blog').hidden = state.mode !== 'blog';
   document.getElementById('admin-panel-wire').hidden = state.mode !== 'wire';
+  document.getElementById('admin-panel-agencias').hidden = state.mode !== 'agencias';
   syncDirtyBar();
 }
 
@@ -606,7 +629,7 @@ function renderPostsList() {
             <div class="admin-post-item-meta">
               <span class="badge ${isFirst ? 'badge-warn' : 'badge-info'}">${isFirst ? '★ 1ª Tapa' : `#${idx + 1}`}</span>
               <span>${escapeHtml(a.fecha || '')}</span>
-              ${hasImg ? '<span>📷 Con foto</span>' : ''}
+              ${hasImg ? '<span>Con foto</span>' : ''}
             </div>
             <strong>${escapeHtml(a.titulo)}</strong>
           </div>
@@ -955,6 +978,228 @@ async function loadLiveWire({ force = false } = {}) {
 }
 
 // ============================================================================
+// SECCIÓN 3: AGENCIAS OFICIALES (agencias.json)
+// ============================================================================
+function updateAgPreviewResetButton() {
+  const btn = document.getElementById('btn-clear-ag-preview');
+  if (btn) btn.hidden = !localStorage.getItem(AGENCIAS_PREVIEW_KEY);
+}
+
+function clearAgForm() {
+  state.agEditingId = null;
+  state.agFormDirty = false;
+  document.getElementById('ag-id').value = '';
+  document.getElementById('ag-nombre').value = '';
+  document.getElementById('ag-numero').value = '';
+  document.getElementById('ag-direccion').value = '';
+  document.getElementById('ag-localidad').value = '';
+  document.getElementById('ag-provincia').value = 'CABA';
+  document.getElementById('ag-horario').value = '';
+  document.getElementById('ag-telefono').value = '';
+  document.getElementById('ag-lat').value = '';
+  document.getElementById('ag-lng').value = '';
+  document.getElementById('ag-activa').checked = true;
+  document.getElementById('ag-editor-heading').textContent = 'Agregar agencia oficial';
+  document.getElementById('btn-save-ag').textContent = 'Guardar agencia en lista';
+  renderAgList();
+}
+
+function loadAgIntoForm(item) {
+  state.agEditingId = item.id;
+  state.agFormDirty = false;
+  document.getElementById('ag-id').value = item.id || '';
+  document.getElementById('ag-nombre').value = item.nombre || '';
+  document.getElementById('ag-numero').value = item.numeroAgencia || '';
+  document.getElementById('ag-direccion').value = item.direccion || '';
+  document.getElementById('ag-localidad').value = item.localidad || '';
+  document.getElementById('ag-provincia').value = item.provincia || 'CABA';
+  document.getElementById('ag-horario').value = item.horario || '';
+  document.getElementById('ag-telefono').value = item.telefono || '';
+  document.getElementById('ag-lat').value = item.lat ?? '';
+  document.getElementById('ag-lng').value = item.lng ?? '';
+  document.getElementById('ag-activa').checked = item.activa !== false;
+  document.getElementById('ag-editor-heading').textContent = 'Editando agencia';
+  document.getElementById('btn-save-ag').textContent = 'Actualizar agencia en lista';
+  renderAgList();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function upsertAgFromForm() {
+  const nombre = document.getElementById('ag-nombre').value.trim();
+  const direccion = document.getElementById('ag-direccion').value.trim();
+  const localidad = document.getElementById('ag-localidad').value.trim();
+  const lat = Number(document.getElementById('ag-lat').value);
+  const lng = Number(document.getElementById('ag-lng').value);
+
+  if (!nombre || !direccion || !localidad || !Number.isFinite(lat) || !Number.isFinite(lng)) {
+    showToast('Completá nombre, dirección, localidad y coordenadas válidas.');
+    return false;
+  }
+
+  const id = state.agEditingId || `ag-${slugify(nombre)}-${Date.now().toString(36).slice(-4)}`;
+  const item = {
+    id,
+    nombre,
+    numeroAgencia: document.getElementById('ag-numero').value.trim(),
+    direccion,
+    localidad,
+    provincia: document.getElementById('ag-provincia').value,
+    horario: document.getElementById('ag-horario').value.trim(),
+    telefono: document.getElementById('ag-telefono').value.trim(),
+    lat: Number(lat.toFixed(6)),
+    lng: Number(lng.toFixed(6)),
+    activa: document.getElementById('ag-activa').checked
+  };
+
+  const idx = state.agencias.findIndex((a) => a.id === id);
+  if (idx >= 0) {
+    state.agencias[idx] = item;
+  } else {
+    state.agencias.unshift(item);
+  }
+
+  state.agEditingId = id;
+  state.agFormDirty = false;
+  setAgDirty(true);
+  renderAgList();
+  return true;
+}
+
+function renderAgList() {
+  const listEl = document.getElementById('admin-ag-list');
+  const countEl = document.getElementById('ag-count');
+  const metaEl = document.getElementById('ag-last-updated');
+  if (!listEl) return;
+
+  if (countEl) countEl.textContent = String(state.agencias.length);
+  if (metaEl) {
+    const isPreview = Boolean(localStorage.getItem(AGENCIAS_PREVIEW_KEY));
+    metaEl.textContent = isPreview
+      ? 'Mostrando vista previa local'
+      : `Actualizado: ${formatDateTimeAR(state.agActualizadoEl)}`;
+  }
+
+  if (state.agencias.length === 0) {
+    listEl.innerHTML = '<p class="admin-empty-msg">Todavía no hay agencias cargadas en el directorio oficial.</p>';
+    return;
+  }
+
+  listEl.innerHTML = state.agencias.map((ag) => {
+    const isEditing = state.agEditingId === ag.id;
+    const active = ag.activa !== false;
+    return `
+      <div class="admin-post-item ${isEditing ? 'editing' : ''}" data-id="${escapeHtml(ag.id)}">
+        <div class="admin-post-item-info">
+          <div class="admin-post-item-meta">
+            <span class="badge ${active ? 'badge-ultimo' : 'badge-warn'}">${active ? 'Activa' : 'Pausada'}</span>
+            ${ag.numeroAgencia ? `<span>Nº ${escapeHtml(ag.numeroAgencia)}</span>` : ''}
+            <span>${escapeHtml(ag.localidad || '')}</span>
+          </div>
+          <strong>${escapeHtml(ag.nombre)}</strong>
+          <span style="font-size:0.78rem;color:var(--muted);display:block;margin-top:2px;">${escapeHtml(ag.direccion)}</span>
+        </div>
+        <div class="admin-post-item-actions">
+          <button type="button" class="mini-tab" data-ag-action="edit" data-id="${escapeHtml(ag.id)}">Editar</button>
+          <button type="button" class="mini-tab" data-ag-action="toggle" data-id="${escapeHtml(ag.id)}">${active ? 'Pausar' : 'Activar'}</button>
+          <button type="button" class="mini-tab admin-btn-del" data-ag-action="delete" data-id="${escapeHtml(ag.id)}">Borrar</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function saveAgLocalPreview() {
+  if (state.agFormDirty && document.getElementById('ag-nombre').value.trim()) {
+    if (!upsertAgFromForm()) return;
+  }
+  const payload = {
+    actualizadoEl: nowISOAR(),
+    agencias: state.agencias
+  };
+  localStorage.setItem(AGENCIAS_PREVIEW_KEY, JSON.stringify(payload));
+  updateAgPreviewResetButton();
+  showToast('Vista previa de agencias guardada. Abrí el Simulador para probarlas.');
+}
+
+async function publishAgLive() {
+  if (state.publishing) return;
+
+  if (state.agFormDirty && document.getElementById('ag-nombre').value.trim()) {
+    if (!upsertAgFromForm()) return;
+  }
+
+  const token = getToken();
+  if (!token) {
+    const details = document.getElementById('admin-gh-details');
+    if (details) details.open = true;
+    document.getElementById('admin-gh-token')?.focus();
+    showToast('Pegá primero tu token de GitHub arriba para publicar agencias en vivo.');
+    return;
+  }
+
+  const btn = document.getElementById('btn-publish-ag');
+  const dirtyBtn = document.getElementById('admin-dirty-publish-btn');
+  state.publishing = true;
+  if (btn) { btn.disabled = true; btn.textContent = 'Publicando...'; }
+  if (dirtyBtn) { dirtyBtn.disabled = true; dirtyBtn.textContent = 'Publicando...'; }
+
+  try {
+    state.agActualizadoEl = nowISOAR();
+    const payload = {
+      actualizadoEl: state.agActualizadoEl,
+      agencias: state.agencias
+    };
+    const jsonStr = `${JSON.stringify(payload, null, 2)}\n`;
+    await uploadFileToDatos(
+      AGENCIAS_PATH,
+      utf8ToBase64(jsonStr),
+      `agencias: actualizar directorio oficial (${state.agencias.length} agencias)`,
+      token
+    );
+    await purgeJsDelivr(AGENCIAS_PATH);
+    localStorage.removeItem(AGENCIAS_PREVIEW_KEY);
+    updateAgPreviewResetButton();
+    setAgDirty(false);
+    renderAgList();
+    showToast('✓ Directorio de agencias publicado en vivo.');
+  } catch (err) {
+    showToast(`Error al publicar agencias: ${err.message}`);
+  } finally {
+    state.publishing = false;
+    if (btn) { btn.disabled = false; btn.textContent = 'Publicar agencias en vivo'; }
+    if (dirtyBtn) { dirtyBtn.disabled = false; dirtyBtn.textContent = 'Publicar en vivo'; }
+  }
+}
+
+async function loadLiveAgencias({ force = false } = {}) {
+  try {
+    const rawPreview = localStorage.getItem(AGENCIAS_PREVIEW_KEY);
+    let data = null;
+    if (rawPreview) {
+      data = await fetchAgencias({ force, ignorePreview: false });
+    } else if (getToken()) {
+      try {
+        data = await ghReadJsonOnDatos(AGENCIAS_PATH, getToken());
+      } catch (_) {
+        data = await fetchAgencias({ force: true, ignorePreview: true });
+      }
+    } else {
+      data = await fetchAgencias({ force, ignorePreview: true });
+    }
+
+    state.agActualizadoEl = data?.actualizadoEl || nowISOAR();
+    state.agencias = Array.isArray(data?.agencias) ? structuredClone(data.agencias) : [];
+    renderAgList();
+    updateAgPreviewResetButton();
+  } catch (err) {
+    const listEl = document.getElementById('admin-ag-list');
+    if (listEl) {
+      listEl.innerHTML = `<p class="admin-error-msg">No se pudieron cargar las agencias (${escapeHtml(err.message)}).</p>`;
+    }
+  }
+}
+
+// ============================================================================
 // INICIALIZACIÓN DEL WORKSPACE
 // ============================================================================
 let _workspaceBound = false;
@@ -962,6 +1207,7 @@ function initWorkspace() {
   if (_workspaceBound) {
     loadLiveArticles({ force: true });
     loadLiveWire({ force: true });
+    loadLiveAgencias({ force: true });
     return;
   }
   _workspaceBound = true;
@@ -970,6 +1216,7 @@ function initWorkspace() {
   document.getElementById('wire-fecha').value = todayISOAR();
   clearForm();
   clearWireForm();
+  clearAgForm();
 
   // Selector de tabs Blog / Breves
   document.querySelectorAll('[data-admin-mode]').forEach((tab) => {
@@ -1105,10 +1352,12 @@ function initWorkspace() {
 
   document.getElementById('admin-dirty-preview-btn').addEventListener('click', () => {
     if (state.mode === 'wire') saveWireLocalPreview();
+    else if (state.mode === 'agencias') saveAgLocalPreview();
     else saveLocalPreview();
   });
   document.getElementById('admin-dirty-publish-btn').addEventListener('click', () => {
     if (state.mode === 'wire') publishWireLive();
+    else if (state.mode === 'agencias') publishAgLive();
     else publishLive();
   });
 
@@ -1255,8 +1504,92 @@ function initWorkspace() {
     }
   });
 
+  // Botones y formulario Agencias Oficiales
+  document.getElementById('ag-form')?.addEventListener('input', () => {
+    state.agFormDirty = true;
+  });
+  document.getElementById('btn-new-ag')?.addEventListener('click', clearAgForm);
+  document.getElementById('ag-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (upsertAgFromForm()) {
+      showToast('Agencia guardada en la lista. Tocá "Publicar agencias en vivo".');
+    }
+  });
+  document.getElementById('btn-preview-ag')?.addEventListener('click', saveAgLocalPreview);
+  document.getElementById('btn-publish-ag')?.addEventListener('click', publishAgLive);
+  document.getElementById('btn-reload-ag')?.addEventListener('click', async () => {
+    localStorage.removeItem(AGENCIAS_PREVIEW_KEY);
+    setAgDirty(false);
+    await loadLiveAgencias({ force: true });
+    showToast('Agencias recargadas.');
+  });
+  document.getElementById('btn-clear-ag-preview')?.addEventListener('click', async () => {
+    localStorage.removeItem(AGENCIAS_PREVIEW_KEY);
+    updateAgPreviewResetButton();
+    setAgDirty(false);
+    await loadLiveAgencias({ force: true });
+    showToast('Vista previa de agencias descartada.');
+  });
+  document.getElementById('btn-ag-geocode')?.addEventListener('click', async () => {
+    const dir = document.getElementById('ag-direccion').value.trim();
+    const loc = document.getElementById('ag-localidad').value.trim();
+    const prov = document.getElementById('ag-provincia').value;
+    const query = [dir, loc, prov === 'Otra' ? '' : prov].filter(Boolean).join(', ');
+    if (!query) {
+      showToast('Escribí dirección y localidad primero.');
+      return;
+    }
+    showToast('Buscando coordenadas...');
+    const geo = await geocodeAddressAR(query);
+    if (!geo) {
+      showToast('No encontramos coordenadas exactas. Probá simplificando la dirección.');
+      return;
+    }
+    document.getElementById('ag-lat').value = geo.lat.toFixed(6);
+    document.getElementById('ag-lng').value = geo.lng.toFixed(6);
+    state.agFormDirty = true;
+    showToast(`Coordenadas cargadas (${geo.lat.toFixed(4)}, ${geo.lng.toFixed(4)}).`);
+  });
+
+  document.getElementById('admin-ag-list')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-ag-action]');
+    if (!btn) return;
+    const action = btn.dataset.agAction;
+    const id = btn.dataset.id;
+    const idx = state.agencias.findIndex((a) => a.id === id);
+    if (idx < 0) return;
+
+    if (action === 'edit') {
+      loadAgIntoForm(state.agencias[idx]);
+    } else if (action === 'toggle') {
+      state.agencias[idx].activa = state.agencias[idx].activa === false;
+      setAgDirty(true);
+      renderAgList();
+    } else if (action === 'delete') {
+      if (btn.dataset.confirmDelete !== '1') {
+        btn.dataset.confirmDelete = '1';
+        btn.textContent = '¿Confirmar?';
+        btn.classList.add('confirming');
+        setTimeout(() => {
+          if (btn.isConnected && btn.dataset.confirmDelete === '1') {
+            btn.dataset.confirmDelete = '';
+            btn.textContent = 'Borrar';
+            btn.classList.remove('confirming');
+          }
+        }, 10000);
+        return;
+      }
+      state.agencias.splice(idx, 1);
+      if (state.agEditingId === id) clearAgForm();
+      setAgDirty(true);
+      renderAgList();
+      showToast('Agencia eliminada. Tocá "Publicar agencias en vivo" para aplicar.');
+    }
+  });
+
   loadLiveArticles({ force: true });
   loadLiveWire({ force: true });
+  loadLiveAgencias({ force: true });
 }
 
 initAdminTheme();
