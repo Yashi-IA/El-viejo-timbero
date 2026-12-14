@@ -1,9 +1,17 @@
-import { fetchBlog, formatDateTimeAR, showToast, BLOG_PREVIEW_KEY } from '/common.js';
+import {
+  fetchBlog,
+  fetchNoticias,
+  formatDateTimeAR,
+  showToast,
+  BLOG_PREVIEW_KEY,
+  NOTICIAS_PREVIEW_KEY
+} from '/common.js';
 
 const REPO_OWNER = 'Yashi-IA';
 const REPO_NAME = 'El-viejo-timbero';
 const DATA_BRANCH = 'datos';
 const BLOG_PATH = 'blog.json';
+const WIRE_PATH = 'noticias.json';
 const IMG_DIR = 'img-noticias';
 const JSDELIVR_BASE = `https://cdn.jsdelivr.net/gh/${REPO_OWNER}/${REPO_NAME}@${DATA_BRANCH}`;
 
@@ -15,13 +23,20 @@ const TOKEN_KEY = 'evt_admin_gh_token';
 const THEME_KEY = 'evt_theme';
 
 let state = {
+  mode: 'blog', // 'blog' | 'wire'
   actualizadoEl: new Date().toISOString(),
   articulos: [],
   editingId: null,
+  formDirty: false,
   dirty: false,
-  pendingImageDataUrl: null, // Imagen local comprimida pendiente de subida a GitHub
-  pendingImageExt: 'jpg',
+  pendingImageDataUrl: null,
   pendingImageBytes: 0,
+  wireActualizadoEl: new Date().toISOString(),
+  wireRawMeta: {},
+  wireArticulos: [],
+  wireEditingId: null,
+  wireFormDirty: false,
+  wireDirty: false,
   publishing: false
 };
 
@@ -105,6 +120,16 @@ function utf8ToBase64(str) {
     binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
   }
   return btoa(binary);
+}
+
+function base64ToUtf8(b64) {
+  const clean = String(b64 || '').replace(/\s+/g, '');
+  const binary = atob(clean);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return new TextDecoder().decode(bytes);
 }
 
 function escapeHtml(str) {
@@ -215,7 +240,7 @@ function initPinGate() {
 }
 
 // ============================================================================
-// GITHUB CONTENTS API (RAMA DATOS · 0 DEPLOYS NETLIFY)
+// GITHUB CONTENTS API (RAMA DATOS · 0 DEPLOYS NETLIFY · 0 CACHÉ)
 // ============================================================================
 function getToken() {
   return (localStorage.getItem(TOKEN_KEY) || '').trim();
@@ -231,6 +256,7 @@ async function ghRequest(path, { method = 'GET', body = null, token = getToken()
 
   const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/${path}`, {
     method,
+    cache: 'no-store',
     headers,
     body: body ? JSON.stringify(body) : undefined
   });
@@ -244,9 +270,15 @@ async function ghRequest(path, { method = 'GET', body = null, token = getToken()
   return data;
 }
 
+async function ghReadJsonOnDatos(filePath, token) {
+  const info = await ghRequest(`contents/${filePath}?ref=${DATA_BRANCH}&t=${Date.now()}`, { token });
+  if (!info?.content) throw new Error('Archivo vacío en GitHub');
+  return JSON.parse(base64ToUtf8(info.content));
+}
+
 async function getFileShaOnDatos(filePath, token) {
   try {
-    const info = await ghRequest(`contents/${filePath}?ref=${DATA_BRANCH}`, { token });
+    const info = await ghRequest(`contents/${filePath}?ref=${DATA_BRANCH}&t=${Date.now()}`, { token });
     return info.sha || null;
   } catch (err) {
     if (err.status === 404) return null;
@@ -375,22 +407,51 @@ function setImagePreview(src, metaText = '') {
 }
 
 // ============================================================================
-// ESTADO DEL EDITOR Y LISTA DE NOTAS
+// BARRA DE CAMBIOS PENDIENTES & CAMBIO DE MODO
 // ============================================================================
+function syncDirtyBar() {
+  const bar = document.getElementById('admin-dirty-bar');
+  if (!bar) return;
+  const hasDirty = state.mode === 'wire' ? state.wireDirty : state.dirty;
+  bar.hidden = !hasDirty;
+}
+
 function setDirty(flag) {
   state.dirty = flag;
-  const bar = document.getElementById('admin-dirty-bar');
-  if (bar) bar.hidden = !flag;
+  syncDirtyBar();
+}
+
+function setWireDirty(flag) {
+  state.wireDirty = flag;
+  syncDirtyBar();
+}
+
+function switchAdminMode(mode) {
+  state.mode = mode === 'wire' ? 'wire' : 'blog';
+  document.getElementById('tab-mode-blog')?.classList.toggle('active', state.mode === 'blog');
+  document.getElementById('tab-mode-wire')?.classList.toggle('active', state.mode === 'wire');
+  document.getElementById('admin-panel-blog').hidden = state.mode !== 'blog';
+  document.getElementById('admin-panel-wire').hidden = state.mode !== 'wire';
+  syncDirtyBar();
+}
+
+// ============================================================================
+// SECCIÓN 1: EDITOR Y LISTA DEL BLOG (blog.json)
+// ============================================================================
+function syncLeadFlags() {
+  state.articulos.forEach((a, i) => {
+    a.destacada = i === 0;
+  });
 }
 
 function updatePreviewResetButton() {
   const btn = document.getElementById('btn-clear-preview');
-  if (!btn) return;
-  btn.hidden = !localStorage.getItem(BLOG_PREVIEW_KEY);
+  if (btn) btn.hidden = !localStorage.getItem(BLOG_PREVIEW_KEY);
 }
 
 function clearForm() {
   state.editingId = null;
+  state.formDirty = false;
   state.pendingImageDataUrl = null;
   state.pendingImageBytes = 0;
 
@@ -419,10 +480,11 @@ function clearForm() {
 
 function loadPostIntoForm(post) {
   state.editingId = post.id;
+  state.formDirty = false;
   state.pendingImageDataUrl = null;
   state.pendingImageBytes = 0;
 
-  document.getElementById('editor-heading').textContent = `Editando nota`;
+  document.getElementById('editor-heading').textContent = 'Editando nota';
   document.getElementById('post-id').value = post.id;
   document.getElementById('post-titulo').value = post.titulo || '';
   document.getElementById('post-etiqueta').value = post.etiqueta || '';
@@ -454,7 +516,7 @@ function loadPostIntoForm(post) {
   }
 
   renderPostsList();
-  document.querySelector('.admin-editor-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.querySelector('#admin-panel-blog .admin-editor-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function readPostFromForm() {
@@ -494,28 +556,23 @@ function upsertPostFromForm() {
   const post = readPostFromForm();
   if (!post) return false;
 
-  if (post.destacada) {
-    state.articulos.forEach((a) => { a.destacada = false; });
-  }
-
   const idx = state.articulos.findIndex((a) => a.id === post.id);
   if (idx >= 0) {
     state.articulos[idx] = post;
+  } else if (post.destacada) {
+    state.articulos.unshift(post);
   } else {
-    if (post.destacada) {
-      state.articulos.unshift(post);
-    } else {
-      const insertAt = state.articulos[0]?.destacada ? 1 : 0;
-      state.articulos.splice(insertAt, 0, post);
-    }
+    const insertAt = state.articulos.length > 0 && state.articulos[0]?.destacada ? 1 : 0;
+    state.articulos.splice(insertAt, 0, post);
   }
 
-  // Asegurar que si se marcó destacada, quede primera
   if (post.destacada) {
     state.articulos = [post, ...state.articulos.filter((a) => a.id !== post.id)];
   }
+  syncLeadFlags();
 
   state.editingId = post.id;
+  state.formDirty = false;
   document.getElementById('post-id').value = post.id;
   document.getElementById('editor-heading').textContent = 'Editando nota';
   setDirty(true);
@@ -539,14 +596,15 @@ function renderPostsList() {
 
   container.innerHTML = state.articulos.map((a, idx) => {
     const isEditing = state.editingId === a.id;
+    const isFirst = idx === 0;
     const hasImg = Boolean(a.imagenUrl);
     return `
-      <div class="admin-post-item ${isEditing ? 'editing' : ''} ${a.destacada ? 'featured' : ''}" data-id="${escapeHtml(a.id)}">
+      <div class="admin-post-item ${isEditing ? 'editing' : ''} ${isFirst ? 'featured' : ''}" data-id="${escapeHtml(a.id)}">
         <div class="admin-post-item-top">
           ${hasImg ? `<img class="admin-post-thumb" src="${escapeHtml(a.imagenUrl)}" alt="" loading="lazy">` : ''}
           <div class="admin-post-item-info">
             <div class="admin-post-item-meta">
-              ${a.destacada ? '<span class="badge badge-warn">★ Tapa</span>' : ''}
+              <span class="badge ${isFirst ? 'badge-warn' : 'badge-info'}">${isFirst ? '★ 1ª Tapa' : `#${idx + 1}`}</span>
               <span>${escapeHtml(a.fecha || '')}</span>
               ${hasImg ? '<span>📷 Con foto</span>' : ''}
             </div>
@@ -555,9 +613,9 @@ function renderPostsList() {
         </div>
         <div class="admin-post-item-actions">
           <button type="button" class="mini-tab" data-action="edit" data-id="${escapeHtml(a.id)}">Editar</button>
-          <button type="button" class="mini-tab" data-action="star" data-id="${escapeHtml(a.id)}" title="Poner como nota de tapa">${a.destacada ? '★ En tapa' : '☆ Tapa'}</button>
-          <button type="button" class="mini-tab" data-action="up" data-id="${escapeHtml(a.id)}" ${idx === 0 ? 'disabled' : ''} title="Subir">↑</button>
-          <button type="button" class="mini-tab" data-action="down" data-id="${escapeHtml(a.id)}" ${idx === state.articulos.length - 1 ? 'disabled' : ''} title="Bajar">↓</button>
+          <button type="button" class="mini-tab" data-action="star" data-id="${escapeHtml(a.id)}" ${isFirst ? 'disabled' : ''} title="Poner primera (Nota de Tapa)">${isFirst ? '★ Primera' : '☆ Poner 1ª'}</button>
+          <button type="button" class="mini-tab" data-action="up" data-id="${escapeHtml(a.id)}" ${isFirst ? 'disabled' : ''} title="Subir una posición">↑</button>
+          <button type="button" class="mini-tab" data-action="down" data-id="${escapeHtml(a.id)}" ${idx === state.articulos.length - 1 ? 'disabled' : ''} title="Bajar una posición">↓</button>
           <button type="button" class="mini-tab admin-btn-del" data-action="delete" data-id="${escapeHtml(a.id)}">Borrar</button>
         </div>
       </div>
@@ -566,11 +624,12 @@ function renderPostsList() {
 }
 
 function saveLocalPreview() {
-  const titleVal = document.getElementById('post-titulo').value.trim();
-  const bajadaVal = document.getElementById('post-bajada').value.trim();
-  if (titleVal && bajadaVal) {
-    upsertPostFromForm();
+  if (state.formDirty) {
+    const titleVal = document.getElementById('post-titulo').value.trim();
+    const bajadaVal = document.getElementById('post-bajada').value.trim();
+    if (titleVal && bajadaVal && !upsertPostFromForm()) return;
   }
+  syncLeadFlags();
   const payload = {
     actualizadoEl: nowISOAR(),
     articulos: state.articulos
@@ -587,10 +646,12 @@ function saveLocalPreview() {
 async function publishLive() {
   if (state.publishing) return;
 
-  const titleVal = document.getElementById('post-titulo').value.trim();
-  const bajadaVal = document.getElementById('post-bajada').value.trim();
-  if (titleVal && bajadaVal) {
-    if (!upsertPostFromForm()) return;
+  if (state.formDirty) {
+    const titleVal = document.getElementById('post-titulo').value.trim();
+    const bajadaVal = document.getElementById('post-bajada').value.trim();
+    if (titleVal && bajadaVal) {
+      if (!upsertPostFromForm()) return;
+    }
   }
 
   const token = getToken();
@@ -611,6 +672,7 @@ async function publishLive() {
   pubBtns.forEach((b) => { b.disabled = true; b.textContent = 'Publicando...'; });
 
   try {
+    syncLeadFlags();
     // 1. Subir a GitHub (rama datos) cualquier imagen adjunta en base64
     for (const art of state.articulos) {
       if (art.imagenUrl && art.imagenUrl.startsWith('data:image/')) {
@@ -652,7 +714,7 @@ async function publishLive() {
     updatePreviewResetButton();
     setDirty(false);
     renderPostsList();
-    showToast('✓ Publicado en vivo en la rama datos (sin deploy de Netlify).');
+    showToast('✓ Blog publicado en vivo (sin deploy de Netlify).');
   } catch (err) {
     showToast(`Error al publicar: ${err.message}`);
   } finally {
@@ -663,17 +725,232 @@ async function publishLive() {
 
 async function loadLiveArticles({ force = false } = {}) {
   try {
-    const data = await fetchBlog({ force, ignorePreview: false });
+    const rawPreview = localStorage.getItem(BLOG_PREVIEW_KEY);
+    let data = null;
+    if (rawPreview) {
+      data = await fetchBlog({ force, ignorePreview: false });
+    } else if (getToken()) {
+      try {
+        data = await ghReadJsonOnDatos(BLOG_PATH, getToken());
+      } catch (_) {
+        data = await fetchBlog({ force: true, ignorePreview: true });
+      }
+    } else {
+      data = await fetchBlog({ force, ignorePreview: true });
+    }
+
     state.actualizadoEl = data?.actualizadoEl || nowISOAR();
     state.articulos = Array.isArray(data?.articulos) ? structuredClone(data.articulos) : [];
     renderPostsList();
     updatePreviewResetButton();
-    if (data?._isPreview) {
-      showToast('Cargaste tu vista previa local.');
-    }
   } catch (err) {
     document.getElementById('admin-posts-list').innerHTML =
       `<p class="admin-error-msg">No se pudieron cargar las notas (${escapeHtml(err.message)}).</p>`;
+  }
+}
+
+// ============================================================================
+// SECCIÓN 2: BREVES DE PRENSA EN BARRA LATERAL (noticias.json)
+// ============================================================================
+function updateWirePreviewResetButton() {
+  const btn = document.getElementById('btn-clear-wire-preview');
+  if (btn) btn.hidden = !localStorage.getItem(NOTICIAS_PREVIEW_KEY);
+}
+
+function clearWireForm() {
+  state.wireEditingId = null;
+  state.wireFormDirty = false;
+  document.getElementById('wire-editor-heading').textContent = 'Nuevo breve de prensa';
+  document.getElementById('wire-id').value = '';
+  document.getElementById('wire-titulo').value = '';
+  document.getElementById('wire-fuente').value = 'Redacción El Viejo Timbero';
+  document.getElementById('wire-fecha').value = todayISOAR();
+  document.getElementById('wire-url').value = '/reglas.html';
+  renderWireList();
+}
+
+function loadWireIntoForm(item) {
+  state.wireEditingId = item.id;
+  state.wireFormDirty = false;
+  document.getElementById('wire-editor-heading').textContent = 'Editando breve';
+  document.getElementById('wire-id').value = item.id || '';
+  document.getElementById('wire-titulo').value = item.titulo || '';
+  document.getElementById('wire-fuente').value = item.fuente || '';
+  const m = String(item.fecha || '').match(/^(\d{4}-\d{2}-\d{2})/);
+  document.getElementById('wire-fecha').value = m ? m[1] : todayISOAR();
+  document.getElementById('wire-url').value = item.url || '/reglas.html';
+  renderWireList();
+  document.querySelector('#admin-panel-wire .admin-editor-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function upsertWireFromForm() {
+  const titulo = document.getElementById('wire-titulo').value.trim();
+  if (!titulo) {
+    showToast('Completá el titular breve.');
+    return false;
+  }
+  const existingId = document.getElementById('wire-id').value.trim();
+  const id = existingId || `w-${slugify(titulo).slice(0, 28)}-${Date.now().toString(36).slice(-4)}`;
+  const fechaVal = document.getElementById('wire-fecha').value || todayISOAR();
+  const item = {
+    id,
+    titulo,
+    resumen: titulo,
+    categoria: 'especiales',
+    etiqueta: 'Actualidad',
+    destacada: true,
+    fuente: document.getElementById('wire-fuente').value.trim() || 'Prensa Argentina',
+    url: document.getElementById('wire-url').value.trim() || '/reglas.html',
+    fecha: `${fechaVal}T12:00:00-03:00`
+  };
+
+  const idx = state.wireArticulos.findIndex((a) => a.id === id);
+  if (idx >= 0) {
+    state.wireArticulos[idx] = { ...state.wireArticulos[idx], ...item };
+  } else {
+    state.wireArticulos.unshift(item);
+  }
+
+  state.wireEditingId = id;
+  state.wireFormDirty = false;
+  document.getElementById('wire-id').value = id;
+  document.getElementById('wire-editor-heading').textContent = 'Editando breve';
+  setWireDirty(true);
+  renderWireList();
+  return true;
+}
+
+function renderWireList() {
+  const container = document.getElementById('admin-wire-list');
+  const countEl = document.getElementById('wire-count');
+  const updEl = document.getElementById('wire-last-updated');
+  if (!container) return;
+
+  countEl.textContent = String(state.wireArticulos.length);
+  updEl.textContent = `Última actualización: ${formatDateTimeAR(state.wireActualizadoEl)}`;
+
+  if (state.wireArticulos.length === 0) {
+    container.innerHTML = `<p class="admin-empty-msg">No hay breves cargados en la barra lateral.</p>`;
+    return;
+  }
+
+  container.innerHTML = state.wireArticulos.map((w, idx) => {
+    const isEditing = state.wireEditingId === w.id;
+    const dateStr = String(w.fecha || '').slice(0, 10);
+    return `
+      <div class="admin-post-item ${isEditing ? 'editing' : ''}" data-id="${escapeHtml(w.id)}">
+        <div class="admin-post-item-top">
+          <div class="admin-post-item-info">
+            <div class="admin-post-item-meta">
+              <span class="badge badge-info">#${idx + 1}</span>
+              <span>${escapeHtml(w.fuente || 'Prensa')}</span>
+              <span>·</span>
+              <span>${escapeHtml(dateStr)}</span>
+            </div>
+            <strong>${escapeHtml(w.titulo)}</strong>
+          </div>
+        </div>
+        <div class="admin-post-item-actions">
+          <button type="button" class="mini-tab" data-wire-action="edit" data-id="${escapeHtml(w.id)}">Editar</button>
+          <button type="button" class="mini-tab" data-wire-action="up" data-id="${escapeHtml(w.id)}" ${idx === 0 ? 'disabled' : ''}>↑</button>
+          <button type="button" class="mini-tab" data-wire-action="down" data-id="${escapeHtml(w.id)}" ${idx === state.wireArticulos.length - 1 ? 'disabled' : ''}>↓</button>
+          <button type="button" class="mini-tab admin-btn-del" data-wire-action="delete" data-id="${escapeHtml(w.id)}">Borrar</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function saveWireLocalPreview() {
+  if (state.wireFormDirty && document.getElementById('wire-titulo').value.trim()) {
+    upsertWireFromForm();
+  }
+  const payload = {
+    ...state.wireRawMeta,
+    actualizadoEl: nowISOAR(),
+    articulos: state.wireArticulos
+  };
+  localStorage.setItem(NOTICIAS_PREVIEW_KEY, JSON.stringify(payload));
+  updateWirePreviewResetButton();
+  showToast('Vista previa de breves guardada. Abrí "Ver Blog ↗".');
+}
+
+async function publishWireLive() {
+  if (state.publishing) return;
+
+  if (state.wireFormDirty && document.getElementById('wire-titulo').value.trim()) {
+    if (!upsertWireFromForm()) return;
+  }
+
+  const token = getToken();
+  if (!token) {
+    const details = document.getElementById('admin-gh-details');
+    if (details) details.open = true;
+    document.getElementById('admin-gh-token')?.focus();
+    showToast('Pegá primero tu token de GitHub arriba para publicar los breves en vivo.');
+    return;
+  }
+
+  const btn = document.getElementById('btn-publish-wire');
+  const dirtyBtn = document.getElementById('admin-dirty-publish-btn');
+  state.publishing = true;
+  if (btn) { btn.disabled = true; btn.textContent = 'Publicando...'; }
+  if (dirtyBtn) { dirtyBtn.disabled = true; dirtyBtn.textContent = 'Publicando...'; }
+
+  try {
+    state.wireActualizadoEl = nowISOAR();
+    const payload = {
+      ...state.wireRawMeta,
+      actualizadoEl: state.wireActualizadoEl,
+      articulos: state.wireArticulos
+    };
+    const jsonStr = `${JSON.stringify(payload, null, 2)}\n`;
+    await uploadFileToDatos(
+      WIRE_PATH,
+      utf8ToBase64(jsonStr),
+      `noticias: actualizar breves desde SuperAdmin (${state.wireArticulos.length} breves)`,
+      token
+    );
+    await purgeJsDelivr(WIRE_PATH);
+    localStorage.removeItem(NOTICIAS_PREVIEW_KEY);
+    updateWirePreviewResetButton();
+    setWireDirty(false);
+    renderWireList();
+    showToast('✓ Breves de barra lateral publicados en vivo.');
+  } catch (err) {
+    showToast(`Error al publicar breves: ${err.message}`);
+  } finally {
+    state.publishing = false;
+    if (btn) { btn.disabled = false; btn.textContent = 'Publicar breves en vivo'; }
+    if (dirtyBtn) { dirtyBtn.disabled = false; dirtyBtn.textContent = 'Publicar en vivo'; }
+  }
+}
+
+async function loadLiveWire({ force = false } = {}) {
+  try {
+    const rawPreview = localStorage.getItem(NOTICIAS_PREVIEW_KEY);
+    let data = null;
+    if (rawPreview) {
+      data = await fetchNoticias({ force, ignorePreview: false });
+    } else if (getToken()) {
+      try {
+        data = await ghReadJsonOnDatos(WIRE_PATH, getToken());
+      } catch (_) {
+        data = await fetchNoticias({ force: true, ignorePreview: true });
+      }
+    } else {
+      data = await fetchNoticias({ force, ignorePreview: true });
+    }
+
+    state.wireActualizadoEl = data?.actualizadoEl || nowISOAR();
+    const { articulos, ...rest } = data || {};
+    state.wireRawMeta = rest;
+    state.wireArticulos = Array.isArray(articulos) ? structuredClone(articulos) : [];
+    renderWireList();
+    updateWirePreviewResetButton();
+  } catch (err) {
+    document.getElementById('admin-wire-list').innerHTML =
+      `<p class="admin-error-msg">No se pudieron cargar los breves (${escapeHtml(err.message)}).</p>`;
   }
 }
 
@@ -684,12 +961,20 @@ let _workspaceBound = false;
 function initWorkspace() {
   if (_workspaceBound) {
     loadLiveArticles({ force: true });
+    loadLiveWire({ force: true });
     return;
   }
   _workspaceBound = true;
 
   document.getElementById('post-fecha').value = todayISOAR();
+  document.getElementById('wire-fecha').value = todayISOAR();
   clearForm();
+  clearWireForm();
+
+  // Selector de tabs Blog / Breves
+  document.querySelectorAll('[data-admin-mode]').forEach((tab) => {
+    tab.addEventListener('click', () => switchAdminMode(tab.dataset.adminMode));
+  });
 
   // Token GitHub
   const tokenInput = document.getElementById('admin-gh-token');
@@ -709,7 +994,11 @@ function initWorkspace() {
     }
     localStorage.setItem(TOKEN_KEY, val);
     const ok = await verifyToken(val, { silent: false });
-    if (ok) showToast('Token guardado y conexión verificada.');
+    if (ok) {
+      showToast('Token guardado y conexión verificada.');
+      loadLiveArticles({ force: true });
+      loadLiveWire({ force: true });
+    }
   });
 
   document.getElementById('admin-gh-clear-btn').addEventListener('click', () => {
@@ -721,6 +1010,11 @@ function initWorkspace() {
 
   document.getElementById('admin-logout-btn').addEventListener('click', lockWorkspace);
 
+  // Detectar edición en formularios
+  document.getElementById('post-form').addEventListener('input', () => { state.formDirty = true; });
+  document.getElementById('post-form').addEventListener('change', () => { state.formDirty = true; });
+  document.getElementById('wire-form').addEventListener('input', () => { state.wireFormDirty = true; });
+
   // Selector / Drag&Drop de imagen
   const fileInput = document.getElementById('post-image-file');
   const dropzone = document.getElementById('image-dropzone');
@@ -731,6 +1025,7 @@ function initWorkspace() {
       const compressed = await compressImageFile(file, 1200, 0.82);
       state.pendingImageDataUrl = compressed.dataUrl;
       state.pendingImageBytes = compressed.bytes;
+      state.formDirty = true;
       document.getElementById('post-imagen-url').value = '';
       const kb = Math.max(1, Math.round(compressed.bytes / 1024));
       setImagePreview(compressed.dataUrl, `Lista para subir · ${compressed.width}×${compressed.height}px (${kb} KB)`);
@@ -757,6 +1052,7 @@ function initWorkspace() {
   document.getElementById('post-imagen-url').addEventListener('input', (e) => {
     const url = e.target.value.trim();
     state.pendingImageDataUrl = null;
+    state.formDirty = true;
     if (/^https?:\/\//i.test(url)) {
       setImagePreview(url, 'Imagen externa por URL');
     } else if (!url) {
@@ -767,6 +1063,7 @@ function initWorkspace() {
   document.getElementById('btn-remove-image').addEventListener('click', () => {
     state.pendingImageDataUrl = null;
     state.pendingImageBytes = 0;
+    state.formDirty = true;
     fileInput.value = '';
     document.getElementById('post-imagen-url').value = '';
     setImagePreview('');
@@ -788,12 +1085,13 @@ function initWorkspace() {
         insert = `[${selected || 'Simulador de Boletas'}](/simulador.html)`;
       }
       ta.value = ta.value.slice(0, start) + insert + ta.value.slice(end);
+      state.formDirty = true;
       ta.focus();
       ta.setSelectionRange(start + insert.length, start + insert.length);
     });
   });
 
-  // Botones del formulario
+  // Botones Blog
   document.getElementById('btn-new-post').addEventListener('click', clearForm);
   document.getElementById('post-form').addEventListener('submit', (e) => {
     e.preventDefault();
@@ -803,15 +1101,22 @@ function initWorkspace() {
   });
 
   document.getElementById('btn-preview-local').addEventListener('click', saveLocalPreview);
-  document.getElementById('admin-dirty-preview-btn').addEventListener('click', saveLocalPreview);
   document.getElementById('btn-publish-live').addEventListener('click', publishLive);
-  document.getElementById('admin-dirty-publish-btn').addEventListener('click', publishLive);
+
+  document.getElementById('admin-dirty-preview-btn').addEventListener('click', () => {
+    if (state.mode === 'wire') saveWireLocalPreview();
+    else saveLocalPreview();
+  });
+  document.getElementById('admin-dirty-publish-btn').addEventListener('click', () => {
+    if (state.mode === 'wire') publishWireLive();
+    else publishLive();
+  });
 
   document.getElementById('btn-reload-live').addEventListener('click', async () => {
     localStorage.removeItem(BLOG_PREVIEW_KEY);
     setDirty(false);
     await loadLiveArticles({ force: true });
-    showToast('Notas recargadas desde el sitio en vivo.');
+    showToast('Notas recargadas desde la rama datos.');
   });
 
   document.getElementById('btn-clear-preview').addEventListener('click', async () => {
@@ -823,6 +1128,7 @@ function initWorkspace() {
   });
 
   document.getElementById('btn-export-json').addEventListener('click', () => {
+    syncLeadFlags();
     const payload = { actualizadoEl: nowISOAR(), articulos: state.articulos };
     const blob = new Blob([`${JSON.stringify(payload, null, 2)}\n`], { type: 'application/json' });
     const a = document.createElement('a');
@@ -832,7 +1138,7 @@ function initWorkspace() {
     URL.revokeObjectURL(a.href);
   });
 
-  // Acciones en la lista de notas (delegación de eventos)
+  // Acciones lista Blog (con borrado en 2 clics, sin window.confirm)
   document.getElementById('admin-posts-list').addEventListener('click', (e) => {
     const btn = e.target.closest('[data-action]');
     if (!btn) return;
@@ -844,33 +1150,113 @@ function initWorkspace() {
     if (action === 'edit') {
       loadPostIntoForm(state.articulos[idx]);
     } else if (action === 'star') {
-      state.articulos.forEach((a) => { a.destacada = false; });
       const [item] = state.articulos.splice(idx, 1);
-      item.destacada = true;
       state.articulos.unshift(item);
+      syncLeadFlags();
       setDirty(true);
       renderPostsList();
-      showToast('Nota marcada como Tapa.');
+      showToast('Nota puesta en 1ª posición. Tocá "Publicar en vivo" o "Vista previa local".');
     } else if (action === 'up' && idx > 0) {
       [state.articulos[idx - 1], state.articulos[idx]] = [state.articulos[idx], state.articulos[idx - 1]];
+      syncLeadFlags();
       setDirty(true);
       renderPostsList();
+      showToast('Orden actualizado. Tocá "Publicar en vivo" o "Vista previa local".');
     } else if (action === 'down' && idx < state.articulos.length - 1) {
       [state.articulos[idx + 1], state.articulos[idx]] = [state.articulos[idx], state.articulos[idx + 1]];
+      syncLeadFlags();
       setDirty(true);
       renderPostsList();
+      showToast('Orden actualizado. Tocá "Publicar en vivo" o "Vista previa local".');
     } else if (action === 'delete') {
-      const target = state.articulos[idx];
-      if (!confirm(`¿Seguro que querés borrar "${target.titulo}"?`)) return;
+      if (btn.dataset.confirmDelete !== '1') {
+        btn.dataset.confirmDelete = '1';
+        btn.textContent = '¿Confirmar?';
+        btn.classList.add('confirming');
+        setTimeout(() => {
+          if (btn.isConnected && btn.dataset.confirmDelete === '1') {
+            btn.dataset.confirmDelete = '';
+            btn.textContent = 'Borrar';
+            btn.classList.remove('confirming');
+          }
+        }, 10000);
+        return;
+      }
       state.articulos.splice(idx, 1);
+      syncLeadFlags();
       if (state.editingId === id) clearForm();
       setDirty(true);
       renderPostsList();
-      showToast('Nota eliminada de la lista. Publicá para aplicar en vivo.');
+      showToast('Nota eliminada de la lista. Tocá "Publicar en vivo" para aplicar en el sitio.');
+    }
+  });
+
+  // Botones Breves de Prensa (barra lateral)
+  document.getElementById('btn-new-wire').addEventListener('click', clearWireForm);
+  document.getElementById('wire-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (upsertWireFromForm()) {
+      showToast('Breve guardado en la lista. Tocá "Publicar breves en vivo".');
+    }
+  });
+  document.getElementById('btn-preview-wire').addEventListener('click', saveWireLocalPreview);
+  document.getElementById('btn-publish-wire').addEventListener('click', publishWireLive);
+  document.getElementById('btn-reload-wire').addEventListener('click', async () => {
+    localStorage.removeItem(NOTICIAS_PREVIEW_KEY);
+    setWireDirty(false);
+    await loadLiveWire({ force: true });
+    showToast('Breves recargados.');
+  });
+  document.getElementById('btn-clear-wire-preview').addEventListener('click', async () => {
+    localStorage.removeItem(NOTICIAS_PREVIEW_KEY);
+    updateWirePreviewResetButton();
+    setWireDirty(false);
+    await loadLiveWire({ force: true });
+    showToast('Vista previa de breves descartada.');
+  });
+
+  document.getElementById('admin-wire-list').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-wire-action]');
+    if (!btn) return;
+    const action = btn.dataset.wireAction;
+    const id = btn.dataset.id;
+    const idx = state.wireArticulos.findIndex((a) => a.id === id);
+    if (idx < 0) return;
+
+    if (action === 'edit') {
+      loadWireIntoForm(state.wireArticulos[idx]);
+    } else if (action === 'up' && idx > 0) {
+      [state.wireArticulos[idx - 1], state.wireArticulos[idx]] = [state.wireArticulos[idx], state.wireArticulos[idx - 1]];
+      setWireDirty(true);
+      renderWireList();
+    } else if (action === 'down' && idx < state.wireArticulos.length - 1) {
+      [state.wireArticulos[idx + 1], state.wireArticulos[idx]] = [state.wireArticulos[idx], state.wireArticulos[idx + 1]];
+      setWireDirty(true);
+      renderWireList();
+    } else if (action === 'delete') {
+      if (btn.dataset.confirmDelete !== '1') {
+        btn.dataset.confirmDelete = '1';
+        btn.textContent = '¿Confirmar?';
+        btn.classList.add('confirming');
+        setTimeout(() => {
+          if (btn.isConnected && btn.dataset.confirmDelete === '1') {
+            btn.dataset.confirmDelete = '';
+            btn.textContent = 'Borrar';
+            btn.classList.remove('confirming');
+          }
+        }, 10000);
+        return;
+      }
+      state.wireArticulos.splice(idx, 1);
+      if (state.wireEditingId === id) clearWireForm();
+      setWireDirty(true);
+      renderWireList();
+      showToast('Breve eliminado. Tocá "Publicar breves en vivo" para aplicar.');
     }
   });
 
   loadLiveArticles({ force: true });
+  loadLiveWire({ force: true });
 }
 
 initAdminTheme();

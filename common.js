@@ -3,11 +3,15 @@ import { SUENOS } from '/suenos-data.js';
 const THEME_KEY = 'evt_theme';
 const RAW_DATOS_URL = 'https://raw.githubusercontent.com/Yashi-IA/El-viejo-timbero/datos/resultados.json';
 const JSDELIVR_DATOS_URL = 'https://cdn.jsdelivr.net/gh/Yashi-IA/El-viejo-timbero@datos/resultados.json';
+const API_DATOS_URL = 'https://api.github.com/repos/Yashi-IA/El-viejo-timbero/contents/resultados.json?ref=datos';
 const RAW_NOTICIAS_URL = 'https://raw.githubusercontent.com/Yashi-IA/El-viejo-timbero/datos/noticias.json';
 const JSDELIVR_NOTICIAS_URL = 'https://cdn.jsdelivr.net/gh/Yashi-IA/El-viejo-timbero@datos/noticias.json';
+const API_NOTICIAS_URL = 'https://api.github.com/repos/Yashi-IA/El-viejo-timbero/contents/noticias.json?ref=datos';
 const RAW_BLOG_URL = 'https://raw.githubusercontent.com/Yashi-IA/El-viejo-timbero/datos/blog.json';
 const JSDELIVR_BLOG_URL = 'https://cdn.jsdelivr.net/gh/Yashi-IA/El-viejo-timbero@datos/blog.json';
+const API_BLOG_URL = 'https://api.github.com/repos/Yashi-IA/El-viejo-timbero/contents/blog.json?ref=datos';
 export const BLOG_PREVIEW_KEY = 'evt_admin_blog_preview';
+export const NOTICIAS_PREVIEW_KEY = 'evt_admin_noticias_preview';
 
 let _chromeInitialized = false;
 
@@ -204,12 +208,17 @@ export async function fetchResultados({ force = false } = {}) {
   const ts = Date.now();
   const sources = [
     fetchJsonWithTimeout(
-      `${JSDELIVR_DATOS_URL}?t=${ts}`,
-      { cache: 'no-store' },
-      5000
+      API_DATOS_URL,
+      { cache: 'no-store', headers: { Accept: 'application/vnd.github.raw+json' } },
+      6000
     ),
     fetchJsonWithTimeout(
       `${RAW_DATOS_URL}?t=${ts}`,
+      { cache: 'no-store' },
+      5500
+    ),
+    fetchJsonWithTimeout(
+      `${JSDELIVR_DATOS_URL}?t=${ts}`,
       { cache: 'no-store' },
       5000
     )
@@ -245,11 +254,11 @@ export async function fetchResultados({ force = false } = {}) {
   }
 }
 
-async function fetchGenericJson(url, validator, timeoutMs = 4500) {
+async function fetchGenericJson(url, validator, timeoutMs = 4500, options = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const res = await fetch(url, { cache: 'no-store', signal: controller.signal });
+    const res = await fetch(url, { cache: 'no-store', ...options, signal: controller.signal });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const json = await res.json();
     if (!validator(json)) throw new Error('Estructura JSON inválida');
@@ -260,14 +269,29 @@ async function fetchGenericJson(url, validator, timeoutMs = 4500) {
 }
 
 let _cacheNoticias = null;
-export async function fetchNoticias({ force = false } = {}) {
+export async function fetchNoticias({ force = false, ignorePreview = false } = {}) {
+  if (!ignorePreview) {
+    try {
+      const rawPreview = localStorage.getItem(NOTICIAS_PREVIEW_KEY);
+      if (rawPreview) {
+        const parsed = JSON.parse(rawPreview);
+        if (parsed && Array.isArray(parsed.articulos)) {
+          return { ...parsed, _isPreview: true };
+        }
+      }
+    } catch (_) {
+      // Ignorar borrador local corrupto
+    }
+  }
+
   if (!force && _cacheNoticias) return _cacheNoticias;
   const isValid = (j) => j && typeof j === 'object' && Array.isArray(j.articulos);
   const ts = Date.now();
 
   const settled = await Promise.allSettled([
-    fetchGenericJson(`${JSDELIVR_NOTICIAS_URL}?t=${ts}`, isValid, 4500),
-    fetchGenericJson(`${RAW_NOTICIAS_URL}?t=${ts}`, isValid, 4500)
+    fetchGenericJson(API_NOTICIAS_URL, isValid, 5500, { headers: { Accept: 'application/vnd.github.raw+json' } }),
+    fetchGenericJson(`${RAW_NOTICIAS_URL}?t=${ts}`, isValid, 5000),
+    fetchGenericJson(`${JSDELIVR_NOTICIAS_URL}?t=${ts}`, isValid, 4500)
   ]);
 
   const valid = settled
@@ -305,8 +329,9 @@ export async function fetchBlog({ force = false, ignorePreview = false } = {}) {
   const ts = Date.now();
 
   const settled = await Promise.allSettled([
-    fetchGenericJson(`${JSDELIVR_BLOG_URL}?t=${ts}`, isValid, 4500),
-    fetchGenericJson(`${RAW_BLOG_URL}?t=${ts}`, isValid, 4500)
+    fetchGenericJson(API_BLOG_URL, isValid, 5500, { headers: { Accept: 'application/vnd.github.raw+json' } }),
+    fetchGenericJson(`${RAW_BLOG_URL}?t=${ts}`, isValid, 5000),
+    fetchGenericJson(`${JSDELIVR_BLOG_URL}?t=${ts}`, isValid, 4500)
   ]);
 
   const valid = settled

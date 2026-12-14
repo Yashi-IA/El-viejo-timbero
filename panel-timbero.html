@@ -102,8 +102,14 @@
         </div>
       </details>
 
-      <!-- Layout Principal: Editor de Nota + Lista de Notas del Blog -->
-      <div class="admin-grid">
+      <!-- Selector de sección a administrar -->
+      <div class="admin-mode-tabs" role="tablist" aria-label="Secciones administrables">
+        <button type="button" class="game-pill active" id="tab-mode-blog" data-admin-mode="blog">📝 Notas del Blog</button>
+        <button type="button" class="game-pill" id="tab-mode-wire" data-admin-mode="wire">📰 Breves de Prensa (barra lateral)</button>
+      </div>
+
+      <!-- SECCIÓN 1: NOTAS DEL BLOG (blog.json) -->
+      <div id="admin-panel-blog" class="admin-grid">
         <!-- COLUMNA IZQUIERDA: EDITOR -->
         <section class="card admin-editor-card" aria-label="Editor de artículos del blog">
           <div class="admin-section-head">
@@ -165,7 +171,7 @@
             <div class="form-group">
               <label class="admin-switch-row">
                 <input type="checkbox" id="post-destacada">
-                <span><strong>Nota de Tapa (Destacada):</strong> aparece primera y abierta por defecto con borde dorado.</span>
+                <span><strong>Nota de Tapa (1ª posición):</strong> aparece primera y abierta por defecto con borde dorado.</span>
               </label>
             </div>
 
@@ -243,6 +249,69 @@
           <div class="admin-list-footer">
             <button type="button" class="btn btn-secondary btn-sm" id="btn-clear-preview" hidden>Descartar vista previa local</button>
             <button type="button" class="btn btn-secondary btn-sm" id="btn-export-json">Descargar blog.json</button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- SECCIÓN 2: BREVES DE PRENSA EN BARRA LATERAL (noticias.json) -->
+      <div id="admin-panel-wire" class="admin-grid" hidden>
+        <section class="card admin-editor-card" aria-label="Editor de breves de prensa">
+          <div class="admin-section-head">
+            <div>
+              <span class="blog-kicker">Barra lateral de Noticias</span>
+              <h2 id="wire-editor-heading">Nuevo breve de prensa</h2>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-new-wire">+ Nuevo breve</button>
+          </div>
+
+          <form id="wire-form" class="admin-post-form">
+            <input type="hidden" id="wire-id">
+
+            <div class="form-group">
+              <label for="wire-titulo">Titular breve *</label>
+              <input id="wire-titulo" class="input-control" type="text" placeholder="Ej: Quini 6: el pozo acumulado supera los $5.000 millones" required maxlength="180">
+            </div>
+
+            <div class="admin-form-row-2">
+              <div class="form-group">
+                <label for="wire-fuente">Fuente / Medio</label>
+                <input id="wire-fuente" class="input-control" type="text" placeholder="Ej: Lotería de Santa Fe / Redacción" maxlength="80">
+              </div>
+              <div class="form-group">
+                <label for="wire-fecha">Fecha</label>
+                <input id="wire-fecha" class="input-control" type="date" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="wire-url">Enlace de destino (interno o externo)</label>
+              <input id="wire-url" class="input-control" type="text" placeholder="/reglas.html#quini6 o https://...">
+            </div>
+
+            <div class="admin-form-actions">
+              <button type="submit" class="btn btn-emerald" id="btn-save-wire">Guardar breve en lista</button>
+              <button type="button" class="btn btn-secondary" id="btn-preview-wire">Vista previa local</button>
+              <button type="button" class="btn btn-primary" id="btn-publish-wire">Publicar breves en vivo</button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="card admin-list-card" aria-label="Listado de breves laterales">
+          <div class="admin-section-head">
+            <div>
+              <span class="blog-kicker">Breves en barra lateral</span>
+              <h2>Titulares (<span id="wire-count">0</span>)</h2>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-reload-wire">↻ Recargar</button>
+          </div>
+          <p id="wire-last-updated" class="admin-list-meta">Cargando breves...</p>
+
+          <div id="admin-wire-list" class="admin-posts-list">
+            <div class="skeleton skeleton-line w-80"></div>
+          </div>
+
+          <div class="admin-list-footer">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-clear-wire-preview" hidden>Descartar vista previa local</button>
           </div>
         </aside>
       </div>

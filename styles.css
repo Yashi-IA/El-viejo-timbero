@@ -2700,6 +2700,19 @@ textarea.input-control:focus {
   flex-wrap: wrap;
 }
 
+.admin-mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.admin-btn-del.confirming {
+  background: #B91C1C !important;
+  color: #FFFFFF !important;
+  border-color: #B91C1C !important;
+}
+
 .admin-gh-card {
   margin-bottom: 18px;
   padding: 0;
