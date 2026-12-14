@@ -188,7 +188,7 @@ function renderQuiniela() {
           <span>Sorteo Nº <strong>${turno.sorteo || '-'}</strong></span>
           <span>•</span>
           <span>${formatFechaAR(currentFecha)}</span>
-          <span>• Fuente: <a href="${prov.fuenteUrl}" target="_blank" rel="noopener noreferrer">${prov.fuente}</a></span>
+          <span>• Fuente: <a href="${prov.fuenteUrl}" target="_blank" rel="noopener noreferrer nofollow">${prov.fuente}</a></span>
         </div>
       </div>
       <div class="banner-right">

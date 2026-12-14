@@ -1,4 +1,4 @@
-import { initTheme, fetchResultados, startAutoRefresh, formatFechaAR, pad2, showToast } from '/common.js';
+import { initTheme, fetchResultados, startAutoRefresh, formatFechaAR, pad2, showToast, computeQuini6PremioExtra } from '/common.js';
 import { saveJugada } from '/storage.js';
 
 initTheme();
@@ -284,11 +284,41 @@ function runCheck() {
     `;
   }).join('');
 
+  let extraHtml = '';
+  if (g === 'quini6') {
+    const extra = computeQuini6PremioExtra(draw);
+    if (extra) {
+      const extraSet = new Set(extra.bolillas);
+      const extraHits = nums.filter(n => extraSet.has(n));
+      const wonExtra = extraHits.length === 6;
+      const repText = extra.repetidos.length > 0
+        ? ` (${extra.bolillas.length} números únicos; repetidos: ${extra.repetidos.map(pad2).join(', ')})`
+        : ' (18 números únicos sin repetidos)';
+      extraHtml = `
+        <div class="card" style="margin-bottom:12px;border-left:4px solid var(--amber);">
+          <div class="card-header">
+            <div>
+              <strong>Premio Extra (Tradicional + La Segunda + Revancha)</strong>
+              <div style="margin-top:4px;font-size:0.84rem;color:${wonExtra ? 'var(--forest)' : 'var(--muted)'};font-weight:${wonExtra ? '700' : '500'};">
+                ${wonExtra ? '¡6 aciertos en Premio Extra! Tu boleta entra en el reparto del pozo fijo.' : `Necesitás 6 aciertos dentro del grupo combinado${repText}.`}
+              </div>
+            </div>
+            <span class="badge ${wonExtra ? 'badge-ultimo' : 'badge-warn'}">${extraHits.length} acierto${extraHits.length === 1 ? '' : 's'}</span>
+          </div>
+          <div class="bolillas-row">
+            ${extra.bolillas.map(b => `<span class="bolilla sm ${nums.includes(b) ? 'match' : 'outline'}">${pad2(b)}</span>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+  }
+
   out.innerHTML = `
     <div class="result-box">
       <h3 style="margin-top:0;">Control contra ${game.nombre} — Sorteo Nº ${draw.sorteo} (${formatFechaAR(draw.fecha)})</h3>
       <p style="color:var(--muted);margin-top:0;">Tus números: <strong>${nums.map(pad2).join(' - ')}</strong></p>
       ${modHtml}
+      ${extraHtml}
     </div>
   `;
 }
