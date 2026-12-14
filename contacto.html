@@ -36,10 +36,10 @@
       </a>
       <nav class="main-nav" aria-label="Navegación principal">
         <a class="nav-pill" href="/index.html">Sorteos</a>
+        <a class="nav-pill nav-pill-featured" href="/simulador.html">Simulador</a>
         <a class="nav-pill" href="/quinielas.html">Quinielas <span class="live-badge"><span class="live-dot"></span>EN VIVO</span></a>
         <a class="nav-pill" href="/noticias.html">Noticias</a>
         <a class="nav-pill" href="/reglas.html">Reglas</a>
-        <a class="nav-pill" href="/simulador.html">Simulador</a>
         <a class="nav-pill" href="/mis-jugadas.html">Mis Jugadas</a>
       </nav>
       <div class="header-actions">
@@ -67,11 +67,11 @@
       </div>
       <nav class="mobile-drawer-links" aria-label="Navegación móvil">
         <a class="nav-pill" href="/index.html">Sorteos</a>
+        <a class="nav-pill nav-pill-featured" href="/simulador.html">Simulador</a>
         <a class="nav-pill" href="/quinielas.html">Quinielas <span class="live-badge">EN VIVO</span></a>
         <a class="nav-pill" href="/controlar-boleta.html">Controlar Boleta</a>
         <a class="nav-pill" href="/noticias.html">Noticias</a>
         <a class="nav-pill" href="/reglas.html">Reglas y Guías</a>
-        <a class="nav-pill" href="/simulador.html">Simulador</a>
         <a class="nav-pill" href="/mis-jugadas.html">Mis Jugadas</a>
         <a class="nav-pill" href="/index.html#estadisticas">Estadísticas</a>
       </nav>
@@ -98,15 +98,16 @@
         <div class="form-group">
           <label for="c-motivo">Motivo de consulta</label>
           <select id="c-motivo" name="motivo" class="select-control" style="width:100%;">
+            <option value="agencia">Soy agenciero oficial / Quiero sumar mi agencia</option>
             <option value="error_resultado">Reportar error en un resultado</option>
-            <option value="sugerencia">Sugerencia de mejora</option>
+            <option value="sugerencia">Sugerencia de mejora o comunidad</option>
             <option value="privacidad">Consulta sobre privacidad o políticas</option>
             <option value="otro">Otro motivo</option>
           </select>
         </div>
         <div class="form-group">
           <label for="c-mensaje">Mensaje</label>
-          <textarea id="c-mensaje" name="mensaje" rows="5" class="input-control" required placeholder="Contanos en qué podemos ayudarte..."></textarea>
+          <textarea id="c-mensaje" name="mensaje" rows="5" class="input-control" required placeholder="Contanos en qué podemos ayudarte (si sos agenciero, indicá localidad, provincia y nombre de tu agencia)..."></textarea>
         </div>
         <button type="submit" class="btn btn-primary">Enviar mensaje</button>
       </form>
@@ -143,6 +144,12 @@
     </div>
   </footer>
 
-  <script type="module">import { initTheme } from "/common.js"; initTheme();</script>
+  <script type="module">
+    import { initTheme } from "/common.js";
+    initTheme();
+    const m = new URLSearchParams(window.location.search).get("motivo");
+    const sel = document.getElementById("c-motivo");
+    if (m && sel && [...sel.options].some(o => o.value === m)) sel.value = m;
+  </script>
 </body>
 </html>

@@ -370,3 +370,31 @@ export const JUEGO_LABELS = {
   quinielaPlus: 'Quiniela Plus',
   quinielas: 'Quinielas'
 };
+
+/**
+ * Calcula los números oficiales del Premio Extra del Quini 6:
+ * reúne las 18 bolillas de Tradicional Primer Sorteo, La Segunda y Revancha,
+ * elimina duplicados (registrando cuáles se repitieron) y los ordena de menor a mayor.
+ */
+export function computeQuini6PremioExtra(draw) {
+  const mods = Array.isArray(draw?.modalidades) ? draw.modalidades : [];
+  const baseMods = mods.filter((m) => !/siempre\s*sale|premio\s*extra/i.test(String(m?.nombre || ''))).slice(0, 3);
+  if (baseMods.length < 3) return null;
+
+  const counts = new Map();
+  for (const m of baseMods) {
+    for (const raw of m.bolillas || []) {
+      const n = Number(raw);
+      if (Number.isNaN(n)) continue;
+      counts.set(n, (counts.get(n) || 0) + 1);
+    }
+  }
+  const bolillas = [...counts.keys()].sort((a, b) => a - b);
+  const repetidos = [...counts.entries()]
+    .filter(([, c]) => c > 1)
+    .map(([n]) => n)
+    .sort((a, b) => a - b);
+
+  if (bolillas.length === 0) return null;
+  return { bolillas, repetidos, totalExtraidos: 18 };
+}

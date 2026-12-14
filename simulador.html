@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simulador de Jugadas y Combinaciones — El Viejo Timbero</title>
-  <meta name="description" content="Armá combinaciones recreativas para Quini 6, Loto Plus, Brinco, Loto 5, La Poceada y Quiniela Plus usando candados de números fijos, exclusiones y filtros estadísticos.">
+  <title>Simulador de Jugadas, Filtros y Agencia Cercana — El Viejo Timbero</title>
+  <meta name="description" content="Armá tu boleta recreativa para Quini 6, Loto Plus, Brinco, Loto 5, La Poceada y Quiniela Plus con candados de números fijos, filtros estadísticos, prueba histórica y buscador de agencia oficial cercana.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0F766E">
   <link rel="canonical" href="https://elviejotimbero.netlify.app/simulador.html">
@@ -14,7 +14,7 @@
   <meta property="og:locale" content="es_AR">
   <meta property="og:site_name" content="El Viejo Timbero">
   <meta property="og:title" content="Simulador de Jugadas y Combinaciones — El Viejo Timbero">
-  <meta property="og:description" content="Armá combinaciones recreativas para Quini 6, Loto Plus, Brinco, Loto 5, La Poceada y Quiniela Plus usando candados de números fijos, exclusiones y filtros estadísticos.">
+  <meta property="og:description" content="El Laboratorio del Timbero: bloqueá tus números fijos, aplicá filtros, probá tu boleta contra sorteos recientes y encontrá tu agencia oficial más cercana.">
   <meta property="og:url" content="https://elviejotimbero.netlify.app/simulador.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +25,7 @@
   <div class="top-ticker" role="region" aria-label="Pozos destacados en juego">
     <div class="container top-ticker-inner">
       <span class="ticker-tag">Pozos en juego</span>
-      <span id="ticker-text" class="ticker-text">Armá combinaciones recreativas con candados de números fijos y filtros de distribución</span>
+      <span id="ticker-text" class="ticker-text">Armá combinaciones recreativas con candados de números fijos, filtros y prueba histórica</span>
     </div>
   </div>
 
@@ -37,10 +37,10 @@
 
       <nav class="main-nav" aria-label="Navegación principal">
         <a class="nav-pill" href="/index.html">Sorteos</a>
+        <a class="nav-pill active nav-pill-featured" href="/simulador.html">Simulador</a>
         <a class="nav-pill" href="/quinielas.html">Quinielas <span class="live-badge"><span class="live-dot"></span>EN VIVO</span></a>
         <a class="nav-pill" href="/noticias.html">Noticias</a>
         <a class="nav-pill" href="/reglas.html">Reglas</a>
-        <a class="nav-pill active" href="/simulador.html">Simulador</a>
         <a class="nav-pill" href="/mis-jugadas.html">Mis Jugadas</a>
       </nav>
 
@@ -50,7 +50,7 @@
             <circle cx="11" cy="11" r="7"></circle>
             <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
           </svg>
-          <input id="header-search" class="header-search-input" type="search" placeholder="Buscar sorteo, número o sueño..." aria-label="Buscar sorteo, número o sueño" autocomplete="off">
+          <input id="header-search" class="header-search-input" type="search" placeholder="Buscar sorteo, regla o sueño..." aria-label="Buscar sorteo, regla o sueño" autocomplete="off">
           <div id="header-search-dropdown" class="search-dropdown" role="listbox" aria-label="Resultados de búsqueda"></div>
         </div>
         <a class="btn btn-primary btn-sm header-cta-desktop" href="/controlar-boleta.html">Controlar Boleta</a>
@@ -65,16 +65,16 @@
           <circle cx="11" cy="11" r="7"></circle>
           <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
         </svg>
-        <input id="mobile-search" class="header-search-input" type="search" placeholder="Buscar sorteo, número o sueño..." aria-label="Buscar en el sitio" autocomplete="off">
+        <input id="mobile-search" class="header-search-input" type="search" placeholder="Buscar sorteo, regla o sueño..." aria-label="Buscar en el sitio" autocomplete="off">
         <div id="mobile-search-dropdown" class="search-dropdown" role="listbox" aria-label="Resultados de búsqueda móvil"></div>
       </div>
       <nav class="mobile-drawer-links" aria-label="Navegación móvil">
         <a class="nav-pill" href="/index.html">Sorteos</a>
+        <a class="nav-pill active nav-pill-featured" href="/simulador.html">Simulador</a>
         <a class="nav-pill" href="/quinielas.html">Quinielas <span class="live-badge">EN VIVO</span></a>
         <a class="nav-pill" href="/controlar-boleta.html">Controlar Boleta</a>
         <a class="nav-pill" href="/noticias.html">Noticias</a>
         <a class="nav-pill" href="/reglas.html">Reglas y Guías</a>
-        <a class="nav-pill active" href="/simulador.html">Simulador</a>
         <a class="nav-pill" href="/mis-jugadas.html">Mis Jugadas</a>
         <a class="nav-pill" href="/index.html#estadisticas">Estadísticas</a>
       </nav>
@@ -82,10 +82,17 @@
   </header>
 
   <main class="container">
-    <section class="card" style="border-top:4px solid var(--amber);">
-      <h1 style="margin-top:0;font-family:var(--font-serif);font-size:1.75rem;color:var(--text);">Simulador de Boletas</h1>
-      <p style="color:var(--muted);margin-top:0;">Herramienta recreativa para armar combinaciones personalizadas: bloqueá tus números fijos con el candado, excluí los que no quieras usar y aplicá filtros de paridad, rango o suma total.</p>
+    <!-- Cabecera Protagonista del Simulador -->
+    <section class="sim-hero-banner">
+      <div>
+        <span class="badge badge-ultimo" style="margin-bottom:8px;">El Laboratorio del Timbero</span>
+        <h1>Simulador Interactivo de Boletas</h1>
+        <p>Tu espacio recreativo para armar jugadas sin apuro: fijá tus números cábalas con el candado, descartá los que no te convencen, probá cómo hubiera rendido tu boleta en sorteos recientes y guardala para llevarla a tu agencia oficial.</p>
+      </div>
+    </section>
 
+    <!-- Panel Principal del Simulador (100% compatible con simulador.js) -->
+    <section class="card" style="border-top:4px solid var(--emerald);">
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:16px;">
         <div>
           <label for="sim-juego" style="display:block;font-size:0.84rem;font-weight:700;margin-bottom:6px;">Juego de destino</label>
@@ -100,7 +107,7 @@
         </div>
         <div>
           <label for="sim-nombre" style="display:block;font-size:0.84rem;font-weight:700;margin-bottom:6px;">Nombre de tu estrategia</label>
-          <input id="sim-nombre" type="text" class="input-control" style="width:100%;" placeholder="Ej: Mi jugada equilibrada">
+          <input id="sim-nombre" type="text" class="input-control" style="width:100%;" placeholder="Ej: Mi jugada fija del domingo">
         </div>
         <div>
           <label for="sim-excluir" style="display:block;font-size:0.84rem;font-weight:700;margin-bottom:6px;">Excluir números (separados por coma)</label>
@@ -108,6 +115,8 @@
         </div>
       </div>
 
+      <!-- Vista previa en bolillas + casilleros editables con candado -->
+      <div id="sim-visual-ticket" class="sim-ticket-preview" aria-live="polite"></div>
       <div id="sim-slots" class="num-inputs-row"></div>
       <div id="sim-stats" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;"></div>
 
@@ -140,27 +149,50 @@
         <button id="btn-sim-filtros" type="button" class="btn btn-primary">Armar con filtros</button>
         <button id="btn-sim-azar" type="button" class="btn btn-outline">Generar al azar</button>
         <button id="btn-sim-guardar" type="button" class="btn btn-amber">Guardar en Mis Jugadas</button>
+        <button id="btn-sim-copiar" type="button" class="btn btn-outline">Copiar números</button>
+        <button id="btn-sim-probar" type="button" class="btn btn-outline">Probar en últimos sorteos</button>
       </div>
+
+      <!-- Resultado de prueba histórica -->
+      <div id="sim-history-result"></div>
     </section>
 
-    <!-- Espacio publicitario reservado sin CLS -->
-    <div class="ad-zone">
-      <div class="ad-slot-reserved" role="complementary" aria-label="Espacio publicitario">
-        <span class="ad-label">Publicidad</span>
-        <div class="ad-slot" id="ad-simulador-mid"></div>
-      </div>
-    </div>
+    <!-- MÓDULO: LLEVÁ TU BOLETA A LA AGENCIA OFICIAL MÁS CERCANA + RED DE AGENCIEROS -->
+    <section id="agencia-cercana-card" class="agency-bridge-grid" aria-label="Encontrar agencia oficial cercana y red de agencieros">
+      <article class="card agency-finder-card">
+        <span class="badge badge-ultimo" style="margin-bottom:8px;">Juego oficial presencial (+18)</span>
+        <h2>¿Te gustó tu boleta? Jugala en tu agencia oficial más cercana</h2>
+        <p>El Viejo Timbero no vende boletos online. Una vez que elegís tu combinación en el simulador, podés encontrar rápidamente la agencia oficial habilitada más cercana a tu ubicación o barrio para realizar tu jugada legalmente.</p>
+        <div class="agency-search-row">
+          <input id="agencia-zona-input" type="text" class="input-control" placeholder="Tu barrio o ciudad (ej: Palermo, Rosario, Córdoba)..." aria-label="Ingresar barrio o ciudad">
+          <button id="btn-buscar-zona" type="button" class="btn btn-primary">Buscar en Mapa</button>
+          <button id="btn-buscar-gps" type="button" class="btn btn-outline">Cerca mío (GPS)</button>
+        </div>
+        <p style="margin:10px 0 0;font-size:0.78rem;color:var(--muted);">Se abre Google Maps mostrando agencias oficiales de lotería y quiniela en tu zona. No guardamos ni rastreamos tu ubicación.</p>
+      </article>
+
+      <article class="card agency-partner-card">
+        <span class="badge badge-warn" style="margin-bottom:8px;">Red de Agencias Oficiales</span>
+        <h2>¿Sos agenciero oficial?</h2>
+        <p>Estamos construyendo el directorio geolocalizado de agencias oficiales de toda la Argentina para que los vecinos que arman su boleta en nuestro simulador encuentren tu local con dirección, horarios y número de agencia.</p>
+        <a class="btn btn-amber" href="/contacto.html?motivo=agencia">Sumar mi agencia al directorio →</a>
+      </article>
+    </section>
 
     <section class="editorial-section">
-      <h2>¿Cómo funciona la probabilidad en los juegos poceados?</h2>
+      <h2>¿Cómo funciona la probabilidad y la combinatoria en los juegos poceados?</h2>
       <div class="editorial-grid">
         <div>
           <h3>Independencia de cada sorteo</h3>
-          <p>En todos los sorteos oficiales regulados, cada extracción es un evento matemáticamente independiente. Esto significa que las bolillas no tienen "memoria": una combinación como <code>01-02-03-04-05-06</code> posee exactamente la misma probabilidad teórica de salir que cualquier otra combinación de seis números.</p>
+          <p>En todos los sorteos oficiales regulados, cada extracción es un evento matemáticamente independiente. Esto significa que las bolillas no tienen "memoria": una combinación consecutiva como <code>01-02-03-04-05-06</code> posee exactamente la misma probabilidad teórica de salir que cualquier otra combinación de seis números.</p>
+          <h3>Por qué usamos filtros recreativos</h3>
+          <p>Aunque ninguna fórmula puede predecir el azar, muchas personas prefieren evitar combinaciones repetitivas (como fechas de cumpleaños limitadas al 31) simplemente porque, en caso de acertar, las combinaciones poco frecuentes suelen compartirse entre menos ganadores. Los filtros de paridad, rangos altos/bajos y suma total ayudan a explorar distribuciones equilibradas con fines lúdicos.</p>
         </div>
         <div>
-          <h3>Uso recreativo del simulador</h3>
-          <p>Los filtros de paridad, rangos altos/bajos y suma total permiten explorar patrones de distribución habituales con fines lúdicos y educativos, pero <strong>no aumentan las probabilidades reales de ganar ni garantizan aciertos</strong>. Jugá siempre de forma moderada y únicamente si sos mayor de 18 años.</p>
+          <h3>Uso responsable del simulador</h3>
+          <p>Ninguna estrategia o herramienta estadística <strong>aumenta las probabilidades reales de ganar ni garantiza aciertos</strong>. El simulador está pensado como un espacio de entretenimiento, aprendizaje y prueba recreativa para mayores de 18 años.</p>
+          <h3>Hacia una comunidad ordenada</h3>
+          <p>Podés guardar tus combinaciones en <a href="/mis-jugadas.html">Mis Jugadas</a> (almacenadas en privado en tu dispositivo) y controlarlas con un clic después de cada sorteo. Próximamente incorporaremos espacios comunitarios para compartir cábalas, estadísticas y recomendaciones responsables entre lectores de todo el país.</p>
         </div>
       </div>
     </section>

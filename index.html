@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>El Viejo Timbero — Resultados de Quini 6, Loto Plus, Telekino y Quinielas de Argentina</title>
-  <meta name="description" content="Consultá al instante los resultados de Quini 6, Loto Plus, Telekino, Brinco, Loto 5 Plus, La Poceada, Quiniela Plus y Quinielas en vivo de Argentina. Controlá tu boleta gratis.">
+  <title>El Viejo Timbero — Simulador de Jugadas y Resultados de Loterías de Argentina</title>
+  <meta name="description" content="Armá combinaciones recreativas en el Simulador de El Viejo Timbero y consultá al instante los resultados de Quini 6 (con Premio Extra), Loto Plus, Telekino, Brinco y más en Argentina.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0F766E">
   <link rel="canonical" href="https://elviejotimbero.netlify.app/">
@@ -13,8 +13,8 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
   <meta property="og:site_name" content="El Viejo Timbero">
-  <meta property="og:title" content="El Viejo Timbero — Resultados de Quini 6, Loto Plus, Telekino y Quinielas de Argentina">
-  <meta property="og:description" content="Consultá al instante los últimos resultados, controlá tu boleta online y seguí las quinielas en vivo de toda Argentina.">
+  <meta property="og:title" content="El Viejo Timbero — Simulador de Jugadas y Resultados de Loterías de Argentina">
+  <meta property="og:description" content="Tu espacio recreativo para simular boletas con filtros estadísticos y consultar los extractos oficiales de Quini 6, Loto Plus, Telekino y Brinco.">
   <meta property="og:url" content="https://elviejotimbero.netlify.app/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,12 +27,11 @@
     "name": "El Viejo Timbero",
     "url": "https://elviejotimbero.netlify.app/",
     "inLanguage": "es-AR",
-    "description": "Resultados informativos de sorteos poceados y quinielas de Argentina, controlador de boletas, estadísticas y simulador recreativo."
+    "description": "Simulador recreativo de combinaciones y portal informativo de resultados de sorteos poceados y quinielas de Argentina."
   }
   </script>
 </head>
 <body>
-  <!-- Ticker superior de pozos destacados -->
   <div class="top-ticker" role="region" aria-label="Pozos destacados en juego">
     <div class="container top-ticker-inner">
       <span class="ticker-tag">Pozos en juego</span>
@@ -40,7 +39,6 @@
     </div>
   </div>
 
-  <!-- Header principal sticky -->
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/index.html" aria-label="Inicio de El Viejo Timbero">
@@ -49,10 +47,10 @@
 
       <nav class="main-nav" aria-label="Navegación principal">
         <a class="nav-pill active" href="/index.html">Sorteos</a>
+        <a class="nav-pill nav-pill-featured" href="/simulador.html">Simulador</a>
         <a class="nav-pill" href="/quinielas.html">Quinielas <span class="live-badge"><span class="live-dot"></span>EN VIVO</span></a>
         <a class="nav-pill" href="/noticias.html">Noticias</a>
         <a class="nav-pill" href="/reglas.html">Reglas</a>
-        <a class="nav-pill" href="/simulador.html">Simulador</a>
         <a class="nav-pill" href="/mis-jugadas.html">Mis Jugadas</a>
       </nav>
 
@@ -71,7 +69,6 @@
       </div>
     </div>
 
-    <!-- Menú móvil desplegable -->
     <div id="mobile-drawer" class="mobile-drawer">
       <div class="header-search-wrap" style="display:block;width:100%;">
         <svg class="header-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
@@ -83,11 +80,11 @@
       </div>
       <nav class="mobile-drawer-links" aria-label="Navegación móvil">
         <a class="nav-pill active" href="/index.html">Sorteos</a>
+        <a class="nav-pill nav-pill-featured" href="/simulador.html">Simulador</a>
         <a class="nav-pill" href="/quinielas.html">Quinielas <span class="live-badge">EN VIVO</span></a>
         <a class="nav-pill" href="/controlar-boleta.html">Controlar Boleta</a>
         <a class="nav-pill" href="/noticias.html">Noticias</a>
         <a class="nav-pill" href="/reglas.html">Reglas y Guías</a>
-        <a class="nav-pill" href="/simulador.html">Simulador</a>
         <a class="nav-pill" href="/mis-jugadas.html">Mis Jugadas</a>
         <a class="nav-pill" href="/index.html#estadisticas">Estadísticas</a>
       </nav>
@@ -95,23 +92,28 @@
   </header>
 
   <main class="container">
-    <!-- HERO + VERIFICADOR RÁPIDO ABOVE THE FOLD -->
-    <section class="hero-grid" aria-label="Resumen principal y control rápido de boleta">
+    <!-- HERO PROTAGONIZADO POR EL SIMULADOR Y LOS RESULTADOS OFICIALES -->
+    <section class="hero-grid" aria-label="Presentación y simulador rápido de jugadas">
       <div class="hero-editorial">
         <div>
-          <p class="hero-eyebrow">El Viejo Timbero • Tu portal de resultados en Argentina</p>
+          <p class="hero-eyebrow">El Viejo Timbero • Tu mesa de juego y resultados en Argentina</p>
           <div class="hero-top-row">
             <div class="hero-emblem-card" aria-hidden="true">
               <img src="/favicon.svg" alt="" width="76" height="76">
             </div>
             <div>
-              <h1 class="hero-title">Resultados oficiales al instante</h1>
-              <p class="hero-lead">Verificá tus tickets en segundos, seguí las quinielas en vivo de 7 provincias y consultá los pozos, extractos y estadísticas de todo el país.</p>
+              <h1 class="hero-title">Armá tu jugada y seguí los sorteos al instante</h1>
+              <p class="hero-lead">Diseñá combinaciones recreativas en nuestro Simulador con filtros, candados y prueba histórica, y consultá los extractos de los juegos poceados del país.</p>
             </div>
+          </div>
+
+          <div class="hero-primary-actions">
+            <a class="btn btn-primary" href="/simulador.html">Abrir el Simulador Completo →</a>
+            <a class="btn btn-outline" href="/controlar-boleta.html">Controlar mi Boleta</a>
           </div>
         </div>
 
-        <div id="hero-quick-games" class="hero-quick-games" aria-label="Accesos rápidos a sorteos">
+        <div id="hero-quick-games" class="hero-quick-games" aria-label="Accesos rápidos a sorteos poceados">
           <button type="button" class="quick-game-chip" data-jump-game="quini6">
             <span class="qg-icon q6">Q6</span>
             <span>
@@ -133,178 +135,67 @@
               <span class="qg-meta" id="qg-meta-telekino">Domingos</span>
             </span>
           </button>
-          <a class="quick-game-chip" href="/quinielas.html">
-            <span class="qg-icon qn">QN</span>
+          <button type="button" class="quick-game-chip" data-jump-game="brinco">
+            <span class="qg-icon qn">BR</span>
             <span>
-              <span class="qg-name">Quinielas</span>
-              <span class="qg-meta">7 provincias</span>
+              <span class="qg-name">Brinco</span>
+              <span class="qg-meta" id="qg-meta-brinco">Domingos</span>
             </span>
-          </a>
+          </button>
         </div>
       </div>
 
-      <!-- Verificador Rápido Above The Fold -->
-      <aside class="quick-checker-card" aria-label="Control rápido de boleta">
+      <!-- Simulador Rápido Protagonista (Puerta al Laboratorio del Simulador) -->
+      <aside class="quick-checker-card" aria-label="Simulador rápido de combinaciones">
         <div class="qc-header">
-          <h2 class="qc-title">¿Ganaste algo hoy? Controlá tu boleta</h2>
-        </div>
-
-        <div class="qc-tabs" role="tablist" aria-label="Elegir juego a controlar">
-          <button type="button" class="qc-tab active" role="tab" aria-selected="true" data-qc-game="quini6">Quini 6</button>
-          <button type="button" class="qc-tab" role="tab" aria-selected="false" data-qc-game="lotoPlus">Loto Plus</button>
-          <button type="button" class="qc-tab" role="tab" aria-selected="false" data-qc-game="quinielas">Quiniela</button>
-          <button type="button" class="qc-tab" role="tab" aria-selected="false" data-qc-game="brinco">Brinco</button>
-        </div>
-
-        <div class="qc-form-row">
           <div>
-            <label id="qc-selector-label" for="qc-selector" class="qc-label">Nº de Sorteo</label>
-            <select id="qc-selector" class="select-control" style="width:100%;min-height:44px;">
-              <option value="">Cargando sorteos...</option>
-            </select>
-          </div>
-          <div>
-            <label id="qc-nums-label" class="qc-label">Tus 6 números (00 al 45)</label>
-            <div id="qc-inputs" class="qc-nums-grid">
-              <input type="number" min="0" max="45" class="qc-num-input" placeholder="04" aria-label="Número 1">
-              <input type="number" min="0" max="45" class="qc-num-input" placeholder="12" aria-label="Número 2">
-              <input type="number" min="0" max="45" class="qc-num-input" placeholder="18" aria-label="Número 3">
-              <input type="number" min="0" max="45" class="qc-num-input" placeholder="27" aria-label="Número 4">
-              <input type="number" min="0" max="45" class="qc-num-input" placeholder="33" aria-label="Número 5">
-              <input type="number" min="0" max="45" class="qc-num-input" placeholder="41" aria-label="Número 6">
-            </div>
+            <span class="badge badge-ultimo" style="margin-bottom:6px;">El fuerte del sitio</span>
+            <h2 class="qc-title">Simulador Rápido de Boletas</h2>
           </div>
         </div>
 
-        <button id="qc-verify-btn" type="button" class="btn btn-primary btn-block">Verificar Jugada →</button>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);">Probá combinaciones al instante, guardá tus favoritas y pasá al Laboratorio para aplicar candados, filtros o encontrar tu agencia oficial más cercana.</p>
 
-        <div id="qc-result" class="qc-result" aria-live="polite"></div>
+        <div class="qc-tabs" role="tablist" aria-label="Elegir juego para simular">
+          <button type="button" class="qc-tab active" role="tab" aria-selected="true" data-hsim-game="quini6">Quini 6</button>
+          <button type="button" class="qc-tab" role="tab" aria-selected="false" data-hsim-game="lotoPlus">Loto Plus</button>
+          <button type="button" class="qc-tab" role="tab" aria-selected="false" data-hsim-game="brinco">Brinco</button>
+          <button type="button" class="qc-tab" role="tab" aria-selected="false" data-hsim-game="loto5">Loto 5</button>
+        </div>
+
+        <div class="hero-sim-stage">
+          <div id="hero-sim-balls" class="bolillas-row compact" aria-live="polite">
+            <span class="bolilla c-green">04</span>
+            <span class="bolilla c-red">12</span>
+            <span class="bolilla c-blue">18</span>
+            <span class="bolilla c-teal">27</span>
+            <span class="bolilla c-amber">33</span>
+            <span class="bolilla c-purple">41</span>
+          </div>
+          <div id="hero-sim-meta" class="hero-sim-meta">
+            <span class="badge badge-info">Suma: 135</span>
+            <span class="badge badge-ultimo">Pares: 3 / Impares: 3</span>
+          </div>
+        </div>
+
+        <div class="hero-sim-actions">
+          <button id="hero-sim-gen" type="button" class="btn btn-primary">Generar jugada</button>
+          <button id="hero-sim-save" type="button" class="btn btn-amber">Guardar</button>
+        </div>
 
         <div class="qc-footer-link">
-          <a id="qc-full-link" href="/controlar-boleta.html">Abrir verificador completo (8 juegos y Telekino) →</a>
-          <a href="/mis-jugadas.html">Ver Mis Jugadas</a>
+          <a id="hero-sim-lab-link" href="/simulador.html">Abrir con candados, filtros y agencia cercana →</a>
         </div>
       </aside>
     </section>
 
-    <!-- BENTO GRID FILA 1: QUINI 6 + LOTO PLUS -->
-    <section class="bento-top-row" aria-label="Resultados destacados de Quini 6 y Loto Plus">
-      <article id="bento-quini6" class="bento-card accent-forest">
-        <div class="skeleton skeleton-line w-60"></div>
-        <div class="skeleton-balls">
-          <div class="skeleton skeleton-ball"></div>
-          <div class="skeleton skeleton-ball"></div>
-          <div class="skeleton skeleton-ball"></div>
-          <div class="skeleton skeleton-ball"></div>
-          <div class="skeleton skeleton-ball"></div>
-          <div class="skeleton skeleton-ball"></div>
-        </div>
-        <div class="skeleton skeleton-line w-80"></div>
-        <div class="skeleton skeleton-line w-40"></div>
-      </article>
-
-      <article id="bento-lotoplus" class="bento-card accent-amber">
-        <div class="skeleton skeleton-line w-60"></div>
-        <div class="skeleton-balls">
-          <div class="skeleton skeleton-ball"></div>
-          <div class="skeleton skeleton-ball"></div>
-          <div class="skeleton skeleton-ball"></div>
-          <div class="skeleton skeleton-ball"></div>
-          <div class="skeleton skeleton-ball"></div>
-          <div class="skeleton skeleton-ball"></div>
-        </div>
-        <div class="skeleton skeleton-line w-80"></div>
-        <div class="skeleton skeleton-line w-40"></div>
-      </article>
-    </section>
-
-    <!-- ESPACIO PUBLICITARIO SEGURO #1 (Sin CLS, alejado de botones interactivos) -->
-    <div class="ad-zone">
-      <div class="ad-slot-reserved" role="complementary" aria-label="Espacio publicitario">
-        <span class="ad-label">Publicidad</span>
-        <div class="ad-slot" id="ad-home-top"></div>
-      </div>
-    </div>
-
-    <!-- BENTO GRID FILA 2: QUINIELAS EN VIVO + TELEKINO/BRINCO + SIMULADOR Y ESTADÍSTICAS -->
-    <section class="bento-mid-row" aria-label="Quinielas en vivo, sorteos secundarios y herramientas">
-      <!-- Quinielas en Vivo -->
-      <article id="bento-quinielas" class="bento-card accent-live">
-        <div class="skeleton skeleton-line w-60"></div>
-        <div class="skeleton skeleton-line w-80"></div>
-        <div class="skeleton skeleton-line w-40"></div>
-      </article>
-
-      <!-- Telekino, Brinco y otros poceados -->
-      <article id="bento-secundarios" class="bento-card accent-sky">
-        <div class="skeleton skeleton-line w-60"></div>
-        <div class="skeleton-balls">
-          <div class="skeleton skeleton-ball"></div>
-          <div class="skeleton skeleton-ball"></div>
-          <div class="skeleton skeleton-ball"></div>
-          <div class="skeleton skeleton-ball"></div>
-          <div class="skeleton skeleton-ball"></div>
-        </div>
-        <div class="skeleton skeleton-line w-80"></div>
-      </article>
-
-      <!-- Simulador Rápido + Estadísticas (Números más salidores) -->
-      <div style="display:flex;flex-direction:column;gap:20px;">
-        <article class="bento-card accent-gold">
-          <div class="bento-head">
-            <div>
-              <h2 class="bento-title">Simulador / Generador de la Suerte</h2>
-              <p class="bento-subtitle" style="margin:2px 0 0;">Generá una combinación aleatoria recreativa al instante</p>
-            </div>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <select id="mini-sim-game" class="select-control" aria-label="Seleccionar juego para simular" style="flex:1;min-width:140px;">
-              <option value="quini6">Quini 6 (00-45)</option>
-              <option value="lotoPlus">Loto Plus (00-45)</option>
-              <option value="brinco">Brinco (00-39)</option>
-              <option value="loto5">Loto 5 Plus (00-36)</option>
-              <option value="laPoceada">La Poceada (00-99)</option>
-            </select>
-            <button id="mini-sim-gen" type="button" class="btn btn-outline">Generar</button>
-          </div>
-          <div id="mini-sim-balls" class="sim-mini-balls" aria-live="polite">
-            <span class="bolilla sm c-teal">04</span>
-            <span class="bolilla sm c-blue">12</span>
-            <span class="bolilla sm c-green">18</span>
-            <span class="bolilla sm c-amber">27</span>
-            <span class="bolilla sm c-purple">33</span>
-            <span class="bolilla sm c-red">41</span>
-          </div>
-          <div class="bento-footer-link">
-            <button id="mini-sim-save" type="button" class="btn btn-sm btn-amber">Guardar jugada</button>
-            <a href="/simulador.html">Filtros avanzados →</a>
-          </div>
-        </article>
-
-        <article id="estadisticas" class="bento-card accent-forest">
-          <div class="bento-head">
-            <div>
-              <h2 class="bento-title">Números más salidores</h2>
-              <p class="bento-subtitle" style="margin:2px 0 0;">Frecuencia calculada sobre sorteos recientes</p>
-            </div>
-            <div class="mini-tabs" id="stats-game-tabs">
-              <button type="button" class="mini-tab active" data-stats-game="quini6">Quini 6</button>
-              <button type="button" class="mini-tab" data-stats-game="lotoPlus">Loto</button>
-              <button type="button" class="mini-tab" data-stats-game="brinco">Brinco</button>
-            </div>
-          </div>
-          <div id="stats-bars-root" class="stats-bars-grid">
-            <div class="skeleton skeleton-line w-80"></div>
-            <div class="skeleton skeleton-line w-80"></div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- EXPLORADOR COMPLETO DE EXTRACTOS Y REPARTO DE PREMIOS (Lógica existente 100% preservada) -->
-    <section id="detalle-sorteos" aria-label="Extracto completo y reparto de premios por juego" style="margin-top:28px;">
+    <!-- PANEL ÚNICO DE RESULTADOS POCEADOS (Sin contenido duplicado) -->
+    <section id="detalle-sorteos" aria-label="Extractos oficiales e historial de sorteos poceados" style="margin-top:24px;">
       <div class="section-header-bar">
-        <h2 class="section-heading">Extractos completos e historial de sorteos</h2>
+        <div>
+          <h2 class="section-heading">Resultados de Sorteos Poceados</h2>
+          <p style="margin:4px 0 0;color:var(--muted);font-size:0.88rem;">Elegí el juego para ver el último extracto, el Premio Extra del Quini 6, los pozos y el historial.</p>
+        </div>
         <span id="last-updated" class="updated-badge">Actualizando datos...</span>
       </div>
 
@@ -327,105 +218,71 @@
       </div>
     </section>
 
-    <!-- ESPACIO PUBLICITARIO SEGURO #2 -->
-    <div class="ad-zone">
-      <div class="ad-slot-reserved" role="complementary" aria-label="Espacio publicitario">
-        <span class="ad-label">Publicidad</span>
-        <div class="ad-slot" id="ad-home-bottom"></div>
-      </div>
-    </div>
-
-    <!-- SECCIÓN DE NOTICIAS Y SORTEOS ESPECIALES (Actualizada automáticamente por GitHub Actions) -->
-    <section class="home-news-section" aria-label="Noticias y sorteos especiales de loterías argentinas">
-      <div class="section-header-bar">
-        <div>
-          <h2 class="section-heading">Noticias y Sorteos Especiales</h2>
-          <p style="margin:4px 0 0;color:var(--muted);font-size:0.88rem;">Pozos récord, Quini 6 Especial de Fin de Año, Telekino extraordinario y agenda oficial.</p>
+    <!-- ESTADÍSTICAS PROPIAS DE PORTADA + ACCESOS A SECCIONES DEDICADAS (Sin clonar subpáginas) -->
+    <section class="home-bottom-grid" aria-label="Estadísticas recientes y accesos al portal">
+      <article id="estadisticas" class="bento-card accent-forest">
+        <div class="bento-head">
+          <div>
+            <h2 class="bento-title">Números más salidores</h2>
+            <p class="bento-subtitle" style="margin:2px 0 0;">Frecuencia real calculada sobre los sorteos históricos cargados</p>
+          </div>
+          <div class="mini-tabs" id="stats-game-tabs">
+            <button type="button" class="mini-tab active" data-stats-game="quini6">Quini 6</button>
+            <button type="button" class="mini-tab" data-stats-game="lotoPlus">Loto Plus</button>
+            <button type="button" class="mini-tab" data-stats-game="brinco">Brinco</button>
+          </div>
         </div>
-        <a class="btn btn-outline btn-sm" href="/noticias.html">Ver todas las noticias →</a>
-      </div>
-      <div id="home-news-grid" class="news-grid">
-        <article class="card"><div class="skeleton skeleton-line w-40"></div><div class="skeleton skeleton-line w-80"></div><div class="skeleton skeleton-line w-60"></div></article>
-        <article class="card"><div class="skeleton skeleton-line w-40"></div><div class="skeleton skeleton-line w-80"></div><div class="skeleton skeleton-line w-60"></div></article>
-        <article class="card"><div class="skeleton skeleton-line w-40"></div><div class="skeleton skeleton-line w-80"></div><div class="skeleton skeleton-line w-60"></div></article>
+        <div id="stats-bars-root" class="stats-bars-grid">
+          <div class="skeleton skeleton-line w-80"></div>
+          <div class="skeleton skeleton-line w-80"></div>
+        </div>
+        <p style="margin:0;font-size:0.78rem;color:var(--muted);">Dato meramente estadístico de referencia histórica: cada sorteo es independiente y todas las bolillas mantienen la misma probabilidad.</p>
+      </article>
+
+      <div class="portal-cards-grid" aria-label="Otras secciones de El Viejo Timbero">
+        <a class="portal-nav-card" href="/quinielas.html">
+          <div class="portal-nav-head">
+            <strong>Quinielas en Vivo</strong>
+            <span class="live-badge"><span class="live-dot"></span>7 provincias</span>
+          </div>
+          <p>Extractos de 20 premios por turno (Previa a Nocturna) y Tabla de los Sueños del 00 al 99.</p>
+          <span class="portal-nav-cta">Ver quinielas →</span>
+        </a>
+
+        <a class="portal-nav-card" href="/controlar-boleta.html">
+          <div class="portal-nav-head">
+            <strong>Controlar Boleta</strong>
+            <span class="badge badge-info">8 juegos</span>
+          </div>
+          <p>Verificá tus números contra sorteos actuales o anteriores, incluyendo Premio Extra del Quini 6.</p>
+          <span class="portal-nav-cta">Controlar ticket →</span>
+        </a>
+
+        <a class="portal-nav-card" href="/noticias.html">
+          <div class="portal-nav-head">
+            <strong>El Diario del Timbero</strong>
+            <span class="badge badge-warn">Blog</span>
+          </div>
+          <p>Notas editoriales, crónicas de pozos récord, Quini 6 de Fin de Año y actualidad oficial.</p>
+          <span class="portal-nav-cta">Leer notas →</span>
+        </a>
+
+        <a class="portal-nav-card" href="/reglas.html">
+          <div class="portal-nav-head">
+            <strong>Reglas y Probabilidades</strong>
+            <span class="badge badge-ultimo">Guía</span>
+          </div>
+          <p>Cómo se juega cada sorteo, tabla de probabilidades reales y cálculo de impuestos Ley 20.630.</p>
+          <span class="portal-nav-cta">Consultar guía →</span>
+        </a>
       </div>
     </section>
 
-    <!-- GUÍA EDITORIAL, REGLAS Y PREGUNTAS FRECUENTES (VALOR SEO Y ADSENSE) -->
-    <section class="editorial-section" aria-label="Guía oficial de días, horarios, reglas y preguntas frecuentes">
-      <div class="bento-head">
-        <div>
-          <h2>Guía completa de días, horarios oficiales y reglas de sorteos en Argentina</h2>
-          <p style="margin:4px 0 0;">Para verificar tus boletos sin confusiones, reunimos los días, horarios habituales y características principales de los juegos poceados del país.</p>
-        </div>
-        <a class="btn btn-primary btn-sm" href="/reglas.html">Ver guía completa de reglas →</a>
-      </div>
-
-      <div class="rules-quick-links" aria-label="Accesos directos a reglas por juego">
-        <a class="rule-chip" href="/reglas.html#quini6">Reglas Quini 6 y Fin de Año →</a>
-        <a class="rule-chip" href="/reglas.html#lotoplus">Cómo funciona Loto Plus →</a>
-        <a class="rule-chip" href="/reglas.html#telekino">Telekino y Rekino →</a>
-        <a class="rule-chip" href="/reglas.html#quinielas">Quiniela y Redoblona →</a>
-        <a class="rule-chip" href="/reglas.html#probabilidades">Tabla de probabilidades →</a>
-        <a class="rule-chip" href="/reglas.html#impuestos">Impuesto Ley 20.630 →</a>
-      </div>
-
-      <div class="schedule-cards">
-        <div class="schedule-card">
-          <strong>Quini 6 y Brinco</strong>
-          <span>Quini 6: Miércoles y domingos · 21:15 hs</span>
-          <span>Brinco: Domingos · 21:00 hs</span>
-        </div>
-        <div class="schedule-card">
-          <strong>Loto Plus, Loto 5 y La Poceada</strong>
-          <span>Loto Plus: Miércoles y sábados · 22:00 hs</span>
-          <span>Loto 5: Sábados 22:30 hs · Poceada: Lun a Sáb 21 hs</span>
-        </div>
-        <div class="schedule-card">
-          <strong>Telekino y Quiniela Plus</strong>
-          <span>Telekino / Rekino: Domingos · 15:00 hs</span>
-          <span>Quiniela Plus: Lunes a sábados · 21:00 hs</span>
-        </div>
-      </div>
-
-      <div class="editorial-grid">
-        <div>
-          <h3>Quini 6 y Brinco (Lotería de Santa Fe)</h3>
-          <p>El <strong>Quini 6</strong> se sortea los <strong>miércoles y domingos a las 21:15 hs</strong> con cuatro modalidades principales (Tradicional Primer Sorteo, La Segunda, Revancha y Siempre Sale) más Premio Extra. Se eligen 6 números del 00 al 45. El <strong>Brinco</strong> realiza su sorteo semanal todos los <strong>domingos a las 21:00 hs</strong> (6 números del 00 al 39), incluyendo la instancia Brinco Junior Siempre Sale. Fuente oficial: <a href="https://www.loteriasantafe.gov.ar/" target="_blank" rel="noopener noreferrer">Lotería de Santa Fe</a>.</p>
-
-          <h3>Loto Plus, Loto 5 Plus y La Poceada</h3>
-          <p>Administrados por <a href="https://www.loteriadelaciudad.gob.ar/" target="_blank" rel="noopener noreferrer">Lotería de la Ciudad de Buenos Aires</a>, el <strong>Loto Plus</strong> sortea <strong>miércoles y sábados a las 22:00 hs</strong> en sus cuatro modalidades (Tradicional, Match, Desquite y Sale o Sale) sumando el Número Plus del 0 al 9 que multiplica premios. El <strong>Loto 5 Plus</strong> se juega los <strong>sábados a las 22:30 hs</strong> (5 números del 00 al 36), y <strong>La Poceada de la Ciudad</strong> sortea de <strong>lunes a sábados a las 21:00 hs</strong> con 8 números del 00 al 99.</p>
-
-          <h3>Telekino y Quiniela Plus</h3>
-          <p>El <strong>Telekino</strong> y su modalidad <strong>Rekino</strong> se sortean todos los <strong>domingos a las 15:00 hs</strong> (cartones preimpresos de 15 bolillas del 01 al 25, más premios especiales al número de cartón). La <strong>Quiniela Plus</strong> (junto con Super Plus y Chance Plus) depende de <a href="https://loteria.gba.gob.ar/resultados" target="_blank" rel="noopener noreferrer">Lotería de la Provincia de Buenos Aires</a> y acompaña los sorteos nocturnos de lunes a sábados a las 21:00 hs.</p>
-        </div>
-
-        <div>
-          <h3>Preguntas frecuentes sobre sorteos y cobro de premios</h3>
-          <div class="faq-list">
-            <details class="faq-item" open>
-              <summary>¿Los resultados publicados aquí reemplazan al extracto oficial?</summary>
-              <p>No. El Viejo Timbero tiene fines estrictamente informativos y recreativos. Antes de desechar un ticket o iniciar un cobro, corroborá siempre los números en tu agencia oficial o en el extracto publicado por la lotería emisora.</p>
-            </details>
-            <details class="faq-item">
-              <summary>¿Cómo puedo controlar si mi boleta tuvo aciertos?</summary>
-              <p>Podés usar el panel rápido en la parte superior de esta página o ingresar a <a href="/controlar-boleta.html">Controlar Boleta</a>, seleccionar tu juego y número de sorteo, e introducir tus números para conocer al instante cuántos aciertos obtuviste en cada modalidad.</p>
-            </details>
-            <details class="faq-item">
-              <summary>¿Cuál es el plazo para cobrar un premio de lotería en Argentina?</summary>
-              <p>Cada ente regulador establece su propio vencimiento —habitualmente entre 10 y 15 días corridos posteriores al sorteo—. Transcurrido ese plazo, el derecho al cobro caduca automáticamente.</p>
-            </details>
-            <details class="faq-item">
-              <summary>¿Cómo se calcula el impuesto a los premios (Ley 20.630)?</summary>
-              <p>En Argentina, los premios de juegos de sorteo que superan el mínimo no imponible vigente están alcanzados por una retención nacional del 31% aplicada sobre el 90% del premio bruto (equivalente al 27,9% efectivo). El descuento lo realiza directamente el organismo pagador. <a href="/reglas.html#impuestos">Ver ejemplo práctico →</a></p>
-            </details>
-            <details class="faq-item">
-              <summary>¿Dónde se guardan mis combinaciones de "Mis Jugadas"?</summary>
-              <p>Se almacenan únicamente en el navegador de tu dispositivo (<code>localStorage</code>). No solicitamos registro, contraseñas ni datos personales.</p>
-            </details>
-          </div>
-        </div>
-      </div>
+    <!-- RESUMEN BREVE DE PORTADA (Único, no duplicado con reglas.html) -->
+    <section class="editorial-section" aria-label="Sobre El Viejo Timbero">
+      <h2>¿Cómo aprovechar El Viejo Timbero antes de pasar por tu agencia?</h2>
+      <p>Pensamos este portal como un punto de encuentro ordenado para quienes siguen los sorteos oficiales de la Argentina. En lugar de obligarte a recorrer decenas de páginas lentas, reunimos en un solo lugar el extracto claro de cada poceado, un <a href="/simulador.html">Simulador interactivo</a> para explorar combinaciones con tranquilidad y un historial privado en <a href="/mis-jugadas.html">Mis Jugadas</a> para guardar tus boletas habituales y controlarlas con un clic.</p>
+      <p style="margin-bottom:0;">Recordá siempre que El Viejo Timbero es un servicio <strong>informativo e independiente para mayores de 18 años</strong>: no recibimos apuestas ni vendemos tickets. Si decidís jugar tu combinación, hacelo únicamente en agencias oficiales autorizadas de tu provincia y corroborá siempre cualquier acierto contra el extracto definitivo del organismo emisor.</p>
     </section>
   </main>
 
