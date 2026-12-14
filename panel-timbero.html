@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es-AR" data-theme="light">
+<html lang="es-AR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +7,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="googlebot" content="noindex, nofollow, noarchive">
   <meta name="theme-color" content="#0F172A">
+  <script>(function(){try{var t=localStorage.getItem('evt_theme')||'light';var r=document.documentElement;r.setAttribute('data-theme',t);r.style.colorScheme=t;r.style.backgroundColor=t==='dark'?'#0B1120':'#F8F9FA';var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#0B1120':'#0F172A');}catch(e){}})();</script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,7 +62,7 @@
         </div>
         <div class="admin-topbar-actions">
           <a class="btn btn-secondary btn-sm" href="/noticias.html" target="_blank" rel="noopener">Ver Blog ↗</a>
-          <button type="button" class="btn btn-secondary btn-sm" id="admin-theme-btn" aria-label="Cambiar tema">🌙</button>
+          <button type="button" class="btn btn-secondary btn-sm theme-toggle" id="admin-theme-btn" aria-label="Cambiar tema"><svg class="ui-icon icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="ui-icon icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
           <button type="button" class="btn btn-secondary btn-sm" id="admin-logout-btn">Cerrar sesión</button>
         </div>
       </div>
@@ -83,11 +84,11 @@
       <!-- Configuración de Token GitHub (rama datos, 0 deploys Netlify) -->
       <details id="admin-gh-details" class="card admin-gh-card" open>
         <summary class="admin-gh-summary">
-          <span>⚙️ Conexión de publicación directa (Rama <code>datos</code> · 0 deploys en Netlify)</span>
+          <span style="display:inline-flex;align-items:center;gap:8px;"><svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Conexión de publicación directa (Rama <code>datos</code> · 0 deploys en Netlify)</span>
           <span id="admin-gh-badge" class="badge badge-warn">Configurar una sola vez</span>
         </summary>
         <div class="admin-gh-body">
-          <p class="admin-help-text">Para publicar notas e imágenes en vivo al instante desde este panel (celular o PC), pegá una sola vez un <strong>Fine-grained Personal Access Token</strong> de GitHub con permiso <code>Contents: Read and write</code> sobre el repo <code>Yashi-IA/El-viejo-timbero</code>. Se guarda únicamente en tu navegador.</p>
+          <p class="admin-help-text">Para publicar notas, imágenes y agencias en vivo al instante desde este panel (celular o PC), pegá una sola vez un <strong>Fine-grained Personal Access Token</strong> de GitHub con permiso <code>Contents: Read and write</code> sobre el repo <code>Yashi-IA/El-viejo-timbero</code>. Se guarda únicamente en tu navegador.</p>
           <ol class="admin-steps-list">
             <li>Entrá en GitHub → <strong>Settings</strong> → <strong>Developer settings</strong> → <strong>Personal access tokens</strong> → <strong>Fine-grained tokens</strong> → <em>Generate new token</em>.</li>
             <li>En <em>Repository access</em> seleccioná solo <code>Yashi-IA/El-viejo-timbero</code>.</li>
@@ -104,8 +105,9 @@
 
       <!-- Selector de sección a administrar -->
       <div class="admin-mode-tabs" role="tablist" aria-label="Secciones administrables">
-        <button type="button" class="game-pill active" id="tab-mode-blog" data-admin-mode="blog">📝 Notas del Blog</button>
-        <button type="button" class="game-pill" id="tab-mode-wire" data-admin-mode="wire">📰 Breves de Prensa (barra lateral)</button>
+        <button type="button" class="game-pill active" id="tab-mode-blog" data-admin-mode="blog"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Notas del Blog</span></button>
+        <button type="button" class="game-pill" id="tab-mode-wire" data-admin-mode="wire"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg><span>Breves de Prensa (barra lateral)</span></button>
+        <button type="button" class="game-pill" id="tab-mode-agencias" data-admin-mode="agencias"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Agencias Oficiales</span></button>
       </div>
 
       <!-- SECCIÓN 1: NOTAS DEL BLOG (blog.json) -->
@@ -184,7 +186,7 @@
 
               <div id="image-dropzone" class="admin-dropzone">
                 <input id="post-image-file" type="file" accept="image/*" hidden>
-                <p class="admin-dropzone-text">📷 Arrastrá una imagen acá o <button type="button" class="admin-link-btn" id="btn-pick-image">elegila desde tu PC o celular</button></p>
+                <p class="admin-dropzone-text"><svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="m21 15-5-5L5 19"/></svg> Arrastrá una imagen acá o <button type="button" class="admin-link-btn" id="btn-pick-image">elegila desde tu PC o celular</button></p>
                 <span class="admin-dropzone-hint">Se optimiza automáticamente (máx. 1200px, liviana para AdSense y móvil) y se sube a la rama <code>datos</code>.</span>
               </div>
 
@@ -312,6 +314,124 @@
 
           <div class="admin-list-footer">
             <button type="button" class="btn btn-secondary btn-sm" id="btn-clear-wire-preview" hidden>Descartar vista previa local</button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- SECCIÓN 3: AGENCIAS OFICIALES (agencias.json) -->
+      <div id="admin-panel-agencias" class="admin-grid" hidden>
+        <section class="card admin-editor-card" aria-label="Editor de agencias oficiales">
+          <div class="admin-section-head">
+            <div>
+              <span class="blog-kicker">Directorio y Mapa del Simulador</span>
+              <h2 id="ag-editor-heading">Agregar agencia oficial</h2>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-new-ag">+ Nueva agencia</button>
+          </div>
+
+          <div style="padding:12px 14px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:16px;font-size:0.82rem;color:var(--text-secondary);">
+            <strong style="display:block;color:var(--text);margin-bottom:4px;">¿A dónde llegan las solicitudes de los agencieros y cómo aprobarlas?</strong>
+            <p style="margin:0 0 6px;">Las solicitudes enviadas desde <code>/contacto.html?motivo=agencia</code> llegan a tu panel de <strong>Netlify → Forms → contacto</strong> (podés activar alertas por correo en <em>Site configuration → Notifications → Form submission notifications</em>).</p>
+            <p style="margin:0;">Cuando verifiques una agencia, cargala acá abajo y tocá <strong>Publicar agencias en vivo</strong> para que aparezca primera y con ruta marcada en el Simulador. Para dar permiso a un colaborador, creale un token GitHub Fine-grained limitado a <code>Contents: Read and write</code> en este repositorio y compartile acceso a este panel.</p>
+          </div>
+
+          <form id="ag-form" class="admin-post-form">
+            <input type="hidden" id="ag-id">
+
+            <div class="admin-form-row-2">
+              <div class="form-group">
+                <label for="ag-nombre">Nombre de la agencia *</label>
+                <input id="ag-nombre" class="input-control" type="text" placeholder="Ej: Agencia La Suerte" required maxlength="120">
+              </div>
+              <div class="form-group">
+                <label for="ag-numero">Nº oficial / permiso</label>
+                <input id="ag-numero" class="input-control" type="text" placeholder="Ej: 0452" maxlength="30">
+              </div>
+            </div>
+
+            <div class="admin-form-row-2">
+              <div class="form-group">
+                <label for="ag-direccion">Dirección exacta *</label>
+                <input id="ag-direccion" class="input-control" type="text" placeholder="Ej: Av. Santa Fe 3420" required maxlength="140">
+              </div>
+              <div class="form-group">
+                <label for="ag-localidad">Localidad / Barrio *</label>
+                <input id="ag-localidad" class="input-control" type="text" placeholder="Ej: Palermo" required maxlength="80">
+              </div>
+            </div>
+
+            <div class="admin-form-row-3">
+              <div class="form-group">
+                <label for="ag-provincia">Provincia / Jurisdicción</label>
+                <select id="ag-provincia" class="input-control">
+                  <option value="CABA">Ciudad Autónoma de Buenos Aires</option>
+                  <option value="Buenos Aires">Provincia de Buenos Aires</option>
+                  <option value="Santa Fe">Santa Fe</option>
+                  <option value="Córdoba">Córdoba</option>
+                  <option value="Entre Ríos">Entre Ríos</option>
+                  <option value="Mendoza">Mendoza</option>
+                  <option value="Corrientes">Corrientes</option>
+                  <option value="Otra">Otra provincia</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="ag-horario">Horarios</label>
+                <input id="ag-horario" class="input-control" type="text" placeholder="Lun a Sáb 9 a 20 hs" maxlength="80">
+              </div>
+              <div class="form-group">
+                <label for="ag-telefono">WhatsApp / Teléfono</label>
+                <input id="ag-telefono" class="input-control" type="text" placeholder="+54 9 11 ..." maxlength="40">
+              </div>
+            </div>
+
+            <div class="admin-image-box" style="margin-bottom:14px;">
+              <div class="admin-image-head">
+                <label>Ubicación en el mapa (Latitud y Longitud) *</label>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-ag-geocode">Buscar coordenadas desde dirección</button>
+              </div>
+              <div class="admin-form-row-2">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label for="ag-lat">Latitud</label>
+                  <input id="ag-lat" class="input-control" type="number" step="any" placeholder="-34.5889" required>
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label for="ag-lng">Longitud</label>
+                  <input id="ag-lng" class="input-control" type="number" step="any" placeholder="-58.4105" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="admin-switch-row">
+                <input type="checkbox" id="ag-activa" checked>
+                <span><strong>Agencia activa y verificada:</strong> aparece destacada en el mapa y listado de las 3 agencias más cercanas.</span>
+              </label>
+            </div>
+
+            <div class="admin-form-actions">
+              <button type="submit" class="btn btn-emerald" id="btn-save-ag">Guardar agencia en lista</button>
+              <button type="button" class="btn btn-secondary" id="btn-preview-ag">Vista previa local</button>
+              <button type="button" class="btn btn-primary" id="btn-publish-ag">Publicar agencias en vivo</button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="card admin-list-card" aria-label="Listado de agencias oficiales">
+          <div class="admin-section-head">
+            <div>
+              <span class="blog-kicker">Directorio en vivo</span>
+              <h2>Agencias (<span id="ag-count">0</span>)</h2>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-reload-ag">↻ Recargar</button>
+          </div>
+          <p id="ag-last-updated" class="admin-list-meta">Cargando agencias...</p>
+
+          <div id="admin-ag-list" class="admin-posts-list">
+            <div class="skeleton skeleton-line w-80"></div>
+          </div>
+
+          <div class="admin-list-footer">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-clear-ag-preview" hidden>Descartar vista previa local</button>
           </div>
         </aside>
       </div>

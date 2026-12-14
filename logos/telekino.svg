@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Telekino">
+  <defs>
+    <linearGradient id="tkg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#1E40AF"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#tkg)"/>
+  <rect x="8" y="8" width="48" height="22" rx="5" fill="#FACC15"/>
+  <text x="32" y="23" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="10.2" letter-spacing="-0.3" fill="#1E3A8A">TELEKINO</text>
+  <g fill="#FFFFFF" opacity="0.92">
+    <circle cx="15" cy="40" r="3.2"/>
+    <circle cx="26.3" cy="40" r="3.2"/>
+    <circle cx="37.6" cy="40" r="3.2"/>
+    <circle cx="49" cy="40" r="3.2"/>
+    <circle cx="15" cy="51" r="3.2"/>
+    <circle cx="26.3" cy="51" r="3.2" fill="#FACC15"/>
+    <circle cx="37.6" cy="51" r="3.2"/>
+    <circle cx="49" cy="51" r="3.2" fill="#FACC15"/>
+  </g>
+</svg>

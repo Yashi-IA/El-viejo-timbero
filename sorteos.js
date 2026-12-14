@@ -7,7 +7,8 @@ import {
   formatPozo,
   pad2,
   showToast,
-  computeQuini6PremioExtra
+  computeQuini6PremioExtra,
+  getGameLogoHtml
 } from '/common.js';
 import { saveJugada } from '/storage.js';
 
@@ -201,8 +202,8 @@ function renderPills() {
   wrap.innerHTML = ORDER.map(key => {
     const g = data.poceados[key];
     if (!g) return '';
-    return `<button type="button" class="game-pill ${key === currentGame ? 'active' : ''}" data-game="${key}">${g.nombre}</button>`;
-  }).join('') + `<a class="game-pill" href="/quinielas.html">Quinielas (7 provincias) →</a>`;
+    return `<button type="button" class="game-pill ${key === currentGame ? 'active' : ''}" data-game="${key}">${getGameLogoHtml(key, 22)}<span>${g.nombre}</span></button>`;
+  }).join('') + `<a class="game-pill" href="/quinielas.html">${getGameLogoHtml('quinielas', 22)}<span>Quinielas (7 provincias) →</span></a>`;
 
   wrap.querySelectorAll('button[data-game]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -264,7 +265,10 @@ function renderGame() {
   const bannerHtml = `
     <section class="game-banner">
       <div class="banner-left">
-        <h2>${game.nombre}</h2>
+        <div class="banner-title-row">
+          ${getGameLogoHtml(currentGame, 46, 'game-logo-lg')}
+          <h2>${game.nombre}</h2>
+        </div>
         <div class="banner-meta">
           <span>Sorteo Nº <strong>${draw.sorteo}</strong></span>
           <span>•</span>

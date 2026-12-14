@@ -1,4 +1,4 @@
-import { initTheme, JUEGO_LABELS, pad2, showToast } from '/common.js';
+import { initTheme, JUEGO_LABELS, getGameLogoHtml, pad2, showToast } from '/common.js';
 import { getJugadas, deleteJugada, buildControlarUrl } from '/storage.js';
 
 initTheme();
@@ -20,9 +20,12 @@ function render() {
   root.innerHTML = `<div class="cards-grid-2">` + list.map(j => `
     <article class="card">
       <div class="card-header">
-        <div>
-          <h2 class="card-title">${j.nombre}</h2>
-          <span style="font-size:0.8rem;color:var(--muted);">${JUEGO_LABELS[j.juego] || j.juego} • Guardada: ${j.creadaEl}</span>
+        <div class="rules-title-with-logo">
+          ${getGameLogoHtml(j.juego, 36, 'qg-logo-img')}
+          <div>
+            <h2 class="card-title">${j.nombre}</h2>
+            <span style="font-size:0.8rem;color:var(--muted);">${JUEGO_LABELS[j.juego] || j.juego} • Guardada: ${j.creadaEl}</span>
+          </div>
         </div>
         <span class="badge badge-info">${JUEGO_LABELS[j.juego] || j.juego}</span>
       </div>
@@ -31,6 +34,7 @@ function render() {
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <a class="btn btn-primary btn-sm" href="${buildControlarUrl(j)}">CONTROLAR</a>
+        <a class="btn btn-outline btn-sm" href="/simulador.html?juego=${encodeURIComponent(j.juego)}&nums=${encodeURIComponent(j.numeros.join(','))}#agencia-cercana-card">Cómo llegar a agencia</a>
         <button class="btn btn-danger btn-sm" data-del="${j.id}">Eliminar</button>
       </div>
     </article>

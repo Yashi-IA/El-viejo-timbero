@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Loto 5 Plus">
+  <defs>
+    <linearGradient id="l5g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#l5g)"/>
+  <circle cx="32" cy="29" r="19" fill="#15803D" stroke="#F59E0B" stroke-width="3"/>
+  <circle cx="32" cy="29" r="12" fill="#FFFFFF"/>
+  <text x="32" y="35" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="17" fill="#0F172A">5</text>
+  <text x="32" y="57" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="8.5" letter-spacing="0.6" fill="#FACC15">LOTO 5</text>
+</svg>

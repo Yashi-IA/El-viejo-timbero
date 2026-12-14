@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es-AR" data-theme="light">
+<html lang="es-AR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +7,7 @@
   <meta name="description" content="Comunicate con el equipo de El Viejo Timbero para reportar un error en un resultado, enviar sugerencias o realizar consultas sobre el sitio.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0F766E">
+  <script>(function(){try{var t=localStorage.getItem('evt_theme')||'light';var r=document.documentElement;r.setAttribute('data-theme',t);r.style.colorScheme=t;r.style.backgroundColor=t==='dark'?'#0B1120':'#F8F9FA';var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#0B1120':'#0F766E');}catch(e){}})();</script>
   <link rel="canonical" href="https://elviejotimbero.netlify.app/contacto.html">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/favicon.svg">
@@ -52,8 +53,8 @@
           <div id="header-search-dropdown" class="search-dropdown" role="listbox" aria-label="Resultados de búsqueda"></div>
         </div>
         <a class="btn btn-primary btn-sm header-cta-desktop" href="/controlar-boleta.html">Controlar Boleta</a>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Cambiar a modo oscuro">🌙</button>
-        <button id="mobile-menu-toggle" class="mobile-menu-btn" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-drawer">☰</button>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Cambiar a modo oscuro"><svg class="ui-icon icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="ui-icon icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+        <button id="mobile-menu-toggle" class="mobile-menu-btn" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-drawer"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
       </div>
     </div>
     <div id="mobile-drawer" class="mobile-drawer">
@@ -81,14 +82,14 @@
   <main class="container">
     <article class="prose-card">
       <h1>Contacto</h1>
-      <p>¿Detectaste un número mal cargado, tenés una sugerencia para mejorar el controlador o querés comunicarte por consultas generales? Completá el formulario y te responderemos a la brevedad.</p>
+      <p>¿Detectaste un número mal cargado, querés sumar tu agencia oficial al mapa del simulador o tenés una sugerencia? Completá el formulario y te responderemos a la brevedad.</p>
 
       <form name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field" style="margin-top:20px;">
         <input type="hidden" name="form-name" value="contacto">
         <p style="display:none;"><label>No completar: <input name="bot-field"></label></p>
 
         <div class="form-group">
-          <label for="c-nombre">Nombre</label>
+          <label for="c-nombre">Nombre y apellido</label>
           <input id="c-nombre" name="nombre" type="text" class="input-control" required placeholder="Tu nombre">
         </div>
         <div class="form-group">
@@ -105,11 +106,46 @@
             <option value="otro">Otro motivo</option>
           </select>
         </div>
+
+        <div id="contacto-agencia-fields" style="padding:14px 16px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:16px;">
+          <p style="margin:0 0 12px;font-size:0.86rem;font-weight:700;color:var(--emerald);">Datos para sumar tu agencia oficial al directorio y mapa</p>
+          <div class="admin-form-row-2">
+            <div class="form-group">
+              <label for="c-agencia-nombre">Nombre de la agencia</label>
+              <input id="c-agencia-nombre" name="agencia_nombre" type="text" class="input-control" placeholder="Ej: Agencia La Suerte">
+            </div>
+            <div class="form-group">
+              <label for="c-agencia-num">Nº de agencia oficial</label>
+              <input id="c-agencia-num" name="agencia_numero" type="text" class="input-control" placeholder="Ej: 0452 (LOTBA / Lotería Prov.)">
+            </div>
+          </div>
+          <div class="admin-form-row-2">
+            <div class="form-group">
+              <label for="c-agencia-dir">Dirección exacta</label>
+              <input id="c-agencia-dir" name="agencia_direccion" type="text" class="input-control" placeholder="Ej: Av. Santa Fe 3420">
+            </div>
+            <div class="form-group">
+              <label for="c-agencia-loc">Localidad y provincia</label>
+              <input id="c-agencia-loc" name="agencia_localidad" type="text" class="input-control" placeholder="Ej: Palermo, CABA">
+            </div>
+          </div>
+          <div class="admin-form-row-2">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="c-agencia-hor">Horarios de atención</label>
+              <input id="c-agencia-hor" name="agencia_horario" type="text" class="input-control" placeholder="Ej: Lun a Sáb 9 a 20 hs">
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="c-agencia-maps">WhatsApp o link de Google Maps</label>
+              <input id="c-agencia-maps" name="agencia_maps" type="text" class="input-control" placeholder="https://maps.app.goo.gl/...">
+            </div>
+          </div>
+        </div>
+
         <div class="form-group">
           <label for="c-mensaje">Mensaje</label>
-          <textarea id="c-mensaje" name="mensaje" rows="5" class="input-control" required placeholder="Contanos en qué podemos ayudarte (si sos agenciero, indicá localidad, provincia y nombre de tu agencia)..."></textarea>
+          <textarea id="c-mensaje" name="mensaje" rows="5" class="input-control" required placeholder="Contanos en qué podemos ayudarte (si sos agenciero, podés sumar cualquier aclaración adicional)..."></textarea>
         </div>
-        <button type="submit" class="btn btn-primary">Enviar mensaje</button>
+        <button type="submit" class="btn btn-primary">Enviar solicitud</button>
       </form>
 
       <p style="font-size:0.84rem;color:var(--muted);margin-top:18px;">Recordá que El Viejo Timbero es un sitio informativo independiente y no atiende reclamos de pagos de premios ni consultas sobre tickets físicos; para esos trámites debés dirigirte a la agencia o lotería oficial correspondiente.</p>
@@ -149,7 +185,14 @@
     initTheme();
     const m = new URLSearchParams(window.location.search).get("motivo");
     const sel = document.getElementById("c-motivo");
+    const agWrap = document.getElementById("contacto-agencia-fields");
     if (m && sel && [...sel.options].some(o => o.value === m)) sel.value = m;
+    const syncAgencyFields = () => {
+      if (!agWrap || !sel) return;
+      agWrap.hidden = sel.value !== "agencia";
+    };
+    sel?.addEventListener("change", syncAgencyFields);
+    syncAgencyFields();
   </script>
 </body>
 </html>

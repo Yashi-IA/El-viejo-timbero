@@ -10,8 +10,17 @@ const API_NOTICIAS_URL = 'https://api.github.com/repos/Yashi-IA/El-viejo-timbero
 const RAW_BLOG_URL = 'https://raw.githubusercontent.com/Yashi-IA/El-viejo-timbero/datos/blog.json';
 const JSDELIVR_BLOG_URL = 'https://cdn.jsdelivr.net/gh/Yashi-IA/El-viejo-timbero@datos/blog.json';
 const API_BLOG_URL = 'https://api.github.com/repos/Yashi-IA/El-viejo-timbero/contents/blog.json?ref=datos';
+const RAW_AGENCIAS_URL = 'https://raw.githubusercontent.com/Yashi-IA/El-viejo-timbero/datos/agencias.json';
+const JSDELIVR_AGENCIAS_URL = 'https://cdn.jsdelivr.net/gh/Yashi-IA/El-viejo-timbero@datos/agencias.json';
+const API_AGENCIAS_URL = 'https://api.github.com/repos/Yashi-IA/El-viejo-timbero/contents/agencias.json?ref=datos';
 export const BLOG_PREVIEW_KEY = 'evt_admin_blog_preview';
 export const NOTICIAS_PREVIEW_KEY = 'evt_admin_noticias_preview';
+export const AGENCIAS_PREVIEW_KEY = 'evt_admin_agencias_preview';
+
+export const ICON_MOON_SVG = '<svg class="ui-icon icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+export const ICON_SUN_SVG = '<svg class="ui-icon icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+export const ICON_MENU_SVG = '<svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>';
+export const ICON_CLOSE_SVG = '<svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>';
 
 let _chromeInitialized = false;
 
@@ -35,12 +44,22 @@ export function initTheme() {
 }
 
 function applyTheme(theme) {
-  document.documentElement.setAttribute('data-theme', theme);
+  const root = document.documentElement;
+  const normalized = theme === 'dark' ? 'dark' : 'light';
+  root.setAttribute('data-theme', normalized);
+  root.style.colorScheme = normalized;
+  root.style.backgroundColor = normalized === 'dark' ? '#0B1120' : '#F8F9FA';
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) {
+    metaTheme.setAttribute('content', normalized === 'dark' ? '#0B1120' : '#0F766E');
+  }
   const btn = document.getElementById('theme-toggle');
   if (btn) {
-    btn.textContent = theme === 'dark' ? '☀️' : '🌙';
-    btn.setAttribute('aria-label', theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
-    btn.setAttribute('title', theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+    if (!btn.querySelector('.icon-sun')) {
+      btn.innerHTML = `${ICON_MOON_SVG}${ICON_SUN_SVG}`;
+    }
+    btn.setAttribute('aria-label', normalized === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+    btn.setAttribute('title', normalized === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
   }
 }
 
@@ -169,10 +188,11 @@ export function initSiteChrome() {
   const menuBtn = document.getElementById('mobile-menu-toggle');
   const drawer = document.getElementById('mobile-drawer');
   if (menuBtn && drawer) {
+    menuBtn.innerHTML = ICON_MENU_SVG;
     menuBtn.addEventListener('click', () => {
       const open = drawer.classList.toggle('open');
       menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      menuBtn.textContent = open ? '✕' : '☰';
+      menuBtn.innerHTML = open ? ICON_CLOSE_SVG : ICON_MENU_SVG;
     });
   }
 
@@ -348,6 +368,50 @@ export async function fetchBlog({ force = false, ignorePreview = false } = {}) {
   return _cacheBlog;
 }
 
+let _cacheAgencias = null;
+export async function fetchAgencias({ force = false, ignorePreview = false } = {}) {
+  if (!ignorePreview) {
+    try {
+      const rawPreview = localStorage.getItem(AGENCIAS_PREVIEW_KEY);
+      if (rawPreview) {
+        const parsed = JSON.parse(rawPreview);
+        if (parsed && Array.isArray(parsed.agencias)) {
+          return { ...parsed, _isPreview: true };
+        }
+      }
+    } catch (_) {
+      // Ignorar borrador local corrupto
+    }
+  }
+
+  if (!force && _cacheAgencias) return _cacheAgencias;
+  const isValid = (j) => j && typeof j === 'object' && Array.isArray(j.agencias);
+  const ts = Date.now();
+
+  const settled = await Promise.allSettled([
+    fetchGenericJson(API_AGENCIAS_URL, isValid, 5000, { headers: { Accept: 'application/vnd.github.raw+json' } }),
+    fetchGenericJson(`${RAW_AGENCIAS_URL}?t=${ts}`, isValid, 4500),
+    fetchGenericJson(`${JSDELIVR_AGENCIAS_URL}?t=${ts}`, isValid, 4000)
+  ]);
+
+  const valid = settled
+    .filter(r => r.status === 'fulfilled' && r.value)
+    .map(r => r.value);
+
+  if (valid.length > 0) {
+    valid.sort((a, b) => (new Date(b.actualizadoEl || 0).getTime() || 0) - (new Date(a.actualizadoEl || 0).getTime() || 0));
+    _cacheAgencias = valid[0];
+    return _cacheAgencias;
+  }
+
+  try {
+    _cacheAgencias = await fetchGenericJson(`/agencias.json?t=${Date.now()}`, isValid, 4000);
+    return _cacheAgencias;
+  } catch (_) {
+    return { actualizadoEl: null, agencias: [] };
+  }
+}
+
 export function startAutoRefresh(onUpdate, intervalMs = 60000) {
   let lastUpdated = _cacheResultados?.actualizadoEl || null;
   let lastSnapshot = _cacheResultados
@@ -437,6 +501,24 @@ export const JUEGO_LABELS = {
   quinielaPlus: 'Quiniela Plus',
   quinielas: 'Quinielas'
 };
+
+export const JUEGO_LOGOS = {
+  quini6: '/logos/quini6.svg',
+  lotoPlus: '/logos/lotoplus.svg',
+  telekino: '/logos/telekino.svg',
+  brinco: '/logos/brinco.svg',
+  loto5: '/logos/loto5.svg',
+  laPoceada: '/logos/lapoceada.svg',
+  quinielaPlus: '/logos/quinielaplus.svg',
+  quinielas: '/logos/quinielas.svg'
+};
+
+export function getGameLogoHtml(gameKey, size = 24, cls = 'game-logo-badge') {
+  const src = JUEGO_LOGOS[gameKey];
+  if (!src) return '';
+  const alt = JUEGO_LABELS[gameKey] || gameKey;
+  return `<img class="${cls}" src="${src}" alt="${alt}" width="${size}" height="${size}" loading="lazy">`;
+}
 
 /**
  * Calcula los números oficiales del Premio Extra del Quini 6:

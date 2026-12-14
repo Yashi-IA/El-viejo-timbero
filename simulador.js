@@ -4,11 +4,17 @@ import {
   showToast,
   fetchResultados,
   formatFechaAR,
-  computeQuini6PremioExtra
+  computeQuini6PremioExtra,
+  JUEGO_LOGOS,
+  JUEGO_LABELS
 } from '/common.js';
 import { saveJugada } from '/storage.js';
+import { initAgencyFinder } from '/agencias-finder.js';
 
 initTheme();
+
+const ICON_LOCK_SVG = '<svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+const ICON_UNLOCK_SVG = '<svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg>';
 
 const CONFIGS = {
   quini6: { count: 6, min: 0, max: 45 },
@@ -24,6 +30,14 @@ const BALL_COLORS = ['c-green', 'c-red', 'c-blue', 'c-teal', 'c-amber', 'c-purpl
 let locked = [];
 let currentCombo = [];
 
+function syncGameLogo(gameKey) {
+  const logoImg = document.getElementById('sim-game-logo');
+  if (logoImg && JUEGO_LOGOS[gameKey]) {
+    logoImg.src = JUEGO_LOGOS[gameKey];
+    logoImg.alt = JUEGO_LABELS[gameKey] || gameKey;
+  }
+}
+
 function boot() {
   const gameSel = document.getElementById('sim-juego');
   const sumSlider = document.getElementById('sim-suma');
@@ -36,6 +50,7 @@ function boot() {
   if (paramGame && CONFIGS[paramGame]) {
     gameSel.value = paramGame;
   }
+  syncGameLogo(gameSel.value);
 
   sumSlider.addEventListener('input', () => {
     sumVal.textContent = sumSlider.value === '0' ? 'Sin límite' : `± ${sumSlider.value}`;
@@ -43,6 +58,7 @@ function boot() {
 
   const resetSlots = (prefill = []) => {
     const cfg = CONFIGS[gameSel.value];
+    syncGameLogo(gameSel.value);
     locked = Array(cfg.count).fill(false);
     currentCombo = Array.from({ length: cfg.count }, (_, i) => {
       const val = prefill[i];
@@ -67,7 +83,8 @@ function boot() {
     }
     const nombre = document.getElementById('sim-nombre').value.trim() || `Estrategia ${gameSel.options[gameSel.selectedIndex].text}`;
     saveJugada({ nombre, juego: gameSel.value, numeros: nums.sort((a, b) => a - b) });
-    showToast('Guardada en Mis Jugadas.');
+    showToast('Guardada en Mis Jugadas. Mirá abajo las 3 agencias más cercanas.');
+    document.getElementById('sim-agency-nudge')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
 
   document.getElementById('btn-sim-copiar')?.addEventListener('click', async () => {
@@ -85,32 +102,8 @@ function boot() {
 
   document.getElementById('btn-sim-probar')?.addEventListener('click', runHistoricalTest);
 
-  // Nearby official agency finder (Google Maps search by barrio/city or optional user-triggered GPS)
-  document.getElementById('btn-buscar-zona')?.addEventListener('click', () => {
-    const zona = (document.getElementById('agencia-zona-input')?.value || '').trim();
-    const q = zona
-      ? `agencia oficial de loteria quiniela ${zona} Argentina`
-      : 'agencia oficial de loteria quiniela cerca de mi Argentina';
-    window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`, '_blank', 'noopener,noreferrer');
-  });
-
-  document.getElementById('btn-buscar-gps')?.addEventListener('click', () => {
-    if (!navigator.geolocation) {
-      return showToast('Tu navegador no admite geolocalización. Escribí tu barrio o ciudad.');
-    }
-    showToast('Buscando agencias oficiales cercanas...');
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        const { latitude, longitude } = pos.coords;
-        const url = `https://www.google.com/maps/search/agencia+oficial+de+loteria+quiniela/@${latitude.toFixed(5)},${longitude.toFixed(5)},15z`;
-        window.open(url, '_blank', 'noopener,noreferrer');
-      },
-      () => {
-        showToast('No pudimos acceder al GPS. Escribí tu localidad para buscar en el mapa.');
-      },
-      { timeout: 6000 }
-    );
-  });
+  // Buscador de las 3 agencias más cercanas con mapa y ruta marcada
+  initAgencyFinder();
 
   const initialNums = paramNums ? paramNums.split(',').map((s) => s.trim()) : [];
   resetSlots(initialNums);
@@ -162,7 +155,7 @@ function renderSlots() {
   wrap.innerHTML = Array.from({ length: cfg.count }, (_, i) => `
     <div class="lock-slot">
       <input type="number" min="${cfg.min}" max="${cfg.max}" class="num-box" data-slot="${i}" value="${currentCombo[i] !== '' ? pad2(currentCombo[i]) : ''}" placeholder="--" aria-label="Bolilla ${i + 1}">
-      <button type="button" class="lock-btn ${locked[i] ? 'locked' : ''}" data-lock="${i}">${locked[i] ? '🔒 Fijo' : '🔓 Libre'}</button>
+      <button type="button" class="lock-btn ${locked[i] ? 'locked' : ''}" data-lock="${i}">${locked[i] ? `${ICON_LOCK_SVG} Fijo` : `${ICON_UNLOCK_SVG} Libre`}</button>
     </div>
   `).join('');
 

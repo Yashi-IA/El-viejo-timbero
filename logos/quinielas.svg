@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Quinielas">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0F172A"/>
+  <rect x="6" y="8" width="52" height="10" rx="3" fill="#5CA9DE"/>
+  <rect x="6" y="18" width="52" height="10" fill="#FFFFFF"/>
+  <rect x="6" y="28" width="52" height="10" rx="3" fill="#5CA9DE"/>
+  <circle cx="32" cy="23" r="4.2" fill="#F59E0B"/>
+  <text x="32" y="52" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="8.6" letter-spacing="0.4" fill="#F8FAFC">QUINIELAS</text>
+</svg>

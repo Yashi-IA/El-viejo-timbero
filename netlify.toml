@@ -1,6 +1,6 @@
 [build]
   publish = "."
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':!resultados.json' ':!noticias.json' ':!blog.json' ':!img-noticias' ':!sitemap.xml' ':!scripts' ':!.github' ':!README.md'"
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':!resultados.json' ':!noticias.json' ':!blog.json' ':!agencias.json' ':!img-noticias' ':!sitemap.xml' ':!scripts' ':!.github' ':!README.md'"
 
 [[redirects]]
   from = "/superadmin"
