@@ -1,5 +1,5 @@
 {
-  "actualizadoEl": "2026-12-14T14:21:19.411-03:00",
+  "actualizadoEl": "2026-12-14T14:27:25.508-03:00",
   "articulos": [
     {
       "id": "quini-6-de-navidad-2026-sortearan-us-3-millones-libres-d-9ouu",
@@ -18,6 +18,24 @@
       "imagenUrl": "https://cdn.jsdelivr.net/gh/Yashi-IA/El-viejo-timbero@datos/img-noticias/quini-6-de-navidad-2026-sortearan-us-3-millones-libres-d-mxnikuyg.jpg",
       "imagenAlt": "Bolillero oficial con bolillas numeradas para el sorteo extraordinario del Quini 6 de Navidad 2026",
       "destacada": true
+    },
+    {
+      "id": "loto-plus-quedo-vacante-el-sorteo-3-943-y-se-acumulan-ca-pb5q",
+      "titulo": "Loto Plus: quedó vacante el sorteo 3.943 y se acumulan casi $25.000 millones",
+      "bajada": "Ningún apostador logró los seis aciertos en las modalidades principales del sábado 12 de diciembre. El próximo miércoles pondrá en juego un pozo estimado histórico de $24.965 millones.",
+      "cuerpo": "El sorteo **3.943 del Loto Plus**, organizado por la Lotería de la Ciudad de Buenos Aires (LOTBA), volvió a dejar vacantes sus pozos mayores este sábado 12 de diciembre. De este modo, el próximo sorteo del miércoles 16 de diciembre a las 22:00 acumulará una cifra récord estimada en **$24.965.000.000**.\n\n\n## \n**Números ganadores del sorteo 3.943\n\n\n**Estos fueron los extractos oficiales de cada modalidad:\n**Tradicional:** 14 - 18 - 22 - 31 - 35 - 36 (Vacante de $5.048 millones; 8 ganadores con 5 aciertos cobraron $2,8 millones cada uno).\n**Match:** 08 - 09 - 10 - 12 - 18 - 42 (Vacante de $2.916 millones).\n**Desquite:** 02 - 09 - 18 - 19 - 24 - 36 (Vacante de $255 millones).\n**Sale o Sale:** 00 - 07 - 36 - 37 - 41 - 45 (7 ganadores con 5 aciertos se llevaron $8.293.430 cada uno).\n**Número Plus:** 7.\n\n\n\n## **Cómo aprovechar el próximo pozo**\n\n\nCon un valor único de apuesta de $3.000, el ticket participa automáticamente de las cuatro modalidades y del multiplicador. Antes de armar tu boleta para el miércoles, podés analizar tendencias y frecuencias de salida directamente en nuestro Simulador.",
+      "categorias": [
+        "especiales",
+        "lotoPlus"
+      ],
+      "etiqueta": "Actualidad · Loterías",
+      "etiquetaTipo": "info",
+      "autor": "Redacción El Viejo Timbero",
+      "fecha": "2026-12-14",
+      "tiempoLectura": "3 min de lectura",
+      "imagenUrl": "https://cdn.jsdelivr.net/gh/Yashi-IA/El-viejo-timbero@datos/img-noticias/loto-plus-quedo-vacante-el-sorteo-3-943-y-se-acumulan-ca-mxnjpb5s.jpg",
+      "imagenAlt": "Bolillas de sorteo del Loto Plus de la Lotería de la Ciudad de Buenos Aires",
+      "destacada": false
     },
     {
       "id": "gordo-de-navidad-2026-en-provincia-fecha-del-sorteo-prec-hgm2",
@@ -51,40 +69,6 @@
       "autor": "Redacción El Viejo Timbero",
       "fecha": "2026-12-14",
       "tiempoLectura": "4 min de lectura",
-      "imagenUrl": "",
-      "imagenAlt": "",
-      "destacada": false
-    },
-    {
-      "id": "premio-extra-quini-6-guia",
-      "titulo": "El Premio Extra del Quini 6: la quinta oportunidad que muchos se olvidan de controlar",
-      "bajada": "Es uno de los descuidos más frecuentes entre quienes revisan rápido el extracto del domingo a la noche: miran Tradicional, La Segunda, Revancha y Siempre Sale, cuentan dos o tres aciertos aislados y guardan o descartan el ticket sin revisar el Premio Extra.",
-      "cuerpo": "A diferencia de las cuatro modalidades principales, el Premio Extra no realiza una extracción nueva en el bolillero. En cambio, junta en una sola bolsa las **18 bolillas sorteadas en Tradicional Primer Sorteo, La Segunda y Revancha**. Si algún número salió repetido entre esos tres sorteos, se cuenta una sola vez, dejando habitualmente entre 16 y 18 números únicos.\n\nQuien logre ubicar sus **6 números apostados** dentro de ese grupo combinado entra automáticamente en el reparto equitativo del pozo fijo del Premio Extra, sin haber pagado un adicional aparte si jugó boleta completa. Por eso en El Viejo Timbero ahora calculamos y mostramos automáticamente los números del Premio Extra tanto en la [portada de resultados](/index.html) como en el panel de [Controlar Boleta](/controlar-boleta.html).",
-      "categorias": [
-        "quini6"
-      ],
-      "etiqueta": "Quini 6 · Guía Práctica",
-      "etiquetaTipo": "info",
-      "autor": "Redacción El Viejo Timbero",
-      "fecha": "2026-12-11",
-      "tiempoLectura": "3 min de lectura",
-      "imagenUrl": "",
-      "imagenAlt": "",
-      "destacada": false
-    },
-    {
-      "id": "numero-plus-loto-plus-pozo",
-      "titulo": "Número Plus del Loto Plus: el dígito del 0 al 9 que explica por qué el pozo no para de crecer",
-      "bajada": "Quien miró los carteles de las agencias porteñas y bonaerenses en las últimas semanas notó una cifra difícil de ignorar: el pozo estimado del Loto Plus superando ampliamente los veinte mil millones de pesos. ¿Por qué crece más rápido que otros poceados?",
-      "cuerpo": "La clave está en la combinación entre sus cuatro modalidades incluidas en un mismo valor (Tradicional, Match, Desquite y Sale o Sale) y el **Número Plus del 0 al 9**. Para cobrar el premio multiplicado al máximo no alcanza con acertar los 6 números del 00 al 45 (una probabilidad de 1 en 9.366.819): también tiene que coincidir ese dígito adicional, lo que lleva la probabilidad total a 1 en 93.668.190.\n\nEso hace que el multiplicador quede vacante durante varias semanas seguidas y eleve el pozo acumulado total a niveles récord. Si querés ver el desglose completo de probabilidades y reglas de LOTBA, podés consultar nuestra sección de [Reglas Oficiales](/reglas.html#lotoplus).",
-      "categorias": [
-        "lotoPlus"
-      ],
-      "etiqueta": "Loto Plus · Análisis",
-      "etiquetaTipo": "info",
-      "autor": "Redacción El Viejo Timbero",
-      "fecha": "2026-12-08",
-      "tiempoLectura": "3 min de lectura",
       "imagenUrl": "",
       "imagenAlt": "",
       "destacada": false
