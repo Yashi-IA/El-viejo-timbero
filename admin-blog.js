@@ -1,0 +1,877 @@
+import { fetchBlog, formatDateTimeAR, showToast, BLOG_PREVIEW_KEY } from '/common.js';
+
+const REPO_OWNER = 'Yashi-IA';
+const REPO_NAME = 'El-viejo-timbero';
+const DATA_BRANCH = 'datos';
+const BLOG_PATH = 'blog.json';
+const IMG_DIR = 'img-noticias';
+const JSDELIVR_BASE = `https://cdn.jsdelivr.net/gh/${REPO_OWNER}/${REPO_NAME}@${DATA_BRANCH}`;
+
+const PIN_SALT = 'evt-superadmin::';
+// SHA-256 de (PIN_SALT + PIN). Nunca se almacena el PIN en texto plano.
+const EXPECTED_PIN_HASH = '4b403e6db0e8f68183ff2f11671f132dc0a9fe1f8d7f3b927b269ec5bb0c1477';
+const SESSION_KEY = 'evt_superadmin_unlocked';
+const TOKEN_KEY = 'evt_admin_gh_token';
+const THEME_KEY = 'evt_theme';
+
+let state = {
+  actualizadoEl: new Date().toISOString(),
+  articulos: [],
+  editingId: null,
+  dirty: false,
+  pendingImageDataUrl: null, // Imagen local comprimida pendiente de subida a GitHub
+  pendingImageExt: 'jpg',
+  pendingImageBytes: 0,
+  publishing: false
+};
+
+// ============================================================================
+// UTILIDADES CRYPTO & BASE64 UTF-8
+// ============================================================================
+function sha256Fallback(ascii) {
+  const rightRotate = (v, a) => (v >>> a) | (v << (32 - a));
+  const maxWord = Math.pow(2, 32);
+  let result = '';
+  const words = [];
+  const asciiBitLength = ascii.length * 8;
+  const hash = [];
+  const k = [];
+  let primeCounter = 0;
+  const isComposite = {};
+  for (let candidate = 2; primeCounter < 64; candidate++) {
+    if (!isComposite[candidate]) {
+      for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+      hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
+      k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+    }
+  }
+  ascii += '\x80';
+  while ((ascii.length % 64) - 56) ascii += '\x00';
+  for (let i = 0; i < ascii.length; i++) {
+    const j = ascii.charCodeAt(i);
+    words[i >> 2] |= j << (((3 - i) % 4) * 8);
+  }
+  words[words.length] = (asciiBitLength / maxWord) | 0;
+  words[words.length] = asciiBitLength;
+
+  for (let j = 0; j < words.length;) {
+    const w = words.slice(j, (j += 16));
+    const oldHash = hash.slice(0);
+    for (let i = 0; i < 64; i++) {
+      const w15 = w[i - 15], w2 = w[i - 2];
+      const a = hash[0], e = hash[4];
+      const temp1 = hash[7]
+        + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+        + ((e & hash[5]) ^ ((~e) & hash[6]))
+        + k[i]
+        + (w[i] = (i < 16) ? w[i] : (
+          w[i - 16]
+          + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+          + w[i - 7]
+          + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+        ) | 0);
+      const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+        + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+      hash[7] = hash[6]; hash[6] = hash[5]; hash[5] = hash[4];
+      hash[4] = (hash[3] + temp1) | 0;
+      hash[3] = hash[2]; hash[2] = hash[1]; hash[1] = hash[0];
+      hash[0] = (temp1 + temp2) | 0;
+    }
+    for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+  }
+  for (let i = 0; i < 8; i++) {
+    for (let j = 3; j + 1; j--) {
+      const b = (hash[i] >> (j * 8)) & 255;
+      result += ((b < 16) ? '0' : '') + b.toString(16);
+    }
+  }
+  return result;
+}
+
+async function hashPin(pin) {
+  const payload = PIN_SALT + String(pin || '').trim();
+  if (window.crypto?.subtle) {
+    const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(payload));
+    return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  }
+  return sha256Fallback(payload);
+}
+
+function utf8ToBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let binary = '';
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+  }
+  return btoa(binary);
+}
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function slugify(str) {
+  return String(str || 'nota')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 56) || 'nota';
+}
+
+function todayISOAR() {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Argentina/Buenos_Aires',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).formatToParts(new Date());
+  const y = parts.find((p) => p.type === 'year')?.value || '2026';
+  const m = parts.find((p) => p.type === 'month')?.value || '12';
+  const d = parts.find((p) => p.type === 'day')?.value || '14';
+  return `${y}-${m}-${d}`;
+}
+
+function nowISOAR() {
+  const dt = new Date();
+  const offset = -3;
+  const local = new Date(dt.getTime() + offset * 3600000);
+  return local.toISOString().replace('Z', '-03:00');
+}
+
+// ============================================================================
+// TEMA & AUTENTICACIÓN PIN
+// ============================================================================
+function initAdminTheme() {
+  const saved = localStorage.getItem(THEME_KEY) || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+  const btn = document.getElementById('admin-theme-btn');
+  const syncBtn = () => {
+    if (!btn) return;
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    btn.textContent = isDark ? '☀️' : '🌙';
+  };
+  syncBtn();
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem(THEME_KEY, next);
+      syncBtn();
+    });
+  }
+}
+
+function showWorkspace() {
+  document.getElementById('admin-lock-screen').hidden = true;
+  document.getElementById('admin-workspace').hidden = false;
+  initWorkspace();
+}
+
+function lockWorkspace() {
+  sessionStorage.removeItem(SESSION_KEY);
+  document.getElementById('admin-workspace').hidden = true;
+  document.getElementById('admin-lock-screen').hidden = false;
+  const pinInput = document.getElementById('admin-pin-input');
+  if (pinInput) {
+    pinInput.value = '';
+    pinInput.focus();
+  }
+}
+
+function initPinGate() {
+  if (sessionStorage.getItem(SESSION_KEY) === '1') {
+    showWorkspace();
+    return;
+  }
+
+  const form = document.getElementById('admin-pin-form');
+  const input = document.getElementById('admin-pin-input');
+  const errEl = document.getElementById('admin-pin-error');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errEl.hidden = true;
+    const pin = (input.value || '').trim();
+    if (!pin) return;
+
+    const digest = await hashPin(pin);
+    if (digest === EXPECTED_PIN_HASH) {
+      sessionStorage.setItem(SESSION_KEY, '1');
+      showWorkspace();
+    } else {
+      errEl.textContent = 'PIN incorrecto. Verificá los dígitos e intentá nuevamente.';
+      errEl.hidden = false;
+      input.value = '';
+      input.focus();
+    }
+  });
+}
+
+// ============================================================================
+// GITHUB CONTENTS API (RAMA DATOS · 0 DEPLOYS NETLIFY)
+// ============================================================================
+function getToken() {
+  return (localStorage.getItem(TOKEN_KEY) || '').trim();
+}
+
+async function ghRequest(path, { method = 'GET', body = null, token = getToken() } = {}) {
+  const headers = {
+    Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28'
+  };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  if (body) headers['Content-Type'] = 'application/json';
+
+  const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/${path}`, {
+    method,
+    headers,
+    body: body ? JSON.stringify(body) : undefined
+  });
+
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const err = new Error(data.message || `Error GitHub HTTP ${res.status}`);
+    err.status = res.status;
+    throw err;
+  }
+  return data;
+}
+
+async function getFileShaOnDatos(filePath, token) {
+  try {
+    const info = await ghRequest(`contents/${filePath}?ref=${DATA_BRANCH}`, { token });
+    return info.sha || null;
+  } catch (err) {
+    if (err.status === 404) return null;
+    throw err;
+  }
+}
+
+async function uploadFileToDatos(filePath, base64Content, message, token) {
+  const sha = await getFileShaOnDatos(filePath, token);
+  const payload = {
+    message,
+    content: base64Content,
+    branch: DATA_BRANCH
+  };
+  if (sha) payload.sha = sha;
+  return ghRequest(`contents/${filePath}`, { method: 'PUT', body: payload, token });
+}
+
+async function purgeJsDelivr(filePath) {
+  try {
+    await fetch(`https://purge.jsdelivr.net/gh/${REPO_OWNER}/${REPO_NAME}@${DATA_BRANCH}/${filePath}`, {
+      mode: 'no-cors'
+    });
+  } catch (_) {
+    // Opcional, no bloqueante
+  }
+}
+
+function updateConnectionUI(connected, label) {
+  const pill = document.getElementById('admin-conn-status');
+  const badge = document.getElementById('admin-gh-badge');
+  const details = document.getElementById('admin-gh-details');
+
+  if (pill) {
+    pill.textContent = label;
+    pill.className = `admin-conn-pill ${connected ? 'ok' : 'local'}`;
+  }
+  if (badge) {
+    badge.textContent = connected ? 'Conectado a rama datos' : 'Modo borrador local';
+    badge.className = `badge ${connected ? 'badge-ultimo' : 'badge-warn'}`;
+  }
+  if (details && connected) {
+    details.open = false;
+  }
+}
+
+async function verifyToken(token, { silent = false } = {}) {
+  const fb = document.getElementById('admin-gh-feedback');
+  if (!token) {
+    updateConnectionUI(false, 'Modo borrador local (sin token GitHub)');
+    if (fb && !silent) fb.textContent = '';
+    return false;
+  }
+  try {
+    const repo = await ghRequest(`branches/${DATA_BRANCH}`, { token });
+    if (repo?.name === DATA_BRANCH) {
+      updateConnectionUI(true, `Conectado a GitHub (${DATA_BRANCH}) · 0 deploys`);
+      if (fb && !silent) {
+        fb.textContent = '✓ Conexión verificada con la rama datos. Ya podés publicar notas e imágenes en vivo.';
+        fb.className = 'admin-feedback-text ok';
+      }
+      return true;
+    }
+  } catch (err) {
+    updateConnectionUI(false, 'Token inválido o sin permiso Contents');
+    if (fb && !silent) {
+      fb.textContent = `No se pudo conectar: ${err.message}. Revisá que el token tenga Contents: Read and write.`;
+      fb.className = 'admin-feedback-text err';
+    }
+  }
+  return false;
+}
+
+// ============================================================================
+// COMPRESIÓN DE IMÁGENES EN NAVEGADOR (CANVAS)
+// ============================================================================
+function compressImageFile(file, maxWidth = 1200, quality = 0.82) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('No se pudo leer el archivo de imagen'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('El archivo seleccionado no es una imagen válida'));
+      img.onload = () => {
+        let w = img.naturalWidth || img.width;
+        let h = img.naturalHeight || img.height;
+        if (w > maxWidth) {
+          h = Math.round((h * maxWidth) / w);
+          w = maxWidth;
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        const dataUrl = canvas.toDataURL('image/jpeg', quality);
+        const base64 = dataUrl.split(',')[1] || '';
+        const approxBytes = Math.round((base64.length * 3) / 4);
+        resolve({ dataUrl, base64, width: w, height: h, bytes: approxBytes });
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function setImagePreview(src, metaText = '') {
+  const wrap = document.getElementById('image-preview-wrap');
+  const img = document.getElementById('image-preview-img');
+  const meta = document.getElementById('image-preview-meta');
+  const removeBtn = document.getElementById('btn-remove-image');
+
+  if (!src) {
+    wrap.hidden = true;
+    img.src = '';
+    meta.textContent = '';
+    removeBtn.hidden = true;
+    return;
+  }
+  img.src = src;
+  meta.textContent = metaText;
+  wrap.hidden = false;
+  removeBtn.hidden = false;
+}
+
+// ============================================================================
+// ESTADO DEL EDITOR Y LISTA DE NOTAS
+// ============================================================================
+function setDirty(flag) {
+  state.dirty = flag;
+  const bar = document.getElementById('admin-dirty-bar');
+  if (bar) bar.hidden = !flag;
+}
+
+function updatePreviewResetButton() {
+  const btn = document.getElementById('btn-clear-preview');
+  if (!btn) return;
+  btn.hidden = !localStorage.getItem(BLOG_PREVIEW_KEY);
+}
+
+function clearForm() {
+  state.editingId = null;
+  state.pendingImageDataUrl = null;
+  state.pendingImageBytes = 0;
+
+  document.getElementById('editor-heading').textContent = 'Nueva nota editorial';
+  document.getElementById('post-id').value = '';
+  document.getElementById('post-titulo').value = '';
+  document.getElementById('post-etiqueta').value = 'Actualidad · Loterías';
+  document.getElementById('post-etiqueta-tipo').value = 'info';
+  document.getElementById('post-fecha').value = todayISOAR();
+  document.getElementById('post-autor').value = 'Redacción El Viejo Timbero';
+  document.getElementById('post-lectura').value = '3 min de lectura';
+  document.getElementById('post-destacada').checked = false;
+  document.getElementById('post-imagen-url').value = '';
+  document.getElementById('post-imagen-alt').value = '';
+  document.getElementById('post-bajada').value = '';
+  document.getElementById('post-cuerpo').value = '';
+  document.getElementById('post-image-file').value = '';
+
+  document.querySelectorAll('#post-cats-group input[type="checkbox"]').forEach((cb) => {
+    cb.checked = cb.value === 'especiales';
+  });
+
+  setImagePreview('');
+  renderPostsList();
+}
+
+function loadPostIntoForm(post) {
+  state.editingId = post.id;
+  state.pendingImageDataUrl = null;
+  state.pendingImageBytes = 0;
+
+  document.getElementById('editor-heading').textContent = `Editando nota`;
+  document.getElementById('post-id').value = post.id;
+  document.getElementById('post-titulo').value = post.titulo || '';
+  document.getElementById('post-etiqueta').value = post.etiqueta || '';
+  document.getElementById('post-etiqueta-tipo').value = post.etiquetaTipo || 'info';
+  document.getElementById('post-fecha').value = post.fecha || todayISOAR();
+  document.getElementById('post-autor').value = post.autor || 'Redacción El Viejo Timbero';
+  document.getElementById('post-lectura').value = post.tiempoLectura || '3 min de lectura';
+  document.getElementById('post-destacada').checked = Boolean(post.destacada);
+  document.getElementById('post-imagen-url').value = post.imagenUrl && !post.imagenUrl.startsWith('data:') ? post.imagenUrl : '';
+  document.getElementById('post-imagen-alt').value = post.imagenAlt || '';
+  document.getElementById('post-bajada').value = post.bajada || '';
+  document.getElementById('post-cuerpo').value = post.cuerpo || '';
+  document.getElementById('post-image-file').value = '';
+
+  const cats = Array.isArray(post.categorias) ? post.categorias : [];
+  document.querySelectorAll('#post-cats-group input[type="checkbox"]').forEach((cb) => {
+    cb.checked = cats.includes(cb.value);
+  });
+
+  if (post.imagenUrl) {
+    if (post.imagenUrl.startsWith('data:')) {
+      state.pendingImageDataUrl = post.imagenUrl;
+      setImagePreview(post.imagenUrl, 'Imagen local adjunta (se subirá al publicar en vivo)');
+    } else {
+      setImagePreview(post.imagenUrl, 'Imagen actual publicada');
+    }
+  } else {
+    setImagePreview('');
+  }
+
+  renderPostsList();
+  document.querySelector('.admin-editor-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function readPostFromForm() {
+  const titulo = document.getElementById('post-titulo').value.trim();
+  const bajada = document.getElementById('post-bajada').value.trim();
+  if (!titulo || !bajada) {
+    showToast('Completá el título y la bajada de la nota.');
+    return null;
+  }
+
+  const categorias = [...document.querySelectorAll('#post-cats-group input[type="checkbox"]:checked')].map((c) => c.value);
+  if (categorias.length === 0) categorias.push('especiales');
+
+  const existingId = document.getElementById('post-id').value.trim();
+  const id = existingId || `${slugify(titulo)}-${Date.now().toString(36).slice(-4)}`;
+  const urlInput = document.getElementById('post-imagen-url').value.trim();
+  const imagenUrl = state.pendingImageDataUrl || urlInput;
+
+  return {
+    id,
+    titulo,
+    bajada,
+    cuerpo: document.getElementById('post-cuerpo').value.trim(),
+    categorias,
+    etiqueta: document.getElementById('post-etiqueta').value.trim() || 'Actualidad · Loterías',
+    etiquetaTipo: document.getElementById('post-etiqueta-tipo').value || 'info',
+    autor: document.getElementById('post-autor').value.trim() || 'Redacción El Viejo Timbero',
+    fecha: document.getElementById('post-fecha').value || todayISOAR(),
+    tiempoLectura: document.getElementById('post-lectura').value.trim() || '3 min de lectura',
+    imagenUrl,
+    imagenAlt: document.getElementById('post-imagen-alt').value.trim() || titulo,
+    destacada: document.getElementById('post-destacada').checked
+  };
+}
+
+function upsertPostFromForm() {
+  const post = readPostFromForm();
+  if (!post) return false;
+
+  if (post.destacada) {
+    state.articulos.forEach((a) => { a.destacada = false; });
+  }
+
+  const idx = state.articulos.findIndex((a) => a.id === post.id);
+  if (idx >= 0) {
+    state.articulos[idx] = post;
+  } else {
+    if (post.destacada) {
+      state.articulos.unshift(post);
+    } else {
+      const insertAt = state.articulos[0]?.destacada ? 1 : 0;
+      state.articulos.splice(insertAt, 0, post);
+    }
+  }
+
+  // Asegurar que si se marcó destacada, quede primera
+  if (post.destacada) {
+    state.articulos = [post, ...state.articulos.filter((a) => a.id !== post.id)];
+  }
+
+  state.editingId = post.id;
+  document.getElementById('post-id').value = post.id;
+  document.getElementById('editor-heading').textContent = 'Editando nota';
+  setDirty(true);
+  renderPostsList();
+  return true;
+}
+
+function renderPostsList() {
+  const container = document.getElementById('admin-posts-list');
+  const countEl = document.getElementById('posts-count');
+  const updEl = document.getElementById('posts-last-updated');
+  if (!container) return;
+
+  countEl.textContent = String(state.articulos.length);
+  updEl.textContent = `Última actualización: ${formatDateTimeAR(state.actualizadoEl)}`;
+
+  if (state.articulos.length === 0) {
+    container.innerHTML = `<p class="admin-empty-msg">Todavía no hay notas cargadas. Creá la primera desde el editor.</p>`;
+    return;
+  }
+
+  container.innerHTML = state.articulos.map((a, idx) => {
+    const isEditing = state.editingId === a.id;
+    const hasImg = Boolean(a.imagenUrl);
+    return `
+      <div class="admin-post-item ${isEditing ? 'editing' : ''} ${a.destacada ? 'featured' : ''}" data-id="${escapeHtml(a.id)}">
+        <div class="admin-post-item-top">
+          ${hasImg ? `<img class="admin-post-thumb" src="${escapeHtml(a.imagenUrl)}" alt="" loading="lazy">` : ''}
+          <div class="admin-post-item-info">
+            <div class="admin-post-item-meta">
+              ${a.destacada ? '<span class="badge badge-warn">★ Tapa</span>' : ''}
+              <span>${escapeHtml(a.fecha || '')}</span>
+              ${hasImg ? '<span>📷 Con foto</span>' : ''}
+            </div>
+            <strong>${escapeHtml(a.titulo)}</strong>
+          </div>
+        </div>
+        <div class="admin-post-item-actions">
+          <button type="button" class="mini-tab" data-action="edit" data-id="${escapeHtml(a.id)}">Editar</button>
+          <button type="button" class="mini-tab" data-action="star" data-id="${escapeHtml(a.id)}" title="Poner como nota de tapa">${a.destacada ? '★ En tapa' : '☆ Tapa'}</button>
+          <button type="button" class="mini-tab" data-action="up" data-id="${escapeHtml(a.id)}" ${idx === 0 ? 'disabled' : ''} title="Subir">↑</button>
+          <button type="button" class="mini-tab" data-action="down" data-id="${escapeHtml(a.id)}" ${idx === state.articulos.length - 1 ? 'disabled' : ''} title="Bajar">↓</button>
+          <button type="button" class="mini-tab admin-btn-del" data-action="delete" data-id="${escapeHtml(a.id)}">Borrar</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function saveLocalPreview() {
+  const titleVal = document.getElementById('post-titulo').value.trim();
+  const bajadaVal = document.getElementById('post-bajada').value.trim();
+  if (titleVal && bajadaVal) {
+    upsertPostFromForm();
+  }
+  const payload = {
+    actualizadoEl: nowISOAR(),
+    articulos: state.articulos
+  };
+  try {
+    localStorage.setItem(BLOG_PREVIEW_KEY, JSON.stringify(payload));
+    updatePreviewResetButton();
+    showToast('Vista previa guardada. Abrí "Ver Blog ↗" para ver cómo queda.');
+  } catch (err) {
+    showToast('La vista previa excede el espacio local; publicá en vivo con GitHub o usá una imagen más liviana.');
+  }
+}
+
+async function publishLive() {
+  if (state.publishing) return;
+
+  const titleVal = document.getElementById('post-titulo').value.trim();
+  const bajadaVal = document.getElementById('post-bajada').value.trim();
+  if (titleVal && bajadaVal) {
+    if (!upsertPostFromForm()) return;
+  }
+
+  const token = getToken();
+  if (!token) {
+    const details = document.getElementById('admin-gh-details');
+    if (details) details.open = true;
+    document.getElementById('admin-gh-token')?.focus();
+    showToast('Pegá primero tu token de GitHub arriba para publicar en vivo (o usá Vista previa local).');
+    return;
+  }
+
+  const pubBtns = [
+    document.getElementById('btn-publish-live'),
+    document.getElementById('admin-dirty-publish-btn')
+  ].filter(Boolean);
+
+  state.publishing = true;
+  pubBtns.forEach((b) => { b.disabled = true; b.textContent = 'Publicando...'; });
+
+  try {
+    // 1. Subir a GitHub (rama datos) cualquier imagen adjunta en base64
+    for (const art of state.articulos) {
+      if (art.imagenUrl && art.imagenUrl.startsWith('data:image/')) {
+        const base64 = art.imagenUrl.split(',')[1];
+        const fileName = `${slugify(art.id || art.titulo)}-${Date.now().toString(36)}.jpg`;
+        const repoPath = `${IMG_DIR}/${fileName}`;
+        await uploadFileToDatos(
+          repoPath,
+          base64,
+          `blog(img): subir imagen de portada ${fileName}`,
+          token
+        );
+        art.imagenUrl = `${JSDELIVR_BASE}/${repoPath}`;
+        if (state.editingId === art.id) {
+          state.pendingImageDataUrl = null;
+          document.getElementById('post-imagen-url').value = art.imagenUrl;
+          setImagePreview(art.imagenUrl, 'Imagen publicada en vivo en rama datos');
+        }
+      }
+    }
+
+    // 2. Publicar blog.json actualizado en rama datos
+    state.actualizadoEl = nowISOAR();
+    const blogPayload = {
+      actualizadoEl: state.actualizadoEl,
+      articulos: state.articulos
+    };
+    const jsonStr = `${JSON.stringify(blogPayload, null, 2)}\n`;
+    await uploadFileToDatos(
+      BLOG_PATH,
+      utf8ToBase64(jsonStr),
+      `blog: actualizar notas desde SuperAdmin (${state.articulos.length} notas)`,
+      token
+    );
+
+    // 3. Purgar caché CDN jsDelivr + limpiar vista previa local
+    await purgeJsDelivr(BLOG_PATH);
+    localStorage.removeItem(BLOG_PREVIEW_KEY);
+    updatePreviewResetButton();
+    setDirty(false);
+    renderPostsList();
+    showToast('✓ Publicado en vivo en la rama datos (sin deploy de Netlify).');
+  } catch (err) {
+    showToast(`Error al publicar: ${err.message}`);
+  } finally {
+    state.publishing = false;
+    pubBtns.forEach((b) => { b.disabled = false; b.textContent = 'Publicar en vivo'; });
+  }
+}
+
+async function loadLiveArticles({ force = false } = {}) {
+  try {
+    const data = await fetchBlog({ force, ignorePreview: false });
+    state.actualizadoEl = data?.actualizadoEl || nowISOAR();
+    state.articulos = Array.isArray(data?.articulos) ? structuredClone(data.articulos) : [];
+    renderPostsList();
+    updatePreviewResetButton();
+    if (data?._isPreview) {
+      showToast('Cargaste tu vista previa local.');
+    }
+  } catch (err) {
+    document.getElementById('admin-posts-list').innerHTML =
+      `<p class="admin-error-msg">No se pudieron cargar las notas (${escapeHtml(err.message)}).</p>`;
+  }
+}
+
+// ============================================================================
+// INICIALIZACIÓN DEL WORKSPACE
+// ============================================================================
+let _workspaceBound = false;
+function initWorkspace() {
+  if (_workspaceBound) {
+    loadLiveArticles({ force: true });
+    return;
+  }
+  _workspaceBound = true;
+
+  document.getElementById('post-fecha').value = todayISOAR();
+  clearForm();
+
+  // Token GitHub
+  const tokenInput = document.getElementById('admin-gh-token');
+  const savedToken = getToken();
+  if (savedToken) {
+    tokenInput.value = savedToken;
+    verifyToken(savedToken, { silent: true });
+  } else {
+    updateConnectionUI(false, 'Modo borrador local (sin token GitHub)');
+  }
+
+  document.getElementById('admin-gh-save-btn').addEventListener('click', async () => {
+    const val = tokenInput.value.trim();
+    if (!val) {
+      showToast('Pegá primero un token de GitHub.');
+      return;
+    }
+    localStorage.setItem(TOKEN_KEY, val);
+    const ok = await verifyToken(val, { silent: false });
+    if (ok) showToast('Token guardado y conexión verificada.');
+  });
+
+  document.getElementById('admin-gh-clear-btn').addEventListener('click', () => {
+    localStorage.removeItem(TOKEN_KEY);
+    tokenInput.value = '';
+    verifyToken('', { silent: false });
+    showToast('Token eliminado de este navegador.');
+  });
+
+  document.getElementById('admin-logout-btn').addEventListener('click', lockWorkspace);
+
+  // Selector / Drag&Drop de imagen
+  const fileInput = document.getElementById('post-image-file');
+  const dropzone = document.getElementById('image-dropzone');
+
+  const handleImageFile = async (file) => {
+    if (!file) return;
+    try {
+      const compressed = await compressImageFile(file, 1200, 0.82);
+      state.pendingImageDataUrl = compressed.dataUrl;
+      state.pendingImageBytes = compressed.bytes;
+      document.getElementById('post-imagen-url').value = '';
+      const kb = Math.max(1, Math.round(compressed.bytes / 1024));
+      setImagePreview(compressed.dataUrl, `Lista para subir · ${compressed.width}×${compressed.height}px (${kb} KB)`);
+      showToast(`Imagen optimizada (${kb} KB).`);
+    } catch (err) {
+      showToast(err.message);
+    }
+  };
+
+  document.getElementById('btn-pick-image').addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', (e) => handleImageFile(e.target.files?.[0]));
+
+  dropzone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropzone.classList.add('dragover');
+  });
+  dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+  dropzone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropzone.classList.remove('dragover');
+    handleImageFile(e.dataTransfer?.files?.[0]);
+  });
+
+  document.getElementById('post-imagen-url').addEventListener('input', (e) => {
+    const url = e.target.value.trim();
+    state.pendingImageDataUrl = null;
+    if (/^https?:\/\//i.test(url)) {
+      setImagePreview(url, 'Imagen externa por URL');
+    } else if (!url) {
+      setImagePreview('');
+    }
+  });
+
+  document.getElementById('btn-remove-image').addEventListener('click', () => {
+    state.pendingImageDataUrl = null;
+    state.pendingImageBytes = 0;
+    fileInput.value = '';
+    document.getElementById('post-imagen-url').value = '';
+    setImagePreview('');
+  });
+
+  // Mini toolbar de formato para el cuerpo
+  document.querySelectorAll('[data-insert-fmt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const ta = document.getElementById('post-cuerpo');
+      const start = ta.selectionStart || 0;
+      const end = ta.selectionEnd || 0;
+      const selected = ta.value.slice(start, end);
+      let insert = '';
+      if (btn.dataset.insertFmt === 'h3') {
+        insert = `\n\n## ${selected || 'Subtítulo de sección'}\n\n`;
+      } else if (btn.dataset.insertFmt === 'bold') {
+        insert = `**${selected || 'texto destacado'}**`;
+      } else if (btn.dataset.insertFmt === 'sim') {
+        insert = `[${selected || 'Simulador de Boletas'}](/simulador.html)`;
+      }
+      ta.value = ta.value.slice(0, start) + insert + ta.value.slice(end);
+      ta.focus();
+      ta.setSelectionRange(start + insert.length, start + insert.length);
+    });
+  });
+
+  // Botones del formulario
+  document.getElementById('btn-new-post').addEventListener('click', clearForm);
+  document.getElementById('post-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (upsertPostFromForm()) {
+      showToast('Nota guardada en la lista. Tocá "Publicar en vivo" para subirla.');
+    }
+  });
+
+  document.getElementById('btn-preview-local').addEventListener('click', saveLocalPreview);
+  document.getElementById('admin-dirty-preview-btn').addEventListener('click', saveLocalPreview);
+  document.getElementById('btn-publish-live').addEventListener('click', publishLive);
+  document.getElementById('admin-dirty-publish-btn').addEventListener('click', publishLive);
+
+  document.getElementById('btn-reload-live').addEventListener('click', async () => {
+    localStorage.removeItem(BLOG_PREVIEW_KEY);
+    setDirty(false);
+    await loadLiveArticles({ force: true });
+    showToast('Notas recargadas desde el sitio en vivo.');
+  });
+
+  document.getElementById('btn-clear-preview').addEventListener('click', async () => {
+    localStorage.removeItem(BLOG_PREVIEW_KEY);
+    updatePreviewResetButton();
+    setDirty(false);
+    await loadLiveArticles({ force: true });
+    showToast('Vista previa local descartada.');
+  });
+
+  document.getElementById('btn-export-json').addEventListener('click', () => {
+    const payload = { actualizadoEl: nowISOAR(), articulos: state.articulos };
+    const blob = new Blob([`${JSON.stringify(payload, null, 2)}\n`], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'blog.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  // Acciones en la lista de notas (delegación de eventos)
+  document.getElementById('admin-posts-list').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    const action = btn.dataset.action;
+    const id = btn.dataset.id;
+    const idx = state.articulos.findIndex((a) => a.id === id);
+    if (idx < 0) return;
+
+    if (action === 'edit') {
+      loadPostIntoForm(state.articulos[idx]);
+    } else if (action === 'star') {
+      state.articulos.forEach((a) => { a.destacada = false; });
+      const [item] = state.articulos.splice(idx, 1);
+      item.destacada = true;
+      state.articulos.unshift(item);
+      setDirty(true);
+      renderPostsList();
+      showToast('Nota marcada como Tapa.');
+    } else if (action === 'up' && idx > 0) {
+      [state.articulos[idx - 1], state.articulos[idx]] = [state.articulos[idx], state.articulos[idx - 1]];
+      setDirty(true);
+      renderPostsList();
+    } else if (action === 'down' && idx < state.articulos.length - 1) {
+      [state.articulos[idx + 1], state.articulos[idx]] = [state.articulos[idx], state.articulos[idx + 1]];
+      setDirty(true);
+      renderPostsList();
+    } else if (action === 'delete') {
+      const target = state.articulos[idx];
+      if (!confirm(`¿Seguro que querés borrar "${target.titulo}"?`)) return;
+      state.articulos.splice(idx, 1);
+      if (state.editingId === id) clearForm();
+      setDirty(true);
+      renderPostsList();
+      showToast('Nota eliminada de la lista. Publicá para aplicar en vivo.');
+    }
+  });
+
+  loadLiveArticles({ force: true });
+}
+
+initAdminTheme();
+initPinGate();

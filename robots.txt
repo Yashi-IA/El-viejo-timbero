@@ -3,14 +3,22 @@
 
 User-agent: Mediapartners-Google
 Allow: /
+Disallow: /superadmin
+Disallow: /panel-timbero.html
 
 User-agent: Google-Display-Ads-Bot
 Allow: /
+Disallow: /superadmin
+Disallow: /panel-timbero.html
 
 User-agent: Googlebot
 Allow: /
+Disallow: /superadmin
+Disallow: /panel-timbero.html
 
 User-agent: *
 Allow: /
+Disallow: /superadmin
+Disallow: /panel-timbero.html
 
 Sitemap: https://elviejotimbero.netlify.app/sitemap.xml

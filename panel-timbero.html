@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es-AR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Redacción — Acceso Privado</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="googlebot" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#0F172A">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="admin-body">
+  <!-- PANTALLA DE BLOQUEO POR PIN -->
+  <section id="admin-lock-screen" class="admin-lock-wrap" aria-label="Acceso restringido con PIN">
+    <div class="admin-lock-card">
+      <div class="admin-lock-brand">
+        <img src="/favicon.svg" alt="El Viejo Timbero" width="54" height="54">
+        <span class="badge badge-warn">Acceso Privado</span>
+      </div>
+      <h1>Panel SuperAdmin</h1>
+      <p class="admin-lock-sub">Ingresá tu PIN de administrador para editar el blog de noticias y adjuntar imágenes sin redesplegar Netlify.</p>
+
+      <form id="admin-pin-form" class="admin-pin-form" autocomplete="off">
+        <label for="admin-pin-input">PIN de acceso</label>
+        <input
+          id="admin-pin-input"
+          class="input-control admin-pin-input"
+          type="password"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          maxlength="16"
+          placeholder="••••••••"
+          required
+          autofocus
+        >
+        <p id="admin-pin-error" class="admin-error-msg" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-block" id="admin-pin-submit">Desbloquear Panel</button>
+      </form>
+
+      <a class="admin-back-link" href="/index.html">← Volver al sitio público</a>
+    </div>
+  </section>
+
+  <!-- WORKSPACE SUPERADMIN (Oculto hasta ingresar PIN correcto) -->
+  <div id="admin-workspace" class="admin-workspace" hidden>
+    <header class="admin-topbar">
+      <div class="container admin-topbar-inner">
+        <div class="admin-topbar-left">
+          <img src="/favicon.svg" alt="" width="34" height="34">
+          <div>
+            <div class="admin-topbar-title">
+              <strong>Redacción SuperAdmin</strong>
+              <span class="badge badge-ultimo">MODO ADMIN</span>
+            </div>
+            <span id="admin-conn-status" class="admin-conn-pill">Verificando conexión...</span>
+          </div>
+        </div>
+        <div class="admin-topbar-actions">
+          <a class="btn btn-secondary btn-sm" href="/noticias.html" target="_blank" rel="noopener">Ver Blog ↗</a>
+          <button type="button" class="btn btn-secondary btn-sm" id="admin-theme-btn" aria-label="Cambiar tema">🌙</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="admin-logout-btn">Cerrar sesión</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container admin-main">
+      <!-- Aviso de cambios sin publicar -->
+      <div id="admin-dirty-bar" class="admin-dirty-bar" hidden>
+        <div>
+          <strong>Tenés cambios pendientes en tu borrador.</strong>
+          <span>Podés seguir editando o publicarlos en vivo ahora (sin esperar deploy de Netlify).</span>
+        </div>
+        <div class="admin-dirty-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="admin-dirty-preview-btn">Vista previa local</button>
+          <button type="button" class="btn btn-primary btn-sm" id="admin-dirty-publish-btn">Publicar en vivo</button>
+        </div>
+      </div>
+
+      <!-- Configuración de Token GitHub (rama datos, 0 deploys Netlify) -->
+      <details id="admin-gh-details" class="card admin-gh-card" open>
+        <summary class="admin-gh-summary">
+          <span>⚙️ Conexión de publicación directa (Rama <code>datos</code> · 0 deploys en Netlify)</span>
+          <span id="admin-gh-badge" class="badge badge-warn">Configurar una sola vez</span>
+        </summary>
+        <div class="admin-gh-body">
+          <p class="admin-help-text">Para publicar notas e imágenes en vivo al instante desde este panel (celular o PC), pegá una sola vez un <strong>Fine-grained Personal Access Token</strong> de GitHub con permiso <code>Contents: Read and write</code> sobre el repo <code>Yashi-IA/El-viejo-timbero</code>. Se guarda únicamente en tu navegador.</p>
+          <ol class="admin-steps-list">
+            <li>Entrá en GitHub → <strong>Settings</strong> → <strong>Developer settings</strong> → <strong>Personal access tokens</strong> → <strong>Fine-grained tokens</strong> → <em>Generate new token</em>.</li>
+            <li>En <em>Repository access</em> seleccioná solo <code>Yashi-IA/El-viejo-timbero</code>.</li>
+            <li>En <em>Repository permissions</em> poné <strong>Contents → Read and write</strong>, generá el token y pegalo abajo.</li>
+          </ol>
+          <div class="admin-gh-row">
+            <input id="admin-gh-token" class="input-control" type="password" placeholder="github_pat_... (pegá tu token acá)" autocomplete="off">
+            <button type="button" class="btn btn-primary" id="admin-gh-save-btn">Guardar y probar</button>
+            <button type="button" class="btn btn-secondary" id="admin-gh-clear-btn">Borrar token</button>
+          </div>
+          <p id="admin-gh-feedback" class="admin-feedback-text" aria-live="polite"></p>
+        </div>
+      </details>
+
+      <!-- Layout Principal: Editor de Nota + Lista de Notas del Blog -->
+      <div class="admin-grid">
+        <!-- COLUMNA IZQUIERDA: EDITOR -->
+        <section class="card admin-editor-card" aria-label="Editor de artículos del blog">
+          <div class="admin-section-head">
+            <div>
+              <span class="blog-kicker">Editor de Blog</span>
+              <h2 id="editor-heading">Nueva nota editorial</h2>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-new-post">+ Nueva nota</button>
+          </div>
+
+          <form id="post-form" class="admin-post-form">
+            <input type="hidden" id="post-id">
+
+            <div class="form-group">
+              <label for="post-titulo">Título de la nota *</label>
+              <input id="post-titulo" class="input-control" type="text" placeholder="Ej: Quini 6 Especial de Fin de Año: pozo récord y horarios" required maxlength="180">
+            </div>
+
+            <div class="admin-form-row-2">
+              <div class="form-group">
+                <label for="post-etiqueta">Etiqueta visible (badge)</label>
+                <input id="post-etiqueta" class="input-control" type="text" placeholder="Ej: Sorteo Especial · Fin de Año" maxlength="60">
+              </div>
+              <div class="form-group">
+                <label for="post-etiqueta-tipo">Color de etiqueta</label>
+                <select id="post-etiqueta-tipo" class="input-control">
+                  <option value="warn">Dorado (Destacado / Especial)</option>
+                  <option value="info">Esmeralda (Guía / Análisis)</option>
+                  <option value="ultimo">Verde (Novedad / En Vivo)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Secciones del blog (para los filtros)</label>
+              <div class="admin-cat-checks" id="post-cats-group">
+                <label class="admin-check-pill"><input type="checkbox" value="especiales"> Sorteos Especiales</label>
+                <label class="admin-check-pill"><input type="checkbox" value="quini6"> Quini 6</label>
+                <label class="admin-check-pill"><input type="checkbox" value="lotoPlus"> Loto Plus y Telekino</label>
+                <label class="admin-check-pill"><input type="checkbox" value="quinielas"> Quinielas</label>
+              </div>
+            </div>
+
+            <div class="admin-form-row-3">
+              <div class="form-group">
+                <label for="post-fecha">Fecha</label>
+                <input id="post-fecha" class="input-control" type="date" required>
+              </div>
+              <div class="form-group">
+                <label for="post-autor">Autor / Firma</label>
+                <input id="post-autor" class="input-control" type="text" value="Redacción El Viejo Timbero" maxlength="80">
+              </div>
+              <div class="form-group">
+                <label for="post-lectura">Tiempo de lectura</label>
+                <input id="post-lectura" class="input-control" type="text" value="3 min de lectura" maxlength="35">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="admin-switch-row">
+                <input type="checkbox" id="post-destacada">
+                <span><strong>Nota de Tapa (Destacada):</strong> aparece primera y abierta por defecto con borde dorado.</span>
+              </label>
+            </div>
+
+            <!-- IMAGEN DE PORTADA -->
+            <div class="admin-image-box">
+              <div class="admin-image-head">
+                <label for="post-image-file">Imagen de portada (opcional)</label>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-remove-image" hidden>Quitar imagen</button>
+              </div>
+
+              <div id="image-dropzone" class="admin-dropzone">
+                <input id="post-image-file" type="file" accept="image/*" hidden>
+                <p class="admin-dropzone-text">📷 Arrastrá una imagen acá o <button type="button" class="admin-link-btn" id="btn-pick-image">elegila desde tu PC o celular</button></p>
+                <span class="admin-dropzone-hint">Se optimiza automáticamente (máx. 1200px, liviana para AdSense y móvil) y se sube a la rama <code>datos</code>.</span>
+              </div>
+
+              <div id="image-preview-wrap" class="admin-image-preview" hidden>
+                <img id="image-preview-img" src="" alt="Vista previa de portada">
+                <span id="image-preview-meta" class="admin-image-meta"></span>
+              </div>
+
+              <div class="admin-form-row-2" style="margin-top:10px;">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label for="post-imagen-url">O pegá URL de imagen</label>
+                  <input id="post-imagen-url" class="input-control" type="url" placeholder="https://...">
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label for="post-imagen-alt">Descripción de la foto (Alt SEO)</label>
+                  <input id="post-imagen-alt" class="input-control" type="text" placeholder="Ej: Bolillero oficial del Quini 6" maxlength="140">
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="post-bajada">Bajada / Introducción (siempre visible en la tarjeta) *</label>
+              <textarea id="post-bajada" class="input-control" rows="3" placeholder="Primer párrafo gancho que resume la noticia..." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <div class="admin-body-label-row">
+                <label for="post-cuerpo">Desarrollo completo de la nota</label>
+                <div class="admin-format-bar">
+                  <button type="button" class="mini-tab" data-insert-fmt="h3">+ Subtítulo</button>
+                  <button type="button" class="mini-tab" data-insert-fmt="bold">Negrita</button>
+                  <button type="button" class="mini-tab" data-insert-fmt="sim">Link Simulador</button>
+                </div>
+              </div>
+              <textarea id="post-cuerpo" class="input-control" rows="8" placeholder="Separá párrafos con una línea en blanco. Usá ## Subtítulo para encabezados, **texto** para negrita y [texto](/simulador.html) para enlaces internos."></textarea>
+            </div>
+
+            <div class="admin-form-actions">
+              <button type="submit" class="btn btn-emerald" id="btn-save-list">Guardar nota en lista</button>
+              <button type="button" class="btn btn-secondary" id="btn-preview-local">Vista previa local</button>
+              <button type="button" class="btn btn-primary" id="btn-publish-live">Publicar en vivo</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- COLUMNA DERECHA: LISTA DE NOTAS -->
+        <aside class="card admin-list-card" aria-label="Listado de notas del blog">
+          <div class="admin-section-head">
+            <div>
+              <span class="blog-kicker">Notas en el Blog</span>
+              <h2>Publicaciones (<span id="posts-count">0</span>)</h2>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-reload-live">↻ Recargar</button>
+          </div>
+          <p id="posts-last-updated" class="admin-list-meta">Cargando notas...</p>
+
+          <div id="admin-posts-list" class="admin-posts-list">
+            <div class="skeleton skeleton-line w-80"></div>
+            <div class="skeleton skeleton-line w-60"></div>
+          </div>
+
+          <div class="admin-list-footer">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-clear-preview" hidden>Descartar vista previa local</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-export-json">Descargar blog.json</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="/admin-blog.js"></script>
+</body>
+</html>
