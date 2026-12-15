@@ -415,8 +415,31 @@ function renderErrorState() {
   }
 }
 
+function bindRefreshButton() {
+  const btn = document.getElementById('btn-refresh-resultados');
+  if (!btn || btn.dataset.boundRefresh) return;
+  btn.dataset.boundRefresh = '1';
+  btn.addEventListener('click', async () => {
+    const prevLabel = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Buscando...';
+    try {
+      const freshData = await fetchResultados({ force: true });
+      data = freshData;
+      renderAllViews();
+      showToast('Resultados actualizados al instante.');
+    } catch (_) {
+      showToast('No se pudieron verificar nuevos datos en este momento.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = prevLabel;
+    }
+  });
+}
+
 async function boot(force = false) {
   initHeroSimulador();
+  bindRefreshButton();
 
   const params = new URLSearchParams(window.location.search);
   const paramJuego = params.get('juego');

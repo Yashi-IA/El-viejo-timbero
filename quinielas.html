@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=20261214b">
+  <link rel="stylesheet" href="/styles.css?v=20261215">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -151,7 +151,10 @@
         <h1 id="quiniela-page-title" class="section-heading" style="font-size:1.7rem;">Quinielas de Hoy en Argentina</h1>
         <p style="margin:4px 0 0;color:var(--muted);font-size:0.9rem;">Extractos completos de 20 posiciones por jurisdicción y turno oficial.</p>
       </div>
-      <span id="last-updated" class="updated-badge">Actualizando extractos...</span>
+      <div class="updated-meta-group">
+        <span id="last-updated" class="updated-badge">Actualizando extractos...</span>
+        <button type="button" id="btn-refresh-quinielas" class="btn btn-outline btn-sm" title="Buscar extractos nuevos ahora">Actualizar</button>
+      </div>
     </div>
 
     <div id="prov-pills" class="subnav-pills" role="tablist" aria-label="Jurisdicciones provinciales"></div>

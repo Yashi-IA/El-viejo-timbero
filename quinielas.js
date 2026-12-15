@@ -37,8 +37,61 @@ function updateLastUpdatedBadge() {
   }
 }
 
+function applyFreshQuinielasData(freshData) {
+  const prevProv = data?.quinielas?.[currentProv];
+  const prevFechas = Object.keys(prevProv?.fechas || {}).sort().reverse();
+  const prevLatestFecha = prevFechas[0] || null;
+  const prevLatestTurno = prevLatestFecha
+    ? getLatestPublishedTurno(prevProv.fechas[prevLatestFecha])
+    : null;
+  const wasViewingLatestFecha = !currentFecha || currentFecha === prevLatestFecha;
+  const wasViewingLatestTurno = wasViewingLatestFecha && (!currentTurno || currentTurno === prevLatestTurno);
+
+  data = freshData;
+  updateLastUpdatedBadge();
+
+  const nextProv = data?.quinielas?.[currentProv];
+  const nextFechas = Object.keys(nextProv?.fechas || {}).sort().reverse();
+  const nextLatestFecha = nextFechas[0] || null;
+
+  if (wasViewingLatestFecha && nextLatestFecha) {
+    currentFecha = nextLatestFecha;
+    const nextLatestTurno = getLatestPublishedTurno(nextProv.fechas[currentFecha]);
+    if (wasViewingLatestTurno || !nextProv.fechas[currentFecha]?.[currentTurno]) {
+      currentTurno = nextLatestTurno;
+    }
+  } else if (currentFecha && !nextProv?.fechas?.[currentFecha]) {
+    currentFecha = nextLatestFecha;
+    currentTurno = currentFecha ? getLatestPublishedTurno(nextProv.fechas[currentFecha]) : null;
+  }
+
+  renderProvPills();
+  renderQuiniela();
+}
+
+function bindRefreshButton() {
+  const btn = document.getElementById('btn-refresh-quinielas');
+  if (!btn || btn.dataset.boundRefresh) return;
+  btn.dataset.boundRefresh = '1';
+  btn.addEventListener('click', async () => {
+    const prevLabel = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Buscando...';
+    try {
+      const freshData = await fetchResultados({ force: true });
+      applyFreshQuinielasData(freshData);
+    } catch (_) {
+      // Silencioso si no hay conexión
+    } finally {
+      btn.disabled = false;
+      btn.textContent = prevLabel;
+    }
+  });
+}
+
 async function boot(force = false) {
   initSuenosSearch();
+  bindRefreshButton();
   const params = new URLSearchParams(window.location.search);
   const paramProv = params.get('prov');
   const initialProv = paramProv && ORDER.includes(paramProv) ? paramProv : 'ciudad';
@@ -51,35 +104,7 @@ async function boot(force = false) {
 
     if (!force) {
       startAutoRefresh((freshData) => {
-        const prevProv = data?.quinielas?.[currentProv];
-        const prevFechas = Object.keys(prevProv?.fechas || {}).sort().reverse();
-        const prevLatestFecha = prevFechas[0] || null;
-        const prevLatestTurno = prevLatestFecha
-          ? getLatestPublishedTurno(prevProv.fechas[prevLatestFecha])
-          : null;
-        const wasViewingLatestFecha = !currentFecha || currentFecha === prevLatestFecha;
-        const wasViewingLatestTurno = wasViewingLatestFecha && (!currentTurno || currentTurno === prevLatestTurno);
-
-        data = freshData;
-        updateLastUpdatedBadge();
-
-        const nextProv = data?.quinielas?.[currentProv];
-        const nextFechas = Object.keys(nextProv?.fechas || {}).sort().reverse();
-        const nextLatestFecha = nextFechas[0] || null;
-
-        if (wasViewingLatestFecha && nextLatestFecha) {
-          currentFecha = nextLatestFecha;
-          const nextLatestTurno = getLatestPublishedTurno(nextProv.fechas[currentFecha]);
-          if (wasViewingLatestTurno || !nextProv.fechas[currentFecha]?.[currentTurno]) {
-            currentTurno = nextLatestTurno;
-          }
-        } else if (currentFecha && !nextProv?.fechas?.[currentFecha]) {
-          currentFecha = nextLatestFecha;
-          currentTurno = currentFecha ? getLatestPublishedTurno(nextProv.fechas[currentFecha]) : null;
-        }
-
-        renderProvPills();
-        renderQuiniela();
+        applyFreshQuinielasData(freshData);
       });
     }
   } catch (err) {

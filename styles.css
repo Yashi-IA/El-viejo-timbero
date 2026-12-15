@@ -1221,6 +1221,13 @@ main {
   color: var(--text);
 }
 
+.updated-meta-group {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .updated-badge {
   display: inline-flex;
   align-items: center;

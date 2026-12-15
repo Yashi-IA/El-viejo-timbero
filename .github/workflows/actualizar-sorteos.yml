@@ -3,9 +3,9 @@ name: Actualizar Resultados Reales (El Viejo Timbero)
 on:
   workflow_dispatch:
   schedule:
-    # Cada 30 min en minutos fuera de pico (:17 y :47) durante la jornada de sorteos AR (10:17 a 23:47 AR)
-    - cron: '17,47 13-23 * * *'
-    - cron: '17,47 0-2 * * *'
+    # Cada 30 min durante la jornada de sorteos AR (10:12 a 01:42 AR del día siguiente)
+    - cron: '12,42 13-23 * * *'
+    - cron: '12,42 0-4 * * *'
 
 permissions:
   contents: write

@@ -221,6 +221,24 @@ async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 5000) {
   }
 }
 
+function getMaxDataFreshnessKey(data) {
+  let maxPoceado = '';
+  for (const g of Object.values(data?.poceados || {})) {
+    const f = String(g?.ultimo?.fecha || '');
+    const s = String(Number(g?.ultimo?.sorteo || 0)).padStart(8, '0');
+    const key = `${f}#${s}`;
+    if (key > maxPoceado) maxPoceado = key;
+  }
+  let maxQuiniela = '';
+  for (const p of Object.values(data?.quinielas || {})) {
+    for (const f of Object.keys(p?.fechas || {})) {
+      if (f > maxQuiniela) maxQuiniela = f;
+    }
+  }
+  const ts = new Date(data?.actualizadoEl || 0).getTime() || 0;
+  return { maxPoceado, maxQuiniela, ts };
+}
+
 let _cacheResultados = null;
 export async function fetchResultados({ force = false } = {}) {
   if (!force && _cacheResultados) return _cacheResultados;
@@ -251,9 +269,12 @@ export async function fetchResultados({ force = false } = {}) {
 
   if (valid.length > 0) {
     valid.sort((a, b) => {
-      const ta = new Date(a.actualizadoEl || 0).getTime() || 0;
-      const tb = new Date(b.actualizadoEl || 0).getTime() || 0;
-      return tb - ta;
+      const ka = getMaxDataFreshnessKey(a);
+      const kb = getMaxDataFreshnessKey(b);
+      if (kb.ts !== ka.ts) return kb.ts - ka.ts;
+      const pocCmp = kb.maxPoceado.localeCompare(ka.maxPoceado);
+      if (pocCmp !== 0) return pocCmp;
+      return kb.maxQuiniela.localeCompare(ka.maxQuiniela);
     });
     _cacheResultados = valid[0];
     updateJackpotTicker(_cacheResultados);
@@ -443,9 +464,14 @@ export function startAutoRefresh(onUpdate, intervalMs = 60000) {
     }
   };
 
-  const timer = setInterval(checkNow, intervalMs);
+  const timer = setInterval(() => {
+    if (document.visibilityState === 'visible') {
+      checkNow();
+    }
+  }, intervalMs);
+
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && Date.now() - lastCheckAt >= 25000) {
+    if (document.visibilityState === 'visible' && Date.now() - lastCheckAt >= 15000) {
       checkNow();
     }
   });
