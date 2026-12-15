@@ -1,5 +1,5 @@
 {
-  "actualizadoEl": "2026-12-15T12:35:46-03:00",
+  "actualizadoEl": "2026-12-15T15:30:49-03:00",
   "poceados": {
     "quini6": {
       "nombre": "Quini 6",
@@ -2361,9 +2361,9 @@
             "nombre": "Sorteo Tradicional (00 al 36)",
             "bolillas": [
               2,
+              4,
               5,
               8,
-              14,
               15
             ],
             "premios": [
@@ -6000,6 +6000,7 @@
             "nombre": "La Primera",
             "hora": "12:00",
             "sorteo": 0,
+            "letras": "A-N-P-R",
             "extracto": [
               "1810",
               "5382",
