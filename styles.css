@@ -3885,4 +3885,1025 @@ textarea.input-control:focus {
   }
 }
 
+/* ==========================================================================
+   SIMULADOR PATIO DE JUEGO + CONTROLADOR PROBABILÍSTICO
+   ========================================================================== */
+
+.sim-playground-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  margin-bottom: 18px;
+}
+
+.sim-main-desk {
+  border-top: 4px solid var(--emerald);
+  min-width: 0;
+}
+
+.sim-desk-header {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.sim-desk-field {
+  min-width: 0;
+}
+
+.sim-field-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.sim-actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 14px 0 16px;
+}
+
+.sim-actions-bar .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Resumen Poceados + Medidor de Exclusividad */
+.sim-stats-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sim-stats-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sim-stats-badges small {
+  font-weight: 500;
+  opacity: 0.82;
+}
+
+.sim-excl-box {
+  padding: 13px 15px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.sim-excl-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.sim-excl-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.sim-excl-score {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.sim-excl-score.is-high {
+  background: var(--forest-soft);
+  color: var(--forest);
+}
+
+.sim-excl-score.is-mid {
+  background: var(--amber-soft);
+  color: var(--amber-text);
+}
+
+.sim-excl-score.is-low {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.sim-excl-bar {
+  width: 100%;
+  height: 8px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.sim-excl-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.sim-excl-fill.is-high {
+  background: var(--forest);
+}
+
+.sim-excl-fill.is-mid {
+  background: var(--amber);
+}
+
+.sim-excl-fill.is-low {
+  background: var(--danger);
+}
+
+.sim-excl-summary {
+  margin: 8px 0 0;
+  font-size: 0.81rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.sim-excl-details {
+  margin-top: 8px;
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.sim-excl-details summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--emerald);
+  user-select: none;
+}
+
+.sim-excl-details ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Modo Quiniela Tradicional */
+.sim-q-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.sim-q-control-group {
+  min-width: 0;
+}
+
+.sim-seg-group {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.sim-seg-btn {
+  padding: 9px 6px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-family: var(--font);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.sim-seg-btn:hover {
+  border-color: var(--emerald);
+  color: var(--text);
+}
+
+.sim-seg-btn.active {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #FFFFFF;
+}
+
+.sim-q-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+
+.sim-q-display-wrap {
+  min-width: 0;
+}
+
+.sim-q-display {
+  font-family: var(--font-mono);
+  font-size: clamp(2rem, 4.5vw, 2.85rem);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--emerald);
+  line-height: 1.1;
+  margin-top: 4px;
+}
+
+.sim-q-input-wrap {
+  min-width: 0;
+}
+
+.sim-q-input {
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-align: center;
+}
+
+.sim-q-summary {
+  margin-top: 6px;
+}
+
+.sim-q-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 10px;
+}
+
+.sim-q-kpi {
+  padding: 11px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.sim-q-kpi-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+.sim-q-kpi-val {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.sim-q-kpi-dream {
+  font-family: var(--font);
+  font-size: 0.94rem;
+}
+
+.sim-q-kpi-sub {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+/* Lector de Premoniciones y Sueños */
+.sim-prem-card {
+  border-top: 4px solid var(--amber);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sim-prem-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.sim-prem-icon-wrap {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-xs);
+  background: var(--amber-soft);
+  color: var(--amber-text);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.sim-prem-head h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.sim-prem-sub {
+  margin: 3px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.sim-prem-form {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.sim-prem-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.sim-prem-examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.sim-prem-examples-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.sim-chip-btn {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-family: var(--font);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.sim-chip-btn:hover {
+  border-color: var(--emerald);
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+
+.sim-prem-empty {
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--border-strong);
+  background: var(--surface-2);
+  font-size: 0.83rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.sim-prem-card-inner {
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sim-prem-main-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.sim-prem-big-num {
+  font-family: var(--font-mono);
+  font-size: 1.85rem;
+  font-weight: 800;
+  line-height: 1;
+  min-width: 60px;
+  height: 60px;
+  border-radius: var(--radius-sm);
+  background: var(--emerald);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.sim-prem-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.sim-prem-name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.sim-prem-name-row strong {
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.sim-prem-detail {
+  margin: 5px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.sim-prem-range-warn {
+  padding: 8px 10px;
+  border-radius: var(--radius-xs);
+  background: var(--amber-soft);
+  color: var(--amber-text);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.sim-prem-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sim-prem-sugs {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sim-prem-sugs-title {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.sim-prem-sugs-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Banco de Pruebas Interactivo (Sub-pestañas) */
+.sim-workbench {
+  padding: 0;
+  overflow: hidden;
+}
+
+.sim-tablist {
+  display: flex;
+  gap: 4px;
+  padding: 10px 14px 0;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.sim-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: var(--radius-xs) var(--radius-xs) 0 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.sim-tab-btn[hidden],
+.sim-tabpanel[hidden] {
+  display: none !important;
+}
+
+.sim-tab-btn:hover {
+  color: var(--text);
+  background: rgba(15, 118, 110, 0.06);
+}
+
+.sim-tab-btn.active {
+  background: var(--surface);
+  color: var(--emerald);
+  border-color: var(--border);
+  margin-bottom: -1px;
+}
+
+.sim-tabpanel {
+  padding: 18px;
+}
+
+.sim-muted-note {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.sim-loading-note {
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+/* Pestaña 1: Perfiles + Filtros */
+.sim-profiles-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.sim-profiles-head h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--text);
+}
+
+.sim-profiles-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.sim-profile-btn {
+  text-align: left;
+  padding: 12px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: var(--font);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+}
+
+.sim-profile-btn:hover {
+  border-color: var(--emerald);
+  background: var(--emerald-soft);
+  transform: translateY(-1px);
+}
+
+.sim-profile-btn strong {
+  font-size: 0.88rem;
+  color: var(--emerald);
+}
+
+.sim-profile-btn span {
+  font-size: 0.77rem;
+  color: var(--muted);
+  line-height: 1.38;
+}
+
+.sim-filters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  padding: 16px;
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.sim-range-input {
+  width: 100%;
+  accent-color: var(--emerald);
+  min-height: 36px;
+  cursor: pointer;
+}
+
+.sim-suma-hint {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* Pestaña 1 Quiniela: Riesgo y Varianza */
+.sim-varianza-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.sim-row-highlight {
+  background: var(--emerald-soft);
+}
+
+.sim-racha-box {
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.sim-racha-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.sim-racha-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  margin-bottom: 5px;
+}
+
+.sim-mono-val {
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.sim-mono-inline {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* Pestaña 2: Radar Histórico */
+.sim-radar-q-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sim-radar-meta-line {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+}
+
+.sim-radar-grid,
+.sim-radar-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.sim-radar-card {
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  min-width: 0;
+}
+
+.sim-radar-card h4 {
+  margin: 0 0 10px;
+  font-size: 0.86rem;
+  color: var(--text);
+}
+
+.sim-radar-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.sim-radar-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+
+.sim-radar-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--emerald);
+}
+
+.sim-radar-chip.is-hot strong {
+  color: var(--amber-text);
+}
+
+.sim-radar-chip.is-cold strong {
+  color: var(--sky);
+}
+
+.sim-radar-chip span {
+  font-family: var(--font);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.sim-split-bar {
+  display: flex;
+  width: 100%;
+  height: 28px;
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.sim-split-left {
+  background: var(--emerald);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  padding: 0 6px;
+}
+
+.sim-split-right {
+  background: var(--amber);
+  color: #0F172A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  padding: 0 6px;
+}
+
+.sim-radar-sum-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sim-radar-big {
+  font-family: var(--font-mono);
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--emerald);
+  line-height: 1.1;
+}
+
+.sim-chi-box {
+  padding: 13px 15px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.sim-chi-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+}
+
+/* Pestaña 3: Laboratorio (Historial + Monte Carlo) */
+.sim-lab-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.sim-lab-block {
+  min-width: 0;
+}
+
+.sim-lab-block-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.sim-lab-block-head h3 {
+  margin: 0 0 4px;
+  font-size: 0.98rem;
+}
+
+.sim-lab-block-head p {
+  margin: 0;
+}
+
+.sim-lab-summary-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.sim-table-scroll {
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+/* Pestaña 4: Pack Multi-Boleta (Wheeling) */
+.sim-wheel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.sim-wheel-head h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.sim-wheel-head p {
+  margin: 0;
+}
+
+.sim-wheel-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sim-wheel-counter {
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.sim-wheel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.sim-wheel-grid.compact-100 {
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.sim-wheel-num {
+  height: 38px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.sim-wheel-num:hover {
+  border-color: var(--emerald);
+}
+
+.sim-wheel-num.selected {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #FFFFFF;
+}
+
+.sim-wheel-tickets {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.sim-wheel-ticket-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.sim-wheel-ticket-idx {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  min-width: 64px;
+}
+
+.sim-wheel-mc-card {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* Badge neutro de apoyo */
+.badge-neutral {
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+/* Modo oscuro ajustes puntuales */
+[data-theme="dark"] .sim-seg-btn.active,
+[data-theme="dark"] .sim-wheel-num.selected,
+[data-theme="dark"] .sim-prem-big-num {
+  color: #0B1120;
+}
+
+[data-theme="dark"] .sim-split-left {
+  color: #0B1120;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .sim-playground-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sim-profiles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sim-varianza-grid,
+  .sim-lab-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .sim-q-controls,
+  .sim-q-stage,
+  .sim-radar-grid,
+  .sim-radar-metrics-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sim-wheel-grid.compact-100 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .sim-tabpanel {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sim-profiles-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sim-prem-form {
+    flex-direction: column;
+  }
+  .sim-actions-bar .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .sim-tab-btn {
+    padding: 9px 11px;
+    font-size: 0.8rem;
+  }
+}
+
+
 

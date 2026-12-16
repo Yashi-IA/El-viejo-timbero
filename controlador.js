@@ -1,9 +1,20 @@
 import { initTheme, fetchResultados, startAutoRefresh, formatFechaAR, pad2, showToast, computeQuini6PremioExtra, JUEGO_LOGOS, JUEGO_LABELS } from '/common.js';
 import { saveJugada } from '/storage.js';
+import {
+  GAME_MATH,
+  hypergeom,
+  formatProb,
+  analizarExclusividad,
+  calcularNetoLey20630,
+  infoQuinielaCifras,
+} from '/probabilidad.js';
+import { SUENOS_MAP } from '/suenos-data.js';
 
 initTheme();
 
 let data = null;
+
+const SIMULADOR_POCEADOS = new Set(['quini6', 'lotoPlus', 'brinco', 'loto5', 'laPoceada', 'quinielaPlus']);
 
 const GAME_CONFIG = {
   quini6: { count: 6, min: 0, max: 45, hint: 'Ingresá 6 números del 00 al 45.' },
@@ -15,6 +26,14 @@ const GAME_CONFIG = {
   quinielaPlus: { count: 8, min: 0, max: 99, hint: 'Ingresá 8 números de dos cifras (00 al 99).' },
   quinielas: { count: 1, min: 0, max: 9999, hint: 'Ingresá tu número apostado (1 a 4 cifras) y elegí jurisdicción.' }
 };
+
+function formatPesosCompact(val) {
+  const isInt = Number.isInteger(val);
+  const fixed = val.toFixed(isInt ? 0 : 2);
+  const [intPart, decPart] = fixed.split('.');
+  const withDots = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return decPart !== undefined ? `$${withDots},${decPart}` : `$${withDots}`;
+}
 
 function getPoceadoDraws(gameKey) {
   const game = data?.poceados?.[gameKey];
@@ -69,9 +88,10 @@ function populateDrawSelectors() {
 }
 
 function findMatchedPremio(mod, hitsCount) {
+  if (!Number.isInteger(hitsCount) || hitsCount <= 0) return null;
   const premios = Array.isArray(mod?.premios) ? mod.premios : [];
   for (const p of premios) {
-    const m = String(p.aciertos || '').match(/\b(\d{1,2})\b/);
+    const m = String(p.aciertos || '').match(/^\s*(\d{1,2})\s*aciertos?\b/i);
     if (m && Number(m[1]) === hitsCount) {
       return p;
     }
@@ -84,13 +104,21 @@ function formatPremioStatus(premio) {
   const gStr = String(premio.ganadores ?? '').trim();
   const isVacante = premio.ganadores === 0 || gStr === '0' || /^vac/i.test(gStr) || /^sin\s*gan/i.test(gStr);
   if (isVacante) {
-    return `<span style="color:var(--amber);font-size:0.84rem;">Premio correspondiente (${premio.aciertos}): pozo ${premio.pozo || 'Vacante'} (tu boleta sería ganadora)</span>`;
+    const vacNeto = calcularNetoLey20630(premio.pozo);
+    const vacNetoHtml = vacNeto
+      ? `<div style="margin-top:3px;font-size:0.8rem;color:var(--muted);font-weight:500;">Neto estimado en mano (si ganaras solo): <strong style="color:var(--text);font-family:var(--font-mono);">${vacNeto.netoFmt}</strong> (desc. 27,9% Ley 20.630 si supera el mínimo no imponible)</div>`
+      : '';
+    return `<span style="color:var(--amber);font-size:0.84rem;font-weight:600;">Premio correspondiente (${premio.aciertos}): pozo ${premio.pozo || 'Vacante'} (tu boleta sería ganadora)</span>${vacNetoHtml}`;
   }
   const monto = premio.premioIndividual && !/^(—|-|ver extracto)$/i.test(String(premio.premioIndividual))
     ? premio.premioIndividual
     : (premio.pozo || 'A confirmar');
   const ganTxt = !gStr || /ver extracto|a confirmar/i.test(gStr) ? 'A confirmar' : `${gStr} ganador(es)`;
-  return `<span style="color:var(--emerald);font-size:0.84rem;font-weight:600;">¡Con premio! (${premio.aciertos}) — ${monto} • ${ganTxt}</span>`;
+  const netoInfo = calcularNetoLey20630(monto);
+  const netoHtml = netoInfo
+    ? `<div style="margin-top:3px;font-size:0.8rem;color:var(--muted);font-weight:500;">Neto estimado en mano: <strong style="color:var(--text);font-family:var(--font-mono);">${netoInfo.netoFmt}</strong> (desc. 27,9% Ley 20.630 si supera el mínimo no imponible)</div>`
+    : '';
+  return `<span style="color:var(--emerald);font-size:0.84rem;font-weight:600;">¡Con premio! (${premio.aciertos}) — ${monto} • ${ganTxt}</span>${netoHtml}`;
 }
 
 async function boot() {
@@ -229,6 +257,128 @@ function readPoceadoNumbers() {
   return vals.sort((a, b) => a - b);
 }
 
+function renderQuinielaEfficiencyCard(raw) {
+  const infoCabeza = infoQuinielaCifras(raw, 1);
+  const info20 = infoQuinielaCifras(raw, 20);
+  if (!infoCabeza || !info20) return '';
+
+  const suenoKey = raw.length === 1 ? raw.padStart(2, '0') : raw.slice(-2);
+  const suenoNombre = SUENOS_MAP[suenoKey] || 'Sin referencia';
+  const suenoLabel = raw.length === 1
+    ? `Terminación ${suenoKey} — ${suenoNombre}`
+    : `${suenoKey} — ${suenoNombre}`;
+  const suenoNote = raw.length === 1
+    ? ' (la tabla tradicional se lee de a 2 cifras; referencia 0' + raw + ')'
+    : '';
+
+  const pagoCabezaTxt = formatPesosCompact(infoCabeza.pagoCabeza);
+  const pago20Txt = formatPesosCompact(info20.pagoEfectivo);
+
+  return `
+    <div class="card" style="margin-top:14px;margin-bottom:0;border-left:4px solid var(--emerald);background:var(--surface);">
+      <div class="card-header" style="margin-bottom:10px;">
+        <strong>Ficha de eficiencia y Tabla de los Sueños</strong>
+        <span class="badge badge-info">${infoCabeza.cifras} cifra${infoCabeza.cifras === 1 ? '' : 's'}</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:12px;">
+        <div style="padding:10px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);">
+          <div style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;font-weight:700;">Pago por $1</div>
+          <div style="margin-top:4px;font-family:var(--font-mono);font-size:0.95rem;font-weight:700;color:var(--text);">${pagoCabezaTxt} cabeza / ${pago20Txt} a los 20</div>
+        </div>
+        <div style="padding:10px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);">
+          <div style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;font-weight:700;">Retorno al Jugador (RTP)</div>
+          <div style="margin-top:4px;font-family:var(--font-mono);font-size:0.95rem;font-weight:700;color:var(--emerald);">${infoCabeza.rtpPct}% <span style="font-family:inherit;font-size:0.78rem;font-weight:500;color:var(--muted);">(banca ${infoCabeza.ventajaBancaPct}%)</span></div>
+        </div>
+        <div style="padding:10px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);">
+          <div style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;font-weight:700;">Probabilidad a la cabeza</div>
+          <div style="margin-top:4px;font-family:var(--font-mono);font-size:0.92rem;font-weight:700;color:var(--text);">${infoCabeza.probAlMenosUno.oneIn} <span style="font-size:0.78rem;font-weight:500;color:var(--muted);">(${infoCabeza.probAlMenosUno.pct})</span></div>
+        </div>
+        <div style="padding:10px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);">
+          <div style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;font-weight:700;">Probabilidad en los 20</div>
+          <div style="margin-top:4px;font-family:var(--font-mono);font-size:0.92rem;font-weight:700;color:var(--text);">${info20.probAlMenosUno.oneIn} <span style="font-size:0.78rem;font-weight:500;color:var(--muted);">(${info20.probAlMenosUno.pct})</span></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid var(--border);">
+        <div style="font-size:0.86rem;color:var(--text);">
+          <span style="color:var(--muted);font-weight:600;">Tabla de los Sueños:</span>
+          <strong style="font-family:var(--font-mono);color:var(--emerald);margin-left:4px;">${suenoLabel}</strong><span style="font-size:0.8rem;color:var(--muted);">${suenoNote}</span>
+        </div>
+        <a class="btn btn-outline btn-sm" href="/simulador.html?juego=quinielas&nums=${encodeURIComponent(raw)}">Probar este número en el Simulador</a>
+      </div>
+    </div>
+  `;
+}
+
+function renderPoceadoRadiografiaCard(g, nums, bestHits, bestModNombre) {
+  const math = GAME_MATH[g];
+  if (!math) return '';
+
+  const excl = analizarExclusividad(nums, g);
+  const safeHits = Math.max(0, bestHits);
+  const pBest = hypergeom(math.N, math.k, math.m, safeHits);
+  const rareza = formatProb(pBest);
+
+  const badgeClass = excl.nivel === 'Alta'
+    ? 'badge-ultimo'
+    : excl.nivel === 'Media'
+      ? 'badge-info'
+      : 'badge-warn';
+  const barColor = excl.nivel === 'Alta'
+    ? 'var(--emerald)'
+    : excl.nivel === 'Media'
+      ? 'var(--amber)'
+      : '#DC2626';
+
+  const alertasHtml = excl.alertas.length > 0
+    ? `<ul style="margin:8px 0 0;padding-left:18px;font-size:0.81rem;color:var(--muted);line-height:1.45;">${excl.alertas.map(a => `<li>${a}</li>`).join('')}</ul>`
+    : '';
+
+  const modLabel = bestModNombre ? ` en <strong>${bestModNombre}</strong>` : '';
+  const simActionHtml = SIMULADOR_POCEADOS.has(g)
+    ? `<a class="btn btn-outline btn-sm" href="/simulador.html?juego=${encodeURIComponent(g)}&nums=${encodeURIComponent(nums.join(','))}">Llevar esta boleta al Simulador</a>`
+    : `<span style="font-size:0.8rem;color:var(--muted);">El Simulador interactivo está disponible para Quini 6, Loto Plus, Brinco, Loto 5, La Poceada, Quiniela Plus y Quinielas.</span>`;
+
+  return `
+    <div class="card" style="margin-top:14px;margin-bottom:0;border-left:4px solid var(--emerald);background:var(--surface);">
+      <div class="card-header" style="margin-bottom:12px;">
+        <strong>Radiografía matemática de tu boleta</strong>
+        <span class="badge ${badgeClass}">Exclusividad ${excl.nivel} (${excl.score}/100)</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;">
+        <div style="padding:12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
+            <span style="font-size:0.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;font-weight:700;">Índice de Exclusividad</span>
+            <strong style="font-family:var(--font-mono);font-size:1rem;color:var(--text);">${excl.score} / 100</strong>
+          </div>
+          <div style="height:8px;border-radius:999px;background:var(--surface);border:1px solid var(--border);overflow:hidden;margin:8px 0;">
+            <div style="width:${excl.score}%;height:100%;background:${barColor};border-radius:999px;"></div>
+          </div>
+          <p style="margin:0;font-size:0.82rem;color:var(--muted);line-height:1.45;">${excl.resumen}</p>
+          ${alertasHtml}
+        </div>
+        <div style="padding:12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
+          <div>
+            <div style="font-size:0.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;font-weight:700;">Rareza matemática del mejor acierto</div>
+            <div style="margin-top:6px;font-size:0.88rem;color:var(--text);">
+              Mejor marca: <strong>${safeHits} acierto${safeHits === 1 ? '' : 's'}</strong>${modLabel}
+            </div>
+            <div style="margin-top:6px;font-family:var(--font-mono);font-size:1.05rem;font-weight:800;color:var(--emerald);">
+              ${rareza.oneIn} <span style="font-size:0.82rem;font-weight:600;color:var(--muted);">(${rareza.pct})</span>
+            </div>
+            <p style="margin:6px 0 0;font-size:0.81rem;color:var(--muted);line-height:1.45;">
+              Probabilidad exacta (distribución hipergeométrica) de obtener ${safeHits} acierto${safeHits === 1 ? '' : 's'} en una extracción estándar de ${math.label}.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
+        <span style="font-size:0.78rem;color:var(--muted);">Análisis matemático informativo (+18). Cada sorteo es independiente y al azar.</span>
+        ${simActionHtml}
+      </div>
+    </div>
+  `;
+}
+
 function runCheck() {
   if (!data) return showToast('Esperá a que carguen los resultados.');
   const g = document.getElementById('ctrl-juego').value;
@@ -262,6 +412,8 @@ function runCheck() {
       return `<tr><td>${t.nombre} (${t.hora})</td><td>${hits.length ? '¡Acierto!' : 'No salió'}</td><td>${summary}</td></tr>`;
     }).join('');
 
+    const efficiencyHtml = renderQuinielaEfficiencyCard(raw);
+
     out.innerHTML = `
       <div class="result-box">
         <h3 style="margin-top:0;">Resultado para el número <strong>${raw}</strong> en ${prov.nombre} (${formatFechaAR(selectedFecha)})</h3>
@@ -269,6 +421,7 @@ function runCheck() {
           <thead><tr><th>Turno</th><th>Estado</th><th>Posiciones encontradas</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
+        ${efficiencyHtml}
       </div>
     `;
     return;
@@ -281,9 +434,16 @@ function runCheck() {
   const selectedSorteo = Number(document.getElementById('ctrl-sorteo')?.value || 0);
   const draw = draws.find(d => Number(d.sorteo) === selectedSorteo) || draws[0] || game.ultimo;
 
+  let bestHits = -1;
+  let bestModNombre = '';
+
   const modHtml = (draw.modalidades || []).map(mod => {
     const set = new Set(mod.bolillas);
     const hits = nums.filter(n => set.has(n));
+    if (Array.isArray(mod.bolillas) && mod.bolillas.length > 0 && hits.length > bestHits) {
+      bestHits = hits.length;
+      bestModNombre = mod.nombre;
+    }
     const matchedPremio = findMatchedPremio(mod, hits.length);
     const premioInfo = formatPremioStatus(matchedPremio);
     return `
@@ -331,12 +491,15 @@ function runCheck() {
     }
   }
 
+  const radiografiaHtml = renderPoceadoRadiografiaCard(g, nums, bestHits, bestModNombre);
+
   out.innerHTML = `
     <div class="result-box">
       <h3 style="margin-top:0;">Control contra ${game.nombre} — Sorteo Nº ${draw.sorteo} (${formatFechaAR(draw.fecha)})</h3>
       <p style="color:var(--muted);margin-top:0;">Tus números: <strong>${nums.map(pad2).join(' - ')}</strong></p>
       ${modHtml}
       ${extraHtml}
+      ${radiografiaHtml}
     </div>
   `;
 }
