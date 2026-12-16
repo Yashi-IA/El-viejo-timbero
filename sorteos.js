@@ -415,6 +415,26 @@ function renderErrorState() {
   }
 }
 
+function applyFreshSorteosData(freshData) {
+  const prevGame = data?.poceados?.[currentGame];
+  const prevDraws = getSortedUniqueDraws(prevGame);
+  const prevSelectedSorteo = prevDraws[currentDrawIndex]?.sorteo || null;
+  const wasViewingLatest = currentDrawIndex === 0;
+
+  data = freshData;
+
+  const nextGame = data?.poceados?.[currentGame];
+  const nextDraws = getSortedUniqueDraws(nextGame);
+  if (wasViewingLatest || !prevSelectedSorteo) {
+    currentDrawIndex = 0;
+  } else {
+    const idx = nextDraws.findIndex((d) => Number(d.sorteo) === Number(prevSelectedSorteo));
+    currentDrawIndex = idx >= 0 ? idx : 0;
+  }
+
+  renderAllViews();
+}
+
 function bindRefreshButton() {
   const btn = document.getElementById('btn-refresh-resultados');
   if (!btn || btn.dataset.boundRefresh) return;
@@ -425,8 +445,7 @@ function bindRefreshButton() {
     btn.textContent = 'Buscando...';
     try {
       const freshData = await fetchResultados({ force: true });
-      data = freshData;
-      renderAllViews();
+      applyFreshSorteosData(freshData);
       showToast('Resultados actualizados al instante.');
     } catch (_) {
       showToast('No se pudieron verificar nuevos datos en este momento.');
@@ -452,8 +471,7 @@ async function boot(force = false) {
     renderAllViews();
     if (!force) {
       startAutoRefresh((freshData) => {
-        data = freshData;
-        renderAllViews();
+        applyFreshSorteosData(freshData);
       });
     }
   } catch (err) {
