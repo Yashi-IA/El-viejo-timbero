@@ -205,12 +205,26 @@ export function initSiteChrome() {
   }
 }
 
-async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 5000) {
+function parseIsoTimestamp(iso) {
+  if (!iso) return 0;
+  const normalized = String(iso).trim().replace(/([+-]\d{2})(\d{2})$/, '$1:$2');
+  const ms = new Date(normalized).getTime();
+  return Number.isNaN(ms) ? 0 : ms;
+}
+
+let _githubApiBlockedUntil = 0;
+
+async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 8500) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const res = await fetch(url, { ...options, signal: controller.signal });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (!res.ok) {
+      if ((res.status === 403 || res.status === 429) && String(url).includes('api.github.com')) {
+        _githubApiBlockedUntil = Date.now() + 15 * 60 * 1000;
+      }
+      throw new Error(`HTTP ${res.status}`);
+    }
     const json = await res.json();
     if (!json || typeof json !== 'object' || !json.poceados || !json.quinielas) {
       throw new Error('Estructura de resultados.json inválida');
@@ -222,85 +236,151 @@ async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 5000) {
 }
 
 function getMaxDataFreshnessKey(data) {
-  let maxPoceado = '';
+  let maxPoceadoDate = '';
+  let sumPoceadoSorteos = 0;
+  let poceadoCompleteness = 0;
+
   for (const g of Object.values(data?.poceados || {})) {
-    const f = String(g?.ultimo?.fecha || '');
-    const s = String(Number(g?.ultimo?.sorteo || 0)).padStart(8, '0');
-    const key = `${f}#${s}`;
-    if (key > maxPoceado) maxPoceado = key;
-  }
-  let maxQuiniela = '';
-  for (const p of Object.values(data?.quinielas || {})) {
-    for (const f of Object.keys(p?.fechas || {})) {
-      if (f > maxQuiniela) maxQuiniela = f;
+    const u = g?.ultimo;
+    const f = String(u?.fecha || '');
+    const s = Number(u?.sorteo || 0) || 0;
+    if (f > maxPoceadoDate) maxPoceadoDate = f;
+    sumPoceadoSorteos += s;
+    if (g?.pozoProximo && !/confirmar/i.test(String(g.pozoProximo))) poceadoCompleteness += 1;
+    if (u?.numeroPlus !== undefined) poceadoCompleteness += 2;
+    for (const mod of u?.modalidades || []) {
+      poceadoCompleteness += 5;
+      for (const p of mod?.premios || []) {
+        const gan = String(p?.ganadores ?? '');
+        if (gan && !/ver extracto|a confirmar/i.test(gan)) poceadoCompleteness += 3;
+        if (p?.pozo && !/a confirmar/i.test(String(p.pozo))) poceadoCompleteness += 1;
+      }
     }
   }
-  const ts = new Date(data?.actualizadoEl || 0).getTime() || 0;
-  return { maxPoceado, maxQuiniela, ts };
+
+  let maxQuinielaDate = '';
+  for (const p of Object.values(data?.quinielas || {})) {
+    for (const f of Object.keys(p?.fechas || {})) {
+      if (f > maxQuinielaDate) maxQuinielaDate = f;
+    }
+  }
+
+  let latestDateTurnosCount = 0;
+  if (maxQuinielaDate) {
+    for (const p of Object.values(data?.quinielas || {})) {
+      const turnos = p?.fechas?.[maxQuinielaDate] || {};
+      for (const t of Object.values(turnos)) {
+        if (Array.isArray(t?.extracto) && t.extracto.length === 20) {
+          latestDateTurnosCount += 1;
+          if (t?.letras) latestDateTurnosCount += 0.1;
+        }
+      }
+    }
+  }
+
+  const ts = parseIsoTimestamp(data?.actualizadoEl);
+  return {
+    maxPoceadoDate,
+    sumPoceadoSorteos,
+    poceadoCompleteness,
+    maxQuinielaDate,
+    latestDateTurnosCount,
+    ts
+  };
+}
+
+function compareResultadosFreshnessDesc(a, b) {
+  const ka = getMaxDataFreshnessKey(a);
+  const kb = getMaxDataFreshnessKey(b);
+  if (kb.maxPoceadoDate !== ka.maxPoceadoDate) return kb.maxPoceadoDate.localeCompare(ka.maxPoceadoDate);
+  if (kb.sumPoceadoSorteos !== ka.sumPoceadoSorteos) return kb.sumPoceadoSorteos - ka.sumPoceadoSorteos;
+  if (kb.maxQuinielaDate !== ka.maxQuinielaDate) return kb.maxQuinielaDate.localeCompare(ka.maxQuinielaDate);
+  if (kb.latestDateTurnosCount !== ka.latestDateTurnosCount) return kb.latestDateTurnosCount - ka.latestDateTurnosCount;
+  if (kb.poceadoCompleteness !== ka.poceadoCompleteness) return kb.poceadoCompleteness - ka.poceadoCompleteness;
+  return kb.ts - ka.ts;
 }
 
 let _cacheResultados = null;
-export async function fetchResultados({ force = false } = {}) {
+let _inflightResultados = null;
+
+export async function fetchResultados({ force = false, includeApi = true } = {}) {
   if (!force && _cacheResultados) return _cacheResultados;
+  if (!force && _inflightResultados) return _inflightResultados;
 
-  const ts = Date.now();
-  const sources = [
-    fetchJsonWithTimeout(
-      API_DATOS_URL,
-      { cache: 'no-store', headers: { Accept: 'application/vnd.github.raw+json' } },
-      6000
-    ),
-    fetchJsonWithTimeout(
-      `${RAW_DATOS_URL}?t=${ts}`,
-      { cache: 'no-store' },
-      5500
-    ),
-    fetchJsonWithTimeout(
-      `${JSDELIVR_DATOS_URL}?t=${ts}`,
-      { cache: 'no-store' },
-      5000
-    )
-  ];
+  const loadPromise = (async () => {
+    const ts = Date.now();
+    const sources = [
+      fetchJsonWithTimeout(
+        `${RAW_DATOS_URL}?t=${ts}`,
+        { cache: 'no-store' },
+        8500
+      ),
+      fetchJsonWithTimeout(
+        `${JSDELIVR_DATOS_URL}?t=${ts}`,
+        { cache: 'no-store' },
+        7500
+      )
+    ];
 
-  const settled = await Promise.allSettled(sources);
-  const valid = settled
-    .filter(r => r.status === 'fulfilled' && r.value)
-    .map(r => r.value);
+    if (includeApi && Date.now() >= _githubApiBlockedUntil) {
+      sources.unshift(
+        fetchJsonWithTimeout(
+          API_DATOS_URL,
+          { cache: 'no-store', headers: { Accept: 'application/vnd.github.raw+json' } },
+          7500
+        )
+      );
+    }
 
-  if (valid.length > 0) {
-    valid.sort((a, b) => {
-      const ka = getMaxDataFreshnessKey(a);
-      const kb = getMaxDataFreshnessKey(b);
-      if (kb.ts !== ka.ts) return kb.ts - ka.ts;
-      const pocCmp = kb.maxPoceado.localeCompare(ka.maxPoceado);
-      if (pocCmp !== 0) return pocCmp;
-      return kb.maxQuiniela.localeCompare(ka.maxQuiniela);
+    const settled = await Promise.allSettled(sources);
+    const valid = settled
+      .filter(r => r.status === 'fulfilled' && r.value)
+      .map(r => r.value);
+
+    if (valid.length > 0) {
+      valid.sort(compareResultadosFreshnessDesc);
+      _cacheResultados = valid[0];
+      updateJackpotTicker(_cacheResultados);
+      return _cacheResultados;
+    }
+
+    // Fallback: Copia estática local
+    try {
+      const localData = await fetchJsonWithTimeout(
+        `/resultados.json?t=${Date.now()}`,
+        { cache: 'no-store' },
+        6000
+      );
+      if (!_cacheResultados) _cacheResultados = localData;
+      updateJackpotTicker(_cacheResultados);
+      return _cacheResultados;
+    } catch (err) {
+      if (_cacheResultados) return _cacheResultados;
+      throw new Error(`No se pudo cargar resultados.json (${err.message})`);
+    }
+  })();
+
+  if (!force) {
+    _inflightResultados = loadPromise.finally(() => {
+      _inflightResultados = null;
     });
-    _cacheResultados = valid[0];
-    updateJackpotTicker(_cacheResultados);
-    return _cacheResultados;
+    return _inflightResultados;
   }
 
-  // Fallback: Copia estática local
-  try {
-    _cacheResultados = await fetchJsonWithTimeout(
-      `/resultados.json?t=${Date.now()}`,
-      { cache: 'no-store' },
-      5000
-    );
-    updateJackpotTicker(_cacheResultados);
-    return _cacheResultados;
-  } catch (err) {
-    throw new Error(`No se pudo cargar resultados.json (${err.message})`);
-  }
+  return loadPromise;
 }
 
-async function fetchGenericJson(url, validator, timeoutMs = 4500, options = {}) {
+async function fetchGenericJson(url, validator, timeoutMs = 7000, options = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const res = await fetch(url, { cache: 'no-store', ...options, signal: controller.signal });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (!res.ok) {
+      if ((res.status === 403 || res.status === 429) && String(url).includes('api.github.com')) {
+        _githubApiBlockedUntil = Date.now() + 15 * 60 * 1000;
+      }
+      throw new Error(`HTTP ${res.status}`);
+    }
     const json = await res.json();
     if (!validator(json)) throw new Error('Estructura JSON inválida');
     return json;
@@ -329,23 +409,27 @@ export async function fetchNoticias({ force = false, ignorePreview = false } = {
   const isValid = (j) => j && typeof j === 'object' && Array.isArray(j.articulos);
   const ts = Date.now();
 
-  const settled = await Promise.allSettled([
-    fetchGenericJson(API_NOTICIAS_URL, isValid, 5500, { headers: { Accept: 'application/vnd.github.raw+json' } }),
-    fetchGenericJson(`${RAW_NOTICIAS_URL}?t=${ts}`, isValid, 5000),
-    fetchGenericJson(`${JSDELIVR_NOTICIAS_URL}?t=${ts}`, isValid, 4500)
-  ]);
+  const reqs = [
+    fetchGenericJson(`${RAW_NOTICIAS_URL}?t=${ts}`, isValid, 7000),
+    fetchGenericJson(`${JSDELIVR_NOTICIAS_URL}?t=${ts}`, isValid, 6000)
+  ];
+  if (Date.now() >= _githubApiBlockedUntil) {
+    reqs.unshift(fetchGenericJson(API_NOTICIAS_URL, isValid, 6500, { headers: { Accept: 'application/vnd.github.raw+json' } }));
+  }
+
+  const settled = await Promise.allSettled(reqs);
 
   const valid = settled
     .filter(r => r.status === 'fulfilled' && r.value)
     .map(r => r.value);
 
   if (valid.length > 0) {
-    valid.sort((a, b) => (new Date(b.actualizadoEl || 0).getTime() || 0) - (new Date(a.actualizadoEl || 0).getTime() || 0));
+    valid.sort((a, b) => parseIsoTimestamp(b.actualizadoEl) - parseIsoTimestamp(a.actualizadoEl));
     _cacheNoticias = valid[0];
     return _cacheNoticias;
   }
 
-  _cacheNoticias = await fetchGenericJson(`/noticias.json?t=${Date.now()}`, isValid, 4500);
+  _cacheNoticias = await fetchGenericJson(`/noticias.json?t=${Date.now()}`, isValid, 5000);
   return _cacheNoticias;
 }
 
@@ -369,23 +453,27 @@ export async function fetchBlog({ force = false, ignorePreview = false } = {}) {
   const isValid = (j) => j && typeof j === 'object' && Array.isArray(j.articulos);
   const ts = Date.now();
 
-  const settled = await Promise.allSettled([
-    fetchGenericJson(API_BLOG_URL, isValid, 5500, { headers: { Accept: 'application/vnd.github.raw+json' } }),
-    fetchGenericJson(`${RAW_BLOG_URL}?t=${ts}`, isValid, 5000),
-    fetchGenericJson(`${JSDELIVR_BLOG_URL}?t=${ts}`, isValid, 4500)
-  ]);
+  const reqs = [
+    fetchGenericJson(`${RAW_BLOG_URL}?t=${ts}`, isValid, 7000),
+    fetchGenericJson(`${JSDELIVR_BLOG_URL}?t=${ts}`, isValid, 6000)
+  ];
+  if (Date.now() >= _githubApiBlockedUntil) {
+    reqs.unshift(fetchGenericJson(API_BLOG_URL, isValid, 6500, { headers: { Accept: 'application/vnd.github.raw+json' } }));
+  }
+
+  const settled = await Promise.allSettled(reqs);
 
   const valid = settled
     .filter(r => r.status === 'fulfilled' && r.value)
     .map(r => r.value);
 
   if (valid.length > 0) {
-    valid.sort((a, b) => (new Date(b.actualizadoEl || 0).getTime() || 0) - (new Date(a.actualizadoEl || 0).getTime() || 0));
+    valid.sort((a, b) => parseIsoTimestamp(b.actualizadoEl) - parseIsoTimestamp(a.actualizadoEl));
     _cacheBlog = valid[0];
     return _cacheBlog;
   }
 
-  _cacheBlog = await fetchGenericJson(`/blog.json?t=${Date.now()}`, isValid, 4500);
+  _cacheBlog = await fetchGenericJson(`/blog.json?t=${Date.now()}`, isValid, 5000);
   return _cacheBlog;
 }
 
@@ -409,24 +497,28 @@ export async function fetchAgencias({ force = false, ignorePreview = false } = {
   const isValid = (j) => j && typeof j === 'object' && Array.isArray(j.agencias);
   const ts = Date.now();
 
-  const settled = await Promise.allSettled([
-    fetchGenericJson(API_AGENCIAS_URL, isValid, 5000, { headers: { Accept: 'application/vnd.github.raw+json' } }),
-    fetchGenericJson(`${RAW_AGENCIAS_URL}?t=${ts}`, isValid, 4500),
-    fetchGenericJson(`${JSDELIVR_AGENCIAS_URL}?t=${ts}`, isValid, 4000)
-  ]);
+  const reqs = [
+    fetchGenericJson(`${RAW_AGENCIAS_URL}?t=${ts}`, isValid, 6000),
+    fetchGenericJson(`${JSDELIVR_AGENCIAS_URL}?t=${ts}`, isValid, 5000)
+  ];
+  if (Date.now() >= _githubApiBlockedUntil) {
+    reqs.unshift(fetchGenericJson(API_AGENCIAS_URL, isValid, 6000, { headers: { Accept: 'application/vnd.github.raw+json' } }));
+  }
+
+  const settled = await Promise.allSettled(reqs);
 
   const valid = settled
     .filter(r => r.status === 'fulfilled' && r.value)
     .map(r => r.value);
 
   if (valid.length > 0) {
-    valid.sort((a, b) => (new Date(b.actualizadoEl || 0).getTime() || 0) - (new Date(a.actualizadoEl || 0).getTime() || 0));
+    valid.sort((a, b) => parseIsoTimestamp(b.actualizadoEl) - parseIsoTimestamp(a.actualizadoEl));
     _cacheAgencias = valid[0];
     return _cacheAgencias;
   }
 
   try {
-    _cacheAgencias = await fetchGenericJson(`/agencias.json?t=${Date.now()}`, isValid, 4000);
+    _cacheAgencias = await fetchGenericJson(`/agencias.json?t=${Date.now()}`, isValid, 5000);
     return _cacheAgencias;
   } catch (_) {
     return { actualizadoEl: null, agencias: [] };
@@ -446,7 +538,7 @@ export function startAutoRefresh(onUpdate, intervalMs = 60000) {
     checking = true;
     lastCheckAt = Date.now();
     try {
-      const nextData = await fetchResultados({ force: true });
+      const nextData = await fetchResultados({ force: true, includeApi: false });
       const nextUpdated = nextData?.actualizadoEl || null;
       const nextSnapshot = JSON.stringify({ poceados: nextData?.poceados, quinielas: nextData?.quinielas });
       if (nextUpdated !== lastUpdated || nextSnapshot !== lastSnapshot) {

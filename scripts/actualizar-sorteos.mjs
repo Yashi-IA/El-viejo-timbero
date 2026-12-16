@@ -239,12 +239,19 @@ function drawCompletenessScore(draw) {
   if (draw.numeroPlus !== undefined) score += 20;
   for (const mod of draw.modalidades) {
     const premios = Array.isArray(mod.premios) ? mod.premios : [];
-    score += premios.length * 5;
+    const seenAciertos = new Set();
     for (const p of premios) {
+      const acKey = String(p?.aciertos || '').toLowerCase();
+      if (acKey && seenAciertos.has(acKey)) continue;
+      if (acKey) seenAciertos.add(acKey);
       const g = String(p.ganadores ?? '');
-      if (g && !/ver extracto|a confirmar/i.test(g)) score += 15;
-      if (p.pozo && !/a confirmar/i.test(String(p.pozo))) score += 5;
-      if (p.premioIndividual && !/ver extracto|a confirmar/i.test(String(p.premioIndividual))) score += 5;
+      const hasGan = Boolean(g && !/ver extracto|a confirmar/i.test(g));
+      const hasPozo = Boolean(p.pozo && !/a confirmar/i.test(String(p.pozo)));
+      const hasPremio = Boolean(p.premioIndividual && !/ver extracto|a confirmar/i.test(String(p.premioIndividual)));
+      if (hasGan || hasPozo || hasPremio) score += 5;
+      if (hasGan) score += 15;
+      if (hasPozo) score += 5;
+      if (hasPremio) score += 5;
     }
   }
   return score;
@@ -979,7 +986,23 @@ function buildClarinPremiosAligned(aciertosList, ganadoresList, premiosList, def
       });
     }
   }
-  return rows;
+  const dedup = [];
+  const seen = new Set();
+  for (const r of rows) {
+    const k = String(r.aciertos || '').toLowerCase();
+    if (seen.has(k)) continue;
+    if (dedup.length > 0 && r.ganadores !== 'Vacante' && r.pozo === 'A confirmar' && r.premioIndividual === 'A confirmar') {
+      continue;
+    }
+    seen.add(k);
+    dedup.push(r);
+  }
+  return dedup.length ? dedup : [{
+    aciertos: defaultAciertos,
+    ganadores: 'A confirmar',
+    pozo: 'A confirmar',
+    premioIndividual: 'A confirmar'
+  }];
 }
 
 function extractClarinColumnTokens($, $el) {
@@ -1019,7 +1042,7 @@ function parseClarinColumnsFromText(blockText, spec) {
     ? (cleanText(acSecM[1]).match(/(?:est[íi]mulo|rekino|\d{1,2}(?:\s*(?:aciertos?|nros?\.?))?)/gi) || [])
     : [];
   const ganTokens = ganSecM
-    ? (cleanText(ganSecM[1]).match(/(?:vacante|sin\s*ganadores?|a\s*confirmar|\d{1,3}(?:\.\d{3})*|\d+)/gi) || [])
+    ? (cleanText(ganSecM[1]).match(/(?:vacante|sin\s*ganadores?|a\s*confirmar|\d{1,3}(?:\.\d{3})+|\d+)/gi) || [])
     : [];
   const premTokens = premSecM
     ? (cleanText(premSecM[1]).match(/(?:\$\s*[\d.,]+(?:\s*millones)?|vacante|a\s*confirmar|[-—])/gi) || [])
@@ -1372,7 +1395,7 @@ async function parseClarinPoceado(gameKey, url, existingGameObj = null) {
   return parseClarinPoceadoFromHtml(gameKey, html, existingGameObj);
 }
 
-async function parsePoceadaNotitimba() {
+async function parsePoceadaNotitimba(existingUltimo = null) {
   const html = await fetchHtml('https://www.notitimba.com/poceada/');
   const $ = cheerio.load(html);
   const bodyText = cleanText($('body').text());
@@ -1380,7 +1403,14 @@ async function parsePoceadaNotitimba() {
   const sorteoM = bodyText.match(/SORTEO\s*N[°º]\s*(\d{4,5})/i);
   if (!sorteoM) throw new Error('Poceada NotiTimba: sorteo no encontrado');
   const sorteo = Number(sorteoM[1]);
-  const fecha = parseFecha(bodyText) || getFechaAR();
+  const localCtx = bodyText.slice(Math.max(0, sorteoM.index - 80), sorteoM.index + 240);
+  let fecha = parseFecha(localCtx);
+  if (!fecha && existingUltimo && Number(existingUltimo.sorteo) === sorteo && isValidIsoDate(existingUltimo.fecha)) {
+    fecha = existingUltimo.fecha;
+  }
+  if (!fecha) {
+    throw new Error(`Poceada NotiTimba: fecha explícita no encontrada para sorteo ${sorteo}`);
+  }
 
   const bolillas = [];
   $('table').first().find('td').each((_, td) => {
@@ -1830,6 +1860,46 @@ async function updateQuinielaFromLoteriasMundiales(provKey, url, data) {
 
 // --- Selección de mejor fuente (más reciente + más completa) por poceado ---
 
+function modCompletenessScore(mod) {
+  const premios = Array.isArray(mod?.premios) ? mod.premios : [];
+  let score = premios.length * 5;
+  for (const p of premios) {
+    const g = String(p?.ganadores ?? '');
+    if (g && !/ver extracto|a confirmar/i.test(g)) score += 15;
+    if (p?.pozo && !/a confirmar/i.test(String(p.pozo))) score += 5;
+    if (p?.premioIndividual && !/ver extracto|a confirmar/i.test(String(p.premioIndividual))) score += 5;
+  }
+  return score;
+}
+
+function mergeCompatiblePoceadoDraws(primary, secondary) {
+  if (!secondary || !primary?.fecha || primary.fecha !== secondary.fecha) return primary;
+
+  const mergedMods = new Map();
+  for (const m of primary.modalidades || []) {
+    mergedMods.set(m.nombre, { ...m });
+  }
+  for (const m of secondary.modalidades || []) {
+    const cur = mergedMods.get(m.nombre);
+    if (!cur) {
+      mergedMods.set(m.nombre, { ...m });
+    } else if (modCompletenessScore(m) > modCompletenessScore(cur)) {
+      mergedMods.set(m.nombre, {
+        ...cur,
+        premios: m.premios
+      });
+    }
+  }
+
+  return {
+    ...primary,
+    ...(primary.numeroPlus === undefined && secondary.numeroPlus !== undefined
+      ? { numeroPlus: secondary.numeroPlus }
+      : {}),
+    modalidades: [...mergedMods.values()]
+  };
+}
+
 async function runBestSource(gameKey, data, parsers) {
   const gameCfg = data.poceados[gameKey];
   const results = [];
@@ -1854,19 +1924,27 @@ async function runBestSource(gameKey, data, parsers) {
     return false;
   }
 
+  const sourcePriority = (label) => (label === 'lanacion' ? 2 : (label === 'clarin' ? 1 : 0));
   results.sort((a, b) => {
     const fechaCmp = String(b.res.draw.fecha || '').localeCompare(String(a.res.draw.fecha || ''));
     if (fechaCmp !== 0) return fechaCmp;
-    const sorteoCmp = Number(b.res.draw.sorteo || 0) - Number(a.res.draw.sorteo || 0);
-    if (sorteoCmp !== 0) return sorteoCmp;
-    return drawCompletenessScore(b.res.draw) - drawCompletenessScore(a.res.draw);
+    const scoreCmp = drawCompletenessScore(b.res.draw) - drawCompletenessScore(a.res.draw);
+    if (scoreCmp !== 0) return scoreCmp;
+    const prioCmp = sourcePriority(b.label) - sourcePriority(a.label);
+    if (prioCmp !== 0) return prioCmp;
+    return Number(b.res.draw.sorteo || 0) - Number(a.res.draw.sorteo || 0);
   });
+
+  let mergedDraw = results[0].res.draw;
+  for (let i = 1; i < results.length; i++) {
+    mergedDraw = mergeCompatiblePoceadoDraws(mergedDraw, results[i].res.draw);
+  }
 
   const best = results[0];
   const bestPozo = best.res.pozoProximo || results.find(r => r.res.pozoProximo)?.res.pozoProximo || null;
-  const changed = archiveIfNewDraw(gameKey, gameCfg, best.res.draw, bestPozo);
+  const changed = archiveIfNewDraw(gameKey, gameCfg, mergedDraw, bestPozo);
   const summary = results.map(r => `${r.label}:${r.res.draw.fecha}#${r.res.draw.sorteo}`).join(', ');
-  console.log(`[${changed ? 'ACTUALIZADO' : 'SIN CAMBIOS'}] ${gameKey} | elegida=${best.label} | fecha=${best.res.draw.fecha} | sorteo=${best.res.draw.sorteo} | mods=${best.res.draw.modalidades.length} | candidatas=[${summary}]${errors.length ? ` | fallos=[${errors.join(' | ')}]` : ''}`);
+  console.log(`[${changed ? 'ACTUALIZADO' : 'SIN CAMBIOS'}] ${gameKey} | elegida=${best.label} | fecha=${mergedDraw.fecha} | sorteo=${mergedDraw.sorteo} | mods=${mergedDraw.modalidades.length} | candidatas=[${summary}]${errors.length ? ` | fallos=[${errors.join(' | ')}]` : ''}`);
   return changed;
 }
 
@@ -1927,8 +2005,43 @@ async function runQuinielaWithFallbacks(provKey, data) {
   return res.updated;
 }
 
+function assertNoDataRegression(prevData, nextData) {
+  for (const [k, pg] of Object.entries(prevData?.poceados || {})) {
+    const ng = nextData?.poceados?.[k];
+    if (!ng?.ultimo) throw new Error(`Regresión: falta poceado ${k}`);
+    if (String(ng.ultimo.fecha || '') < String(pg.ultimo?.fecha || '')) {
+      throw new Error(`Regresión de fecha en ${k}: ${ng.ultimo.fecha} < ${pg.ultimo.fecha}`);
+    }
+    if (Number(ng.ultimo.sorteo || 0) < Number(pg.ultimo?.sorteo || 0)) {
+      throw new Error(`Regresión de sorteo en ${k}: ${ng.ultimo.sorteo} < ${pg.ultimo.sorteo}`);
+    }
+  }
+  for (const [k, pq] of Object.entries(prevData?.quinielas || {})) {
+    const nq = nextData?.quinielas?.[k];
+    if (!nq?.fechas) throw new Error(`Regresión: falta quiniela ${k}`);
+    const prevDates = Object.keys(pq.fechas || {}).sort();
+    const nextDates = Object.keys(nq.fechas || {}).sort();
+    const prevLatest = prevDates[prevDates.length - 1] || '';
+    const nextLatest = nextDates[nextDates.length - 1] || '';
+    if (nextLatest < prevLatest) {
+      throw new Error(`Regresión de fecha en quiniela:${k}: ${nextLatest} < ${prevLatest}`);
+    }
+    if (prevLatest && nq.fechas[prevLatest]) {
+      for (const [tKey, tVal] of Object.entries(pq.fechas[prevLatest] || {})) {
+        if (Array.isArray(tVal?.extracto) && tVal.extracto.length === 20) {
+          const nextT = nq.fechas[prevLatest][tKey];
+          if (!Array.isArray(nextT?.extracto) || nextT.extracto.length !== 20) {
+            throw new Error(`Regresión de turno en quiniela:${k} ${prevLatest} ${tKey}`);
+          }
+        }
+      }
+    }
+  }
+}
+
 async function main() {
   const raw = await fs.readFile(RESULTADOS_PATH, 'utf-8');
+  const prevData = JSON.parse(raw);
   const data = JSON.parse(raw);
   const beforeSnapshot = JSON.stringify({ poceados: data.poceados, quinielas: data.quinielas });
 
@@ -1956,7 +2069,7 @@ async function main() {
     ['laPoceada', [
       ['clarin', () => parseClarinPoceado('laPoceada', CLARIN_POCEADOS.laPoceada.url, data.poceados.laPoceada)],
       ['lanacion', () => parseLaNacionPoceado('laPoceada', LA_NACION_POCEADOS.laPoceada.url, data.poceados.laPoceada?.ultimo)],
-      ['notitimba', parsePoceadaNotitimba]
+      ['notitimba', () => parsePoceadaNotitimba(data.poceados.laPoceada?.ultimo)]
     ]],
     ['quinielaPlus', [
       ['clarin', () => parseClarinPoceado('quinielaPlus', CLARIN_POCEADOS.quinielaPlus.url, data.poceados.quinielaPlus)],
@@ -1979,6 +2092,7 @@ async function main() {
     return;
   }
 
+  assertNoDataRegression(prevData, data);
   data.actualizadoEl = getIsoAR();
   delete data.notaEstado;
   await fs.writeFile(RESULTADOS_PATH, JSON.stringify(data, null, 2) + '\n', 'utf-8');
