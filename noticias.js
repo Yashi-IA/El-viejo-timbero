@@ -58,6 +58,15 @@ function renderBodyBlocks(cuerpo) {
     if (block.startsWith('## ')) {
       return `<h3>${renderInlineFormatting(block.slice(3).trim())}</h3>`;
     }
+    const lines = block.split('\n').map(l => l.trim()).filter(Boolean);
+    if (lines.length > 0 && lines.every(l => /^[-*]\s+/.test(l))) {
+      const items = lines.map(l => `<li>${renderInlineFormatting(l.replace(/^[-*]\s+/, ''))}</li>`).join('');
+      return `<ul class="blog-list">${items}</ul>`;
+    }
+    if (lines.length > 0 && lines.every(l => /^>\s?/.test(l))) {
+      const inner = lines.map(l => renderInlineFormatting(l.replace(/^>\s?/, ''))).join('<br>');
+      return `<blockquote class="blog-callout">${inner}</blockquote>`;
+    }
     return `<p>${renderInlineFormatting(block).replace(/\n/g, '<br>')}</p>`;
   }).join('\n');
 }

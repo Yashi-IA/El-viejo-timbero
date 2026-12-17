@@ -1,5 +1,6 @@
 import { initTheme, fetchResultados, startAutoRefresh, formatFechaAR, formatDateTimeAR } from '/common.js';
 import { SUENOS, SUENOS_MAP } from '/suenos-data.js';
+import { renderProtectedShadow } from '/proteccion.js';
 
 initTheme();
 
@@ -180,6 +181,7 @@ function renderQuiniela() {
 
   const extracto = turno.extracto || [];
   let bodyHtml = '';
+  let extractoShadowHtml = '';
   if (extracto.length === 0) {
     bodyHtml = `<div class="card"><p style="margin:0;color:var(--muted);">El sorteo <strong>${turno.nombre} (${turno.hora} hs)</strong> todavía está pendiente de publicación oficial.</p></div>`;
   } else {
@@ -188,7 +190,7 @@ function renderQuiniela() {
     const sueno = SUENOS_MAP[dosCifras] || '';
     const letrasHtml = turno.letras ? `<span class="badge badge-info">Letras: ${turno.letras}</span>` : '';
 
-    bodyHtml = `
+    extractoShadowHtml = `
       <div class="cabeza-card">
         <div class="cabeza-label">1º A la Cabeza — ${prov.nombre} (${turno.nombre})</div>
         <div class="cabeza-num">${cabeza}</div>
@@ -203,6 +205,7 @@ function renderQuiniela() {
         `).join('')}
       </div>
     `;
+    bodyHtml = `<div id="quiniela-extracto-shadow-host"></div>`;
   }
 
   root.innerHTML = `
@@ -226,6 +229,10 @@ function renderQuiniela() {
     <div class="subnav-pills">${turnoPills}</div>
     ${bodyHtml}
   `;
+
+  if (extractoShadowHtml) {
+    renderProtectedShadow(document.getElementById('quiniela-extracto-shadow-host'), extractoShadowHtml);
+  }
 
   document.getElementById('fecha-select')?.addEventListener('change', (e) => {
     currentFecha = e.target.value;

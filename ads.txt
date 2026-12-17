@@ -1,5 +1,1 @@
-# Archivo ads.txt de El Viejo Timbero
-# IMPORTANTE: Antes de solicitar aprobación en Google AdSense, descomentá la línea
-# inferior y reemplazá pub-XXXXXXXXXXXXXXXX por tu ID real de editor de AdSense
-# (y vinculá un dominio propio como elviejotimbero.com.ar, ya que AdSense no aprueba subdominios .netlify.app).
-# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+google.com, pub-8125547719016673, DIRECT, f08c47fec0942fa0

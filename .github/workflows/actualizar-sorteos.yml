@@ -55,7 +55,7 @@ jobs:
             HAS_DATOS=true
           fi
 
-          if [ "$HAS_DATOS" = true ] && cmp -s <(git show origin/datos:resultados.json) resultados.json; then
+          if [ "$HAS_DATOS" = true ] && cmp -s <(git show origin/datos:resultados.json) resultados.json && git cat-file -e origin/datos:resultados.dat 2>/dev/null && cmp -s <(git show origin/datos:resultados.dat) resultados.dat; then
             echo "Sin cambios nuevos respecto a origin/datos."
             exit 0
           fi
@@ -69,15 +69,22 @@ jobs:
           fi
 
           cp resultados.json "$TMP_WT/resultados.json"
+          if [ -f resultados.dat ]; then
+            cp resultados.dat "$TMP_WT/resultados.dat"
+          fi
           cd "$TMP_WT"
           git add resultados.json
+          if [ -f resultados.dat ]; then
+            git add resultados.dat
+          fi
 
           if git diff --cached --quiet; then
-            echo "Sin cambios en resultados.json dentro del worktree."
+            echo "Sin cambios en resultados.json ni resultados.dat dentro del worktree."
           else
             git commit -m "chore(datos): actualizar resultados oficiales [skip netlify] [skip ci]"
             git push origin datos
             curl -sS "https://purge.jsdelivr.net/gh/Yashi-IA/El-viejo-timbero@datos/resultados.json" || true
+            curl -sS "https://purge.jsdelivr.net/gh/Yashi-IA/El-viejo-timbero@datos/resultados.dat" || true
           fi
 
           cd "$GITHUB_WORKSPACE"

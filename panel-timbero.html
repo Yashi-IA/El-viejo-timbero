@@ -125,6 +125,15 @@
           <form id="post-form" class="admin-post-form">
             <input type="hidden" id="post-id">
 
+            <div class="admin-templates-box">
+              <span class="admin-templates-label">Plantillas rápidas:</span>
+              <div class="admin-templates-bar">
+                <button type="button" class="mini-tab" data-blog-tpl="estadisticas">📊 Cómo buscar estadísticas</button>
+                <button type="button" class="mini-tab" data-blog-tpl="guia">📘 Guía paso a paso</button>
+                <button type="button" class="mini-tab" data-blog-tpl="analisis">🎯 Análisis de sorteo</button>
+              </div>
+            </div>
+
             <div class="form-group">
               <label for="post-titulo">Título de la nota *</label>
               <input id="post-titulo" class="input-control" type="text" placeholder="Ej: Quini 6 Especial de Fin de Año: pozo récord y horarios" required maxlength="180">
@@ -152,6 +161,8 @@
                 <label class="admin-check-pill"><input type="checkbox" value="quini6"> Quini 6</label>
                 <label class="admin-check-pill"><input type="checkbox" value="lotoPlus"> Loto Plus y Telekino</label>
                 <label class="admin-check-pill"><input type="checkbox" value="quinielas"> Quinielas</label>
+                <label class="admin-check-pill"><input type="checkbox" value="estadisticas"> Estadísticas</label>
+                <label class="admin-check-pill"><input type="checkbox" value="guias"> Guías</label>
               </div>
             </div>
 
@@ -218,10 +229,15 @@
                 <div class="admin-format-bar">
                   <button type="button" class="mini-tab" data-insert-fmt="h3">+ Subtítulo</button>
                   <button type="button" class="mini-tab" data-insert-fmt="bold">Negrita</button>
+                  <button type="button" class="mini-tab" data-insert-fmt="list">+ Lista</button>
+                  <button type="button" class="mini-tab" data-insert-fmt="tip">+ Consejo</button>
+                  <button type="button" class="mini-tab" data-insert-fmt="stats">Link Estadísticas</button>
+                  <button type="button" class="mini-tab" data-insert-fmt="guias">Link Guías</button>
                   <button type="button" class="mini-tab" data-insert-fmt="sim">Link Simulador</button>
+                  <button type="button" class="mini-tab" data-insert-fmt="controlar">Link Controlar</button>
                 </div>
               </div>
-              <textarea id="post-cuerpo" class="input-control" rows="8" placeholder="Separá párrafos con una línea en blanco. Usá ## Subtítulo para encabezados, **texto** para negrita y [texto](/simulador.html) para enlaces internos."></textarea>
+              <textarea id="post-cuerpo" class="input-control" rows="8" placeholder="Separá párrafos con una línea en blanco. Usá ## Subtítulo, **negrita**, - listas, > consejos y [texto](/ruta.html) para enlaces internos."></textarea>
             </div>
 
             <div class="admin-form-actions">

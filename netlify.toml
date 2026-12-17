@@ -1,6 +1,6 @@
 [build]
   publish = "."
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':!resultados.json' ':!noticias.json' ':!blog.json' ':!agencias.json' ':!img-noticias' ':!sitemap.xml' ':!scripts' ':!.github' ':!README.md'"
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':!resultados.json' ':!resultados.dat' ':!noticias.json' ':!blog.json' ':!agencias.json' ':!img-noticias' ':!sitemap.xml' ':!scripts' ':!.github' ':!README.md'"
 
 [[redirects]]
   from = "https://elviejotimbero.netlify.app/*"
@@ -29,6 +29,12 @@
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
     Content-Type = "application/json; charset=utf-8"
+
+[[headers]]
+  for = "/resultados.dat"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+    Content-Type = "text/plain; charset=utf-8"
 
 [[headers]]
   for = "/noticias.json"
@@ -88,4 +94,7 @@
     X-Frame-Options = "SAMEORIGIN"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+    Permissions-Policy = "geolocation=(self), camera=(), microphone=(), payment=(), usb=()"
+    X-Permitted-Cross-Domain-Policies = "none"
     Link = "</sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
