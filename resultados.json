@@ -1,98 +1,98 @@
 {
-  "actualizadoEl": "2026-12-16T22:46:21-03:00",
+  "actualizadoEl": "2026-12-16T22:55:31-03:00",
   "poceados": {
     "quini6": {
       "nombre": "Quini 6",
       "fuente": "Lotería de Santa Fe",
       "fuenteUrl": "https://www.loteriasantafe.gov.ar/quini-6-2/",
       "estadoFuente": "ok",
-      "pozoProximo": "$ 7.500.000.000",
+      "pozoProximo": "$ 16.400.000.000",
       "rango": [
         0,
         45
       ],
       "cantidadBolillas": 6,
       "ultimo": {
-        "sorteo": 3434,
-        "fecha": "2026-12-13",
+        "sorteo": 3435,
+        "fecha": "2026-12-16",
         "modalidades": [
           {
             "nombre": "Tradicional Primer Sorteo",
             "bolillas": [
+              1,
               8,
-              21,
-              23,
-              30,
-              31,
-              34
-            ],
-            "premios": [
-              {
-                "aciertos": "6 aciertos",
-                "ganadores": "Vacante",
-                "pozo": "$ 3.029.996.188,80",
-                "premioIndividual": "Vacante"
-              },
-              {
-                "aciertos": "5 aciertos",
-                "ganadores": 10,
-                "pozo": "$ 5.721.307,20",
-                "premioIndividual": "$ 5.721.307,20"
-              },
-              {
-                "aciertos": "4 aciertos",
-                "ganadores": 1290,
-                "pozo": "$ 13.305,37",
-                "premioIndividual": "$ 13.305,37"
-              }
-            ]
-          },
-          {
-            "nombre": "La Segunda del Quini",
-            "bolillas": [
-              0,
-              4,
-              15,
-              20,
-              30,
-              43
-            ],
-            "premios": [
-              {
-                "aciertos": "6 aciertos",
-                "ganadores": "Vacante",
-                "pozo": "$ 1.598.813.344,80",
-                "premioIndividual": "Vacante"
-              },
-              {
-                "aciertos": "5 aciertos",
-                "ganadores": 16,
-                "pozo": "$ 3.575.817,00",
-                "premioIndividual": "$ 3.575.817,00"
-              },
-              {
-                "aciertos": "4 aciertos",
-                "ganadores": 855,
-                "pozo": "$ 20.074,76",
-                "premioIndividual": "$ 20.074,76"
-              }
-            ]
-          },
-          {
-            "nombre": "Revancha",
-            "bolillas": [
-              3,
-              4,
-              19,
-              31,
-              35,
+              13,
+              25,
+              28,
               44
             ],
             "premios": [
               {
                 "aciertos": "6 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 1.089.813.873,60",
+                "pozo": "$ 3.300.978.290,40",
+                "premioIndividual": "Vacante"
+              },
+              {
+                "aciertos": "5 aciertos",
+                "ganadores": 34,
+                "pozo": "$ 1.306.854,00",
+                "premioIndividual": "$ 1.306.854,00"
+              },
+              {
+                "aciertos": "4 aciertos",
+                "ganadores": 1614,
+                "pozo": "$ 8.258,93",
+                "premioIndividual": "$ 8.258,93"
+              }
+            ]
+          },
+          {
+            "nombre": "La Segunda del Quini",
+            "bolillas": [
+              2,
+              7,
+              19,
+              26,
+              31,
+              45
+            ],
+            "premios": [
+              {
+                "aciertos": "6 aciertos",
+                "ganadores": "Vacante",
+                "pozo": "$ 1.869.795.446,40",
+                "premioIndividual": "Vacante"
+              },
+              {
+                "aciertos": "5 aciertos",
+                "ganadores": 62,
+                "pozo": "$ 716.661,87",
+                "premioIndividual": "$ 716.661,87"
+              },
+              {
+                "aciertos": "4 aciertos",
+                "ganadores": 2089,
+                "pozo": "$ 6.381,00",
+                "premioIndividual": "$ 6.381,00"
+              }
+            ]
+          },
+          {
+            "nombre": "Revancha",
+            "bolillas": [
+              7,
+              10,
+              12,
+              25,
+              38,
+              40
+            ],
+            "premios": [
+              {
+                "aciertos": "6 aciertos",
+                "ganadores": "Vacante",
+                "pozo": "$ 1.553.722.776,00",
                 "premioIndividual": "Vacante"
               }
             ]
@@ -100,31 +100,143 @@
           {
             "nombre": "Siempre Sale",
             "bolillas": [
-              10,
-              11,
-              17,
-              25,
-              39,
-              41
+              0,
+              2,
+              3,
+              15,
+              19,
+              44
             ],
             "premios": [
               {
                 "aciertos": "6 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 513.269.460,00",
+                "pozo": "$ 398.638.584,00",
                 "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "5 aciertos",
-                "ganadores": 26,
-                "pozo": "$ 19.741.133,08",
-                "premioIndividual": "$ 19.741.133,08"
+                "ganadores": 13,
+                "pozo": "$ 30.664.506,46",
+                "premioIndividual": "$ 30.664.506,46"
               }
             ]
           }
         ]
       },
       "historico": [
+        {
+          "sorteo": 3434,
+          "fecha": "2026-12-13",
+          "modalidades": [
+            {
+              "nombre": "Tradicional Primer Sorteo",
+              "bolillas": [
+                8,
+                21,
+                23,
+                30,
+                31,
+                34
+              ],
+              "premios": [
+                {
+                  "aciertos": "6 aciertos",
+                  "ganadores": "Vacante",
+                  "pozo": "$ 3.029.996.188,80",
+                  "premioIndividual": "Vacante"
+                },
+                {
+                  "aciertos": "5 aciertos",
+                  "ganadores": 10,
+                  "pozo": "$ 5.721.307,20",
+                  "premioIndividual": "$ 5.721.307,20"
+                },
+                {
+                  "aciertos": "4 aciertos",
+                  "ganadores": 1290,
+                  "pozo": "$ 13.305,37",
+                  "premioIndividual": "$ 13.305,37"
+                }
+              ]
+            },
+            {
+              "nombre": "La Segunda del Quini",
+              "bolillas": [
+                0,
+                4,
+                15,
+                20,
+                30,
+                43
+              ],
+              "premios": [
+                {
+                  "aciertos": "6 aciertos",
+                  "ganadores": "Vacante",
+                  "pozo": "$ 1.598.813.344,80",
+                  "premioIndividual": "Vacante"
+                },
+                {
+                  "aciertos": "5 aciertos",
+                  "ganadores": 16,
+                  "pozo": "$ 3.575.817,00",
+                  "premioIndividual": "$ 3.575.817,00"
+                },
+                {
+                  "aciertos": "4 aciertos",
+                  "ganadores": 855,
+                  "pozo": "$ 20.074,76",
+                  "premioIndividual": "$ 20.074,76"
+                }
+              ]
+            },
+            {
+              "nombre": "Revancha",
+              "bolillas": [
+                3,
+                4,
+                19,
+                31,
+                35,
+                44
+              ],
+              "premios": [
+                {
+                  "aciertos": "6 aciertos",
+                  "ganadores": "Vacante",
+                  "pozo": "$ 1.089.813.873,60",
+                  "premioIndividual": "Vacante"
+                }
+              ]
+            },
+            {
+              "nombre": "Siempre Sale",
+              "bolillas": [
+                10,
+                11,
+                17,
+                25,
+                39,
+                41
+              ],
+              "premios": [
+                {
+                  "aciertos": "6 aciertos",
+                  "ganadores": "Vacante",
+                  "pozo": "$ 513.269.460,00",
+                  "premioIndividual": "Vacante"
+                },
+                {
+                  "aciertos": "5 aciertos",
+                  "ganadores": 26,
+                  "pozo": "$ 19.741.133,08",
+                  "premioIndividual": "$ 19.741.133,08"
+                }
+              ]
+            }
+          ]
+        },
         {
           "sorteo": 3433,
           "fecha": "2026-12-09",
@@ -2507,20 +2619,20 @@
               {
                 "aciertos": "8 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 181.224.366,00",
+                "pozo": "$ 181.224.366",
                 "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "7 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 6.665.328,00",
+                "pozo": "$ 6.665.328",
                 "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "6 aciertos",
                 "ganadores": 23,
-                "pozo": "$ 62.411,00",
-                "premioIndividual": "$ 62.411,00"
+                "pozo": "$ 62.411",
+                "premioIndividual": "$ 62.411"
               }
             ]
           }
