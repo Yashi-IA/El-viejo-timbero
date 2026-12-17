@@ -1,6 +1,10 @@
 import { SUENOS } from '/suenos-data.js';
+import { decodeResultadosDat, renderProtectedShadow, initAntiCopyProtection } from '/proteccion.js';
 
 const THEME_KEY = 'evt_theme';
+const RAW_DAT_URL = 'https://raw.githubusercontent.com/Yashi-IA/El-viejo-timbero/datos/resultados.dat';
+const JSDELIVR_DAT_URL = 'https://cdn.jsdelivr.net/gh/Yashi-IA/El-viejo-timbero@datos/resultados.dat';
+const API_DAT_URL = 'https://api.github.com/repos/Yashi-IA/El-viejo-timbero/contents/resultados.dat?ref=datos';
 const RAW_DATOS_URL = 'https://raw.githubusercontent.com/Yashi-IA/El-viejo-timbero/datos/resultados.json';
 const JSDELIVR_DATOS_URL = 'https://cdn.jsdelivr.net/gh/Yashi-IA/El-viejo-timbero@datos/resultados.json';
 const API_DATOS_URL = 'https://api.github.com/repos/Yashi-IA/El-viejo-timbero/contents/resultados.json?ref=datos';
@@ -41,6 +45,7 @@ export function initTheme() {
   });
 
   initSiteChrome();
+  initAntiCopyProtection();
 }
 
 function applyTheme(theme) {
@@ -88,7 +93,9 @@ export function updateJackpotTicker(data) {
   if (tk?.pozoProximo) parts.push(`Telekino: <strong>${formatPozo(tk.pozoProximo)}</strong>`);
 
   if (parts.length > 0) {
-    el.innerHTML = parts.join('<span class="ticker-sep">•</span>') + '<span class="ticker-sep">•</span>Resultados actualizados';
+    const html = parts.join('<span class="ticker-sep">•</span>') + '<span class="ticker-sep">•</span>Resultados actualizados';
+    el.textContent = '';
+    renderProtectedShadow(el, `<span class="ticker-inline">${html}</span>`, { inline: true });
   }
 }
 
@@ -235,6 +242,28 @@ async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 8500) {
   }
 }
 
+async function fetchDatWithTimeout(url, options = {}, timeoutMs = 8500) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { ...options, signal: controller.signal });
+    if (!res.ok) {
+      if ((res.status === 403 || res.status === 429) && String(url).includes('api.github.com')) {
+        _githubApiBlockedUntil = Date.now() + 15 * 60 * 1000;
+      }
+      throw new Error(`HTTP ${res.status}`);
+    }
+    const rawText = await res.text();
+    const json = decodeResultadosDat(rawText);
+    if (!json || typeof json !== 'object' || !json.poceados || !json.quinielas) {
+      throw new Error('Estructura de resultados.dat inválida');
+    }
+    return json;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 function getMaxDataFreshnessKey(data) {
   let maxPoceadoDate = '';
   let sumPoceadoSorteos = 0;
@@ -309,21 +338,41 @@ export async function fetchResultados({ force = false, includeApi = true } = {})
 
   const loadPromise = (async () => {
     const ts = Date.now();
-    const sources = [
-      fetchJsonWithTimeout(
-        `${RAW_DATOS_URL}?t=${ts}`,
-        { cache: 'no-store' },
-        8500
-      ),
-      fetchJsonWithTimeout(
-        `${JSDELIVR_DATOS_URL}?t=${ts}`,
-        { cache: 'no-store' },
-        7500
-      )
+    const datSources = [
+      fetchDatWithTimeout(`${RAW_DAT_URL}?t=${ts}`, { cache: 'no-store' }, 8500),
+      fetchDatWithTimeout(`${JSDELIVR_DAT_URL}?t=${ts}`, { cache: 'no-store' }, 7500)
     ];
 
     if (includeApi && Date.now() >= _githubApiBlockedUntil) {
-      sources.unshift(
+      datSources.unshift(
+        fetchDatWithTimeout(
+          API_DAT_URL,
+          { cache: 'no-store', headers: { Accept: 'application/vnd.github.raw+json' } },
+          7500
+        )
+      );
+    }
+
+    const datSettled = await Promise.allSettled(datSources);
+    const datValid = datSettled
+      .filter(r => r.status === 'fulfilled' && r.value)
+      .map(r => r.value);
+
+    if (datValid.length > 0) {
+      datValid.sort(compareResultadosFreshnessDesc);
+      _cacheResultados = datValid[0];
+      updateJackpotTicker(_cacheResultados);
+      return _cacheResultados;
+    }
+
+    // Fallback remoto: resultados.json en rama datos
+    const jsonSources = [
+      fetchJsonWithTimeout(`${RAW_DATOS_URL}?t=${ts}`, { cache: 'no-store' }, 8500),
+      fetchJsonWithTimeout(`${JSDELIVR_DATOS_URL}?t=${ts}`, { cache: 'no-store' }, 7500)
+    ];
+
+    if (includeApi && Date.now() >= _githubApiBlockedUntil) {
+      jsonSources.unshift(
         fetchJsonWithTimeout(
           API_DATOS_URL,
           { cache: 'no-store', headers: { Accept: 'application/vnd.github.raw+json' } },
@@ -332,7 +381,7 @@ export async function fetchResultados({ force = false, includeApi = true } = {})
       );
     }
 
-    const settled = await Promise.allSettled(sources);
+    const settled = await Promise.allSettled(jsonSources);
     const valid = settled
       .filter(r => r.status === 'fulfilled' && r.value)
       .map(r => r.value);
@@ -344,7 +393,20 @@ export async function fetchResultados({ force = false, includeApi = true } = {})
       return _cacheResultados;
     }
 
-    // Fallback: Copia estática local
+    // Fallback: Copia estática local (prioriza .dat y luego .json)
+    try {
+      const localDat = await fetchDatWithTimeout(
+        `/resultados.dat?t=${Date.now()}`,
+        { cache: 'no-store' },
+        6000
+      );
+      if (!_cacheResultados) _cacheResultados = localDat;
+      updateJackpotTicker(_cacheResultados);
+      return _cacheResultados;
+    } catch (_) {
+      // Continuar a resultados.json local
+    }
+
     try {
       const localData = await fetchJsonWithTimeout(
         `/resultados.json?t=${Date.now()}`,
@@ -356,7 +418,7 @@ export async function fetchResultados({ force = false, includeApi = true } = {})
       return _cacheResultados;
     } catch (err) {
       if (_cacheResultados) return _cacheResultados;
-      throw new Error(`No se pudo cargar resultados.json (${err.message})`);
+      throw new Error(`No se pudo cargar resultados (${err.message})`);
     }
   })();
 

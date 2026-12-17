@@ -204,21 +204,87 @@ function initAdminTheme() {
   }
 }
 
+const PIN_MAX_ATTEMPTS = 5;
+const PIN_LOCKOUT_MS = 60 * 1000;
+const PIN_LOCK_STATE_KEY = 'evt_admin_pin_lock';
+const INACTIVITY_TIMEOUT_MS = 30 * 60 * 1000;
+
+let _inactivityTimer = null;
+let _inactivityBound = false;
+
+function resetInactivityTimer() {
+  if (sessionStorage.getItem(SESSION_KEY) !== '1') return;
+  if (_inactivityTimer) clearTimeout(_inactivityTimer);
+  _inactivityTimer = setTimeout(() => {
+    lockWorkspace('Sesión cerrada automáticamente tras 30 minutos de inactividad.');
+  }, INACTIVITY_TIMEOUT_MS);
+}
+
+function startInactivityWatcher() {
+  if (!_inactivityBound) {
+    _inactivityBound = true;
+    let lastPing = 0;
+    const onActivity = () => {
+      const now = Date.now();
+      if (now - lastPing < 5000) return;
+      lastPing = now;
+      resetInactivityTimer();
+    };
+    for (const evt of ['mousemove', 'keydown', 'click', 'scroll', 'touchstart']) {
+      window.addEventListener(evt, onActivity, { passive: true });
+    }
+  }
+  resetInactivityTimer();
+}
+
+function stopInactivityWatcher() {
+  if (_inactivityTimer) {
+    clearTimeout(_inactivityTimer);
+    _inactivityTimer = null;
+  }
+}
+
 function showWorkspace() {
   document.getElementById('admin-lock-screen').hidden = true;
   document.getElementById('admin-workspace').hidden = false;
+  startInactivityWatcher();
   initWorkspace();
 }
 
-function lockWorkspace() {
+function lockWorkspace(reason = '') {
+  stopInactivityWatcher();
   sessionStorage.removeItem(SESSION_KEY);
   document.getElementById('admin-workspace').hidden = true;
   document.getElementById('admin-lock-screen').hidden = false;
+  const errEl = document.getElementById('admin-pin-error');
+  if (errEl) {
+    if (reason) {
+      errEl.textContent = reason;
+      errEl.hidden = false;
+    } else {
+      errEl.hidden = true;
+    }
+  }
   const pinInput = document.getElementById('admin-pin-input');
   if (pinInput) {
     pinInput.value = '';
     pinInput.focus();
   }
+}
+
+function getPinLockState() {
+  try {
+    const raw = sessionStorage.getItem(PIN_LOCK_STATE_KEY);
+    return raw ? JSON.parse(raw) : { attempts: 0, lockedUntil: 0 };
+  } catch {
+    return { attempts: 0, lockedUntil: 0 };
+  }
+}
+
+function setPinLockState(st) {
+  try {
+    sessionStorage.setItem(PIN_LOCK_STATE_KEY, JSON.stringify(st));
+  } catch (_) {}
 }
 
 function initPinGate() {
@@ -229,23 +295,66 @@ function initPinGate() {
 
   const form = document.getElementById('admin-pin-form');
   const input = document.getElementById('admin-pin-input');
+  const submitBtn = document.getElementById('admin-pin-submit');
   const errEl = document.getElementById('admin-pin-error');
+  let lockInterval = null;
+
+  const updateLockCountdown = () => {
+    const st = getPinLockState();
+    const remainingMs = (st.lockedUntil || 0) - Date.now();
+    if (remainingMs > 0) {
+      const secs = Math.ceil(remainingMs / 1000);
+      errEl.textContent = `Demasiados intentos fallidos. Esperá ${secs}s para volver a intentar.`;
+      errEl.hidden = false;
+      input.disabled = true;
+      if (submitBtn) submitBtn.disabled = true;
+      return true;
+    }
+    if (lockInterval) {
+      clearInterval(lockInterval);
+      lockInterval = null;
+    }
+    input.disabled = false;
+    if (submitBtn) submitBtn.disabled = false;
+    if (st.lockedUntil) {
+      setPinLockState({ attempts: 0, lockedUntil: 0 });
+      errEl.hidden = true;
+    }
+    return false;
+  };
+
+  if (updateLockCountdown()) {
+    lockInterval = setInterval(updateLockCountdown, 1000);
+  }
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (updateLockCountdown()) return;
+
     errEl.hidden = true;
     const pin = (input.value || '').trim();
     if (!pin) return;
 
     const digest = await hashPin(pin);
     if (digest === EXPECTED_PIN_HASH) {
+      setPinLockState({ attempts: 0, lockedUntil: 0 });
       sessionStorage.setItem(SESSION_KEY, '1');
       showWorkspace();
     } else {
-      errEl.textContent = 'PIN incorrecto. Verificá los dígitos e intentá nuevamente.';
-      errEl.hidden = false;
+      const st = getPinLockState();
+      const nextAttempts = (st.attempts || 0) + 1;
+      if (nextAttempts >= PIN_MAX_ATTEMPTS) {
+        setPinLockState({ attempts: nextAttempts, lockedUntil: Date.now() + PIN_LOCKOUT_MS });
+        updateLockCountdown();
+        lockInterval = setInterval(updateLockCountdown, 1000);
+      } else {
+        setPinLockState({ attempts: nextAttempts, lockedUntil: 0 });
+        const left = PIN_MAX_ATTEMPTS - nextAttempts;
+        errEl.textContent = `PIN incorrecto. Te quedan ${left} ${left === 1 ? 'intento' : 'intentos'} antes del bloqueo temporal.`;
+        errEl.hidden = false;
+      }
       input.value = '';
-      input.focus();
+      if (!input.disabled) input.focus();
     }
   });
 }
@@ -1316,6 +1425,73 @@ function initWorkspace() {
     setImagePreview('');
   });
 
+  // Plantillas rápidas de redacción
+  const BLOG_TEMPLATES = {
+    estadisticas: {
+      titulo: 'Cómo buscar estadísticas y números más salidores en El Viejo Timbero',
+      etiqueta: 'Estadísticas · Guía Práctica',
+      etiquetaTipo: 'info',
+      lectura: '3 min de lectura',
+      cats: ['estadisticas', 'guias'],
+      bajada: 'Aprendé a consultar qué números salieron más veces, cómo leer las frecuencias históricas y cómo usar esos datos en tus próximas boletas.',
+      cuerpo: [
+        '## Dónde ver las estadísticas actualizadas',
+        'En la portada de [Estadísticas Históricas](/index.html#estadisticas) podés alternar entre Quini 6, Loto Plus, Telekino, Brinco y Loto 5 Plus para ver el ranking de bolillas con más apariciones.',
+        '## Paso a paso para analizar tus números',
+        '- Elegí el juego que querés consultar desde las pestañas de estadísticas.\n- Revisá la barra de frecuencia de cada bolilla y comparala con los últimos sorteos.\n- Llevá tus favoritos al [Simulador de Boletas](/simulador.html) para probar combinaciones equilibradas.',
+        '> **Consejo:** Recordá que cada sorteo oficial es independiente y aleatorio; las estadísticas sirven como referencia histórica para armar jugadas variadas.'
+      ].join('\n\n')
+    },
+    guia: {
+      titulo: 'Guía paso a paso: cómo controlar tu boleta y verificar premios al instante',
+      etiqueta: 'Guía Paso a Paso',
+      etiquetaTipo: 'info',
+      lectura: '4 min de lectura',
+      cats: ['guias'],
+      bajada: 'Seguí esta guía simple para chequear tus números contra el extracto oficial sin pasar por alto modalidades extra ni premios secundarios.',
+      cuerpo: [
+        '## Qué necesitás antes de empezar',
+        'Tené a mano tu ticket impreso y verificá el número de sorteo y la fecha exacta antes de comparar.',
+        '## Paso a paso',
+        '- Ingresá a [Controlar Boleta Online](/controlar-boleta.html) y seleccioná el juego.\n- Cargá los números de tu jugada o elegí una de tus boletas guardadas.\n- Revisá tanto las modalidades principales como el Premio Extra o Siempre Sale.',
+        'Si querés repasar los topes de aciertos e impuestos vigentes, consultá las [Reglas y Guías Oficiales](/reglas.html).'
+      ].join('\n\n')
+    },
+    analisis: {
+      titulo: 'Análisis del último sorteo: pozos vacantes, ganadores y lo que viene',
+      etiqueta: 'Análisis de Sorteo',
+      etiquetaTipo: 'warn',
+      lectura: '3 min de lectura',
+      cats: ['quini6', 'especiales'],
+      bajada: 'Repasamos los números que salieron, cómo quedaron los pozos acumulados y qué modalidades entregaron premios en la última jornada.',
+      cuerpo: [
+        '## Resumen de la jornada',
+        'En el último extracto oficial se destacaron las bolillas altas y un nuevo incremento en el pozo próximo estimado.',
+        '## Claves para el próximo sorteo',
+        '- Verificá el pozo actualizado en la [portada de resultados](/index.html).\n- Controlá si tu jugada entró en el reparto de Siempre Sale o Premio Extra.\n- Guardá tus combinaciones en [Simulador de Boletas](/simulador.html) antes del cierre de agencias.',
+        '> **Consejo:** Verificá siempre tu ticket en una agencia oficial habilitada antes de descartarlo.'
+      ].join('\n\n')
+    }
+  };
+
+  document.querySelectorAll('[data-blog-tpl]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const tpl = BLOG_TEMPLATES[btn.dataset.blogTpl];
+      if (!tpl) return;
+      document.getElementById('post-titulo').value = tpl.titulo;
+      document.getElementById('post-etiqueta').value = tpl.etiqueta;
+      document.getElementById('post-etiqueta-tipo').value = tpl.etiquetaTipo;
+      document.getElementById('post-lectura').value = tpl.lectura;
+      document.getElementById('post-bajada').value = tpl.bajada;
+      document.getElementById('post-cuerpo').value = tpl.cuerpo;
+      document.querySelectorAll('#post-cats-group input[type="checkbox"]').forEach((cb) => {
+        cb.checked = tpl.cats.includes(cb.value);
+      });
+      state.formDirty = true;
+      showToast('Plantilla cargada. Personalizá el texto y guardá la nota.');
+    });
+  });
+
   // Mini toolbar de formato para el cuerpo
   document.querySelectorAll('[data-insert-fmt]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -1323,13 +1499,24 @@ function initWorkspace() {
       const start = ta.selectionStart || 0;
       const end = ta.selectionEnd || 0;
       const selected = ta.value.slice(start, end);
+      const fmt = btn.dataset.insertFmt;
       let insert = '';
-      if (btn.dataset.insertFmt === 'h3') {
+      if (fmt === 'h3') {
         insert = `\n\n## ${selected || 'Subtítulo de sección'}\n\n`;
-      } else if (btn.dataset.insertFmt === 'bold') {
+      } else if (fmt === 'bold') {
         insert = `**${selected || 'texto destacado'}**`;
-      } else if (btn.dataset.insertFmt === 'sim') {
+      } else if (fmt === 'list') {
+        insert = `\n\n- ${selected || 'Primer punto clave'}\n- Segundo punto clave\n- Tercer punto clave\n\n`;
+      } else if (fmt === 'tip') {
+        insert = `\n\n> **Consejo:** ${selected || 'Escribí acá una recomendación práctica.'}\n\n`;
+      } else if (fmt === 'stats') {
+        insert = `[${selected || 'Estadísticas Históricas'}](/index.html#estadisticas)`;
+      } else if (fmt === 'guias') {
+        insert = `[${selected || 'Reglas y Guías Oficiales'}](/reglas.html)`;
+      } else if (fmt === 'sim') {
         insert = `[${selected || 'Simulador de Boletas'}](/simulador.html)`;
+      } else if (fmt === 'controlar') {
+        insert = `[${selected || 'Controlar Boleta Online'}](/controlar-boleta.html)`;
       }
       ta.value = ta.value.slice(0, start) + insert + ta.value.slice(end);
       state.formDirty = true;

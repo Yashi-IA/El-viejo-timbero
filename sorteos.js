@@ -11,6 +11,7 @@ import {
   getGameLogoHtml
 } from '/common.js';
 import { saveJugada } from '/storage.js';
+import { renderProtectedShadow } from '/proteccion.js';
 
 initTheme();
 
@@ -217,13 +218,19 @@ function renderPills() {
 
 function renderQuini6ExtraCard(draw) {
   const extra = computeQuini6PremioExtra(draw);
-  if (!extra) return '';
+  if (!extra) return { html: '', shadowHtml: '' };
 
   const repInfo = extra.repetidos.length > 0
     ? `Repetidos entre sorteos (contabilizados una vez): <strong>${extra.repetidos.map(pad2).join(', ')}</strong>.`
     : 'No hubo números repetidos entre las tres modalidades (18 bolillas únicas).';
 
-  return `
+  const shadowHtml = `
+    <div class="bolillas-row">
+      ${extra.bolillas.map((n, idx) => `<span class="bolilla sm ${ballClass(idx)}">${pad2(n)}</span>`).join('')}
+    </div>
+  `;
+
+  const html = `
     <article class="card premio-extra-card" id="mod-card-premio-extra">
       <div class="card-header">
         <div>
@@ -237,12 +244,49 @@ function renderQuini6ExtraCard(draw) {
         </div>
         <a class="btn btn-outline btn-sm" href="/controlar-boleta.html?juego=quini6">Controlar Premio Extra</a>
       </div>
-      <div class="bolillas-row">
-        ${extra.bolillas.map((n, idx) => `<span class="bolilla sm ${ballClass(idx)}">${pad2(n)}</span>`).join('')}
-      </div>
+      <div id="extra-shadow-host"></div>
       <p style="margin:0;font-size:0.82rem;color:var(--text-secondary);">${repInfo}</p>
     </article>
   `;
+
+  return { html, shadowHtml };
+}
+
+function renderTelekinoCuponesCard(draw) {
+  const cupones = Array.isArray(draw?.cuponesGanadores) ? draw.cuponesGanadores : [];
+  if (cupones.length === 0) return { html: '', shadowHtml: '' };
+
+  const shadowHtml = `
+    <div class="cupones-grid">
+      ${cupones.map((c, idx) => {
+        const carton = typeof c === 'object' ? (c.carton ?? c.numero ?? '-') : String(c);
+        const premio = typeof c === 'object' && c.premio ? formatPozo(c.premio) : 'Premio especial';
+        return `
+          <div class="cupon-card">
+            <span style="font-size:0.72rem;font-weight:700;color:var(--muted);">Cupón #${idx + 1}</span>
+            <span class="cupon-num">Nº ${carton}</span>
+            <span class="cupon-premio">${premio}</span>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+
+  const html = `
+    <article class="card cupones-card" id="mod-card-cupones" style="margin-top:16px;">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Cupones Ganadores (Número de Cartón)</h3>
+          <p style="margin:4px 0 0;font-size:0.84rem;color:var(--muted);">
+            Premios sorteados por número de cartón impreso en el boleto de Telekino.
+          </p>
+        </div>
+      </div>
+      <div id="cupones-shadow-host"></div>
+    </article>
+  `;
+
+  return { html, shadowHtml };
 }
 
 function renderGame() {
@@ -261,6 +305,23 @@ function renderGame() {
   const optionsHtml = draws.map((d, idx) =>
     `<option value="${idx}" ${idx === currentDrawIndex ? 'selected' : ''}>Sorteo Nº ${d.sorteo} — ${formatFechaAR(d.fecha)}${idx === 0 ? ' (Último)' : ''}</option>`
   ).join('');
+
+  const desgloseText = typeof game.pozoDesglose === 'string'
+    ? game.pozoDesglose
+    : (game.pozoDesglose && typeof game.pozoDesglose === 'object'
+      ? [
+          game.pozoDesglose.plus ? `Plus: ${formatPozo(game.pozoDesglose.plus)}` : '',
+          game.pozoDesglose.chance ? `Chance: ${formatPozo(game.pozoDesglose.chance)}` : ''
+        ].filter(Boolean).join(' + ')
+      : '');
+
+  const pozoShadowHtml = `
+    <div class="pozo-box">
+      <span class="pozo-label">Pozo Próximo Estimado</span>
+      <span class="pozo-value">${formatPozo(game.pozoProximo)}</span>
+      ${desgloseText ? `<span class="pozo-breakdown">${desgloseText}</span>` : ''}
+    </div>
+  `;
 
   const bannerHtml = `
     <section class="game-banner">
@@ -282,10 +343,7 @@ function renderGame() {
           <label for="historico-select" style="display:block;font-size:0.74rem;font-weight:700;color:var(--muted);margin-bottom:4px;">Ver sorteos anteriores</label>
           <select id="historico-select" class="select-control">${optionsHtml}</select>
         </div>
-        <div class="pozo-box">
-          <span class="pozo-label">Pozo Próximo Estimado</span>
-          <span class="pozo-value">${formatPozo(game.pozoProximo)}</span>
-        </div>
+        <div id="pozo-shadow-host"></div>
       </div>
     </section>
   `;
@@ -294,42 +352,63 @@ function renderGame() {
     ? `<span class="bolilla plus" title="Número Plus">+${draw.numeroPlus}</span>`
     : '';
 
+  const modShadowPayloads = [];
   const cardsHtml = `
     <div class="cards-grid-2">
-      ${(draw.modalidades || []).map((mod, idx) => `
-        <article class="card" id="mod-card-${idx}">
-          <div class="card-header">
-            <h3 class="card-title">${mod.nombre}</h3>
-            <button type="button" class="collapse-btn" aria-label="Plegar o desplegar modalidad">^</button>
+      ${(draw.modalidades || []).map((mod, idx) => {
+        const modShadowHtml = `
+          <div class="bolillas-row">
+            ${(mod.bolillas || []).map((n, bIdx) => `<span class="bolilla ${ballClass(bIdx + idx)}">${pad2(n)}</span>`).join('')}
+            ${idx === 0 ? plusChip : ''}
           </div>
-          <div class="card-body">
-            <div class="bolillas-row">
-              ${(mod.bolillas || []).map((n, bIdx) => `<span class="bolilla ${ballClass(bIdx + idx)}">${pad2(n)}</span>`).join('')}
-              ${idx === 0 ? plusChip : ''}
-            </div>
-            <div class="table-responsive">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Categoría</th>
-                    <th class="num">Ganadores</th>
-                    <th class="num">Pozo / Premio</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${(mod.premios || []).map(renderPremioRow).join('')}
-                </tbody>
-              </table>
-            </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Categoría</th>
+                  <th class="num">Ganadores</th>
+                  <th class="num">Pozo / Premio</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${(mod.premios || []).map(renderPremioRow).join('')}
+              </tbody>
+            </table>
           </div>
-        </article>
-      `).join('')}
+        `;
+        modShadowPayloads.push({ idx, html: modShadowHtml });
+
+        return `
+          <article class="card" id="mod-card-${idx}">
+            <div class="card-header">
+              <h3 class="card-title">${mod.nombre}</h3>
+              <button type="button" class="collapse-btn" aria-label="Plegar o desplegar modalidad">^</button>
+            </div>
+            <div class="card-body">
+              <div class="mod-shadow-host" data-mod-idx="${idx}"></div>
+            </div>
+          </article>
+        `;
+      }).join('')}
     </div>
   `;
 
-  const extraCardHtml = currentGame === 'quini6' ? renderQuini6ExtraCard(draw) : '';
+  const extraCard = currentGame === 'quini6' ? renderQuini6ExtraCard(draw) : { html: '', shadowHtml: '' };
+  const cuponesCard = currentGame === 'telekino' ? renderTelekinoCuponesCard(draw) : { html: '', shadowHtml: '' };
 
-  root.innerHTML = bannerHtml + cardsHtml + extraCardHtml;
+  root.innerHTML = bannerHtml + cardsHtml + cuponesCard.html + extraCard.html;
+
+  renderProtectedShadow(document.getElementById('pozo-shadow-host'), pozoShadowHtml);
+  for (const item of modShadowPayloads) {
+    const host = root.querySelector(`.mod-shadow-host[data-mod-idx="${item.idx}"]`);
+    if (host) renderProtectedShadow(host, item.html);
+  }
+  if (extraCard.shadowHtml) {
+    renderProtectedShadow(document.getElementById('extra-shadow-host'), extraCard.shadowHtml);
+  }
+  if (cuponesCard.shadowHtml) {
+    renderProtectedShadow(document.getElementById('cupones-shadow-host'), cuponesCard.shadowHtml);
+  }
 
   const sel = document.getElementById('historico-select');
   if (sel) {

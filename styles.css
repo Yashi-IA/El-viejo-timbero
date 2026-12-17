@@ -4907,3 +4907,43 @@ textarea.input-control:focus {
 
 
 
+
+/* Plantillas rápidas y bloques editoriales (Admin & Noticias) */
+.admin-templates-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  background: var(--surface-2, #F1F5F9);
+  border: 1px solid var(--border, #E2E8F0);
+  border-radius: var(--radius-sm, 10px);
+}
+.admin-templates-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted, #64748B);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.admin-templates-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.blog-list {
+  margin: 10px 0 14px;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.blog-callout {
+  margin: 12px 0 16px;
+  padding: 12px 14px;
+  border-left: 4px solid var(--accent, #0F766E);
+  background: rgba(15, 118, 110, 0.08);
+  border-radius: 0 var(--radius-sm, 10px) var(--radius-sm, 10px) 0;
+  font-size: 0.94rem;
+  color: var(--text, #0F172A);
+}

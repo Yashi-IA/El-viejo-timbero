@@ -4,6 +4,19 @@ import * as cheerio from 'cheerio';
 
 const ROOT = process.cwd();
 const RESULTADOS_PATH = path.join(ROOT, 'resultados.json');
+const RESULTADOS_DAT_PATH = path.join(ROOT, 'resultados.dat');
+const EVT_DAT_KEY = 'ElViejoTimbero#2026!DatosSeguros';
+
+function encodeResultadosDat(jsonObj) {
+  const jsonStr = typeof jsonObj === 'string' ? jsonObj : JSON.stringify(jsonObj);
+  const bytes = Buffer.from(jsonStr, 'utf8');
+  const keyBytes = Buffer.from(EVT_DAT_KEY, 'utf8');
+  const out = Buffer.allocUnsafe(bytes.length);
+  for (let i = 0; i < bytes.length; i++) {
+    out[i] = bytes[i] ^ keyBytes[i % keyBytes.length] ^ ((i * 31 + 7) & 0xff);
+  }
+  return 'EVT1.' + out.toString('base64');
+}
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36';
 
@@ -313,26 +326,158 @@ function sanitizeHistorico(gameObj) {
   gameObj.historico = clean.slice(0, 10);
 }
 
-function archiveIfNewDraw(gameKey, gameObj, newDraw, pozoProximo = null) {
-  const err = validateDrawForGame(gameKey, gameObj, newDraw);
+function sanitizeBrincoDraw(draw) {
+  if (!draw || !Array.isArray(draw.modalidades)) return draw;
+  const modalidades = draw.modalidades.map((mod) => {
+    const mName = String(mod?.nombre || '');
+    const premios = Array.isArray(mod?.premios) ? mod.premios.map(p => ({ ...p })) : [];
+
+    if (/tradicional/i.test(mName)) {
+      const regular = [];
+      const estimulo = [];
+      for (const p of premios) {
+        const ac = String(p.aciertos || '');
+        if (/cupones\s*ganadores|sueldos?\s*1\s*a[ñn]o|est[íi]mulo/i.test(ac)) {
+          estimulo.push({
+            ...p,
+            aciertos: 'Estímulo Agenciero'
+          });
+        } else {
+          regular.push(p);
+        }
+      }
+      return { ...mod, premios: [...regular, ...estimulo] };
+    }
+
+    if (/junior/i.test(mName)) {
+      const fixedPremios = premios.map((p) => {
+        const hasPozo = p.pozo && !/^(vacante|a confirmar|-|—)$/i.test(String(p.pozo).trim());
+        const isVac = p.ganadores === 0 || /^vac/i.test(String(p.ganadores ?? '').trim());
+        if (isVac && hasPozo) {
+          return {
+            ...p,
+            ganadores: 'A confirmar',
+            premioIndividual: p.premioIndividual && !/^vac/i.test(String(p.premioIndividual).trim())
+              ? p.premioIndividual
+              : 'A confirmar'
+          };
+        }
+        return p;
+      });
+      return { ...mod, premios: fixedPremios };
+    }
+
+    return mod;
+  });
+
+  return { ...draw, modalidades };
+}
+
+function sanitizeTelekinoDraw(draw) {
+  if (!draw || !Array.isArray(draw.modalidades)) return draw;
+  let cuponesGanadores = Array.isArray(draw.cuponesGanadores) ? [...draw.cuponesGanadores] : [];
+
+  const modalidades = draw.modalidades.map((mod) => {
+    const mName = String(mod?.nombre || '');
+    const premios = Array.isArray(mod?.premios) ? mod.premios.map(p => ({ ...p })) : [];
+
+    if (/tradicional/i.test(mName)) {
+      const seen = new Set();
+      const clean = [];
+      for (const p of premios) {
+        const key = normalizeKey(p.aciertos || '');
+        if (seen.has(key)) continue;
+        if (clean.length > 0 && /a confirmar/i.test(String(p.pozo || '')) && /a confirmar/i.test(String(p.premioIndividual || ''))) {
+          continue;
+        }
+        seen.add(key);
+        clean.push(p);
+      }
+      return { ...mod, premios: clean };
+    }
+
+    if (/rekino/i.test(mName)) {
+      // Detectar si las filas 1..5 son cupones ganadores disfrazados de categorías 14..10 aciertos
+      const mainRow = premios[0] ? { ...premios[0] } : null;
+      if (mainRow && /^15\s+aciertos$/i.test(String(mainRow.aciertos || '').trim())) {
+        mainRow.aciertos = '14 aciertos';
+      }
+
+      if (cuponesGanadores.length === 0 && premios.length > 1) {
+        const candidateCoupons = [];
+        for (let i = 1; i < premios.length; i++) {
+          const row = premios[i];
+          const numGan = Number(String(row?.ganadores ?? '').replace(/\./g, ''));
+          const hasValidMoney = row?.pozo && !/a confirmar|vacante/i.test(String(row.pozo));
+          if (Number.isInteger(numGan) && numGan > 0 && hasValidMoney && candidateCoupons.length < 5) {
+            candidateCoupons.push({
+              carton: String(numGan),
+              premio: row.premioIndividual && !/a confirmar|vacante/i.test(String(row.premioIndividual))
+                ? row.premioIndividual
+                : row.pozo
+            });
+          }
+        }
+        if (candidateCoupons.length === 5) {
+          cuponesGanadores = candidateCoupons;
+        }
+      }
+
+      return { ...mod, premios: mainRow ? [mainRow] : [] };
+    }
+
+    return mod;
+  });
+
+  const out = { ...draw, modalidades };
+  if (cuponesGanadores.length > 0) {
+    out.cuponesGanadores = cuponesGanadores;
+  }
+  return out;
+}
+
+function sanitizeDrawForGame(gameKey, draw) {
+  if (gameKey === 'brinco') return sanitizeBrincoDraw(draw);
+  if (gameKey === 'telekino') return sanitizeTelekinoDraw(draw);
+  return draw;
+}
+
+function archiveIfNewDraw(gameKey, gameObj, newDraw, pozoProximo = null, pozoDesglose = null) {
+  const sanitizedNew = sanitizeDrawForGame(gameKey, newDraw);
+  const err = validateDrawForGame(gameKey, gameObj, sanitizedNew);
   if (err) {
     throw new Error(`Validación fallida para ${gameKey}: ${err}`);
   }
 
   let changed = false;
+  const prev = gameObj.ultimo;
+  const prevSorteo = Number(prev?.sorteo || 0);
+  const newSorteo = Number(sanitizedNew.sorteo);
+
   if (pozoProximo && pozoProximo !== gameObj.pozoProximo) {
     gameObj.pozoProximo = pozoProximo;
+    changed = true;
+  } else if (!pozoProximo && newSorteo > prevSorteo) {
+    // Resolución inteligente: si llegó un sorteo nuevo y ninguna fuente informó pozo próximo,
+    // no dejar un pozo viejo si la categoría máxima tuvo ganadores.
+    const topPremio = sanitizedNew.modalidades?.[0]?.premios?.[0];
+    const topGan = String(topPremio?.ganadores ?? '').trim();
+    const topWon = topGan && !/^vac|^0$|a confirmar/i.test(topGan);
+    if (topWon && gameObj.pozoProximo !== 'A confirmar') {
+      gameObj.pozoProximo = 'A confirmar';
+      changed = true;
+    }
+  }
+
+  if (pozoDesglose && pozoDesglose !== gameObj.pozoDesglose) {
+    gameObj.pozoDesglose = pozoDesglose;
     changed = true;
   }
 
   const normalizedNew = {
-    ...newDraw,
-    sorteo: Number(newDraw.sorteo)
+    ...sanitizedNew,
+    sorteo: newSorteo
   };
-
-  const prev = gameObj.ultimo;
-  const prevSorteo = Number(prev?.sorteo || 0);
-  const newSorteo = normalizedNew.sorteo;
 
   if (prev && prevSorteo > 0) {
     // Si es exactamente la misma fecha que prev.fecha, puede haber cambiado el número de sorteo
@@ -1450,6 +1595,279 @@ async function parsePoceadaNotitimba(existingUltimo = null) {
   };
 }
 
+function parseArgentineMoneyValue(raw) {
+  const s = cleanText(raw).replace(/\s+/g, '');
+  if (!s) return NaN;
+  const numPart = s.replace(/^\$/, '').replace(/\./g, '').replace(',', '.');
+  const val = Number(numPart);
+  return Number.isFinite(val) ? val : NaN;
+}
+
+function formatArgentineMoneyInt(num) {
+  if (!Number.isFinite(num) || num <= 0) return null;
+  return `$ ${Math.round(num).toLocaleString('es-AR')}`;
+}
+
+function parsePoceadaLotbaFromHtml(html, existingUltimo = null) {
+  const $ = cheerio.load(html);
+  const $clone = $('body').clone();
+  $clone.find('script, style, noscript, svg').remove();
+  const bodyText = cleanText($clone.text());
+
+  const sorteoM = bodyText.match(/sorteo\s*N?\.?[°º]?\s*(\d{4,6})/i);
+  const sorteo = sorteoM
+    ? Number(sorteoM[1])
+    : (existingUltimo?.sorteo ? Number(existingUltimo.sorteo) : null);
+  if (!sorteo) throw new Error('Poceada LOTBA: sorteo no encontrado');
+
+  const fallbackYear = Number(getFechaAR().slice(0, 4));
+  let fecha = parseFecha(bodyText, fallbackYear);
+  if (!fecha && existingUltimo && Number(existingUltimo.sorteo) === sorteo && isValidIsoDate(existingUltimo.fecha)) {
+    fecha = existingUltimo.fecha;
+  }
+  if (!fecha) throw new Error(`Poceada LOTBA: fecha no encontrada para sorteo ${sorteo}`);
+
+  // Pozo próximo estimado de LOTBA (ej: "Pozo estimado $ 204.000.000" o "Próximo pozo $ 204.000.000")
+  let pozoProximo = null;
+  const pozoM = bodyText.match(/(?:pozo\s+(?:pr[óo]ximo|estimado|en\s+juego)|pr[óo]ximo\s+pozo)[^$\d]{0,40}(\$\s*[\d.,]+(?:\s*millones)?)/i);
+  if (pozoM) {
+    pozoProximo = formatMoney(pozoM[1]);
+  }
+
+  // Extraer 20 bolillas (00-99)
+  let bolillas = [];
+  const ballCandidates = [];
+  $('.bolilla, .numero, .ball, [class*="numero"], [class*="bolilla"], table td, li').each((_, el) => {
+    const txt = cleanText($(el).text());
+    if (/^\d{2}$/.test(txt)) {
+      ballCandidates.push(txt);
+    }
+  });
+  const parsedFromDom = parseNumbersArray(ballCandidates, 0, 99, 20);
+  if (parsedFromDom) {
+    bolillas = parsedFromDom;
+  } else {
+    const extractSecM = bodyText.match(/(?:extracto|n[úu]meros\s+sorteados|bolillas)([\s\S]{0,300})/i);
+    const tokens = (extractSecM ? extractSecM[1] : bodyText).match(/\b\d{2}\b/g) || [];
+    const parsedFromText = parseNumbersArray(tokens, 0, 99, 20);
+    if (parsedFromText) bolillas = parsedFromText;
+  }
+  if (bolillas.length !== 20) {
+    throw new Error(`Poceada LOTBA: ${bolillas.length}/20 bolillas`);
+  }
+
+  let premios = [];
+  $('table').each((_, tbl) => {
+    if (premios.length > 0) return;
+    const tText = normalizeKey($(tbl).text());
+    if (/aciertos|ganad|pozo/.test(tText)) {
+      const rows = parseTablePremios($, $(tbl));
+      if (rows.length > 0) premios = rows;
+    }
+  });
+  if (premios.length === 0) {
+    const matches = [...bodyText.matchAll(/(8|7|6|5)\s+aciertos\s+(VACANTE|\d+(?:\.\d{3})*\s*(?:Ganador(?:es)?)?)\s+(\$\s*[\d.,]+)/gi)];
+    for (const m of matches) {
+      const g = normalizeGanadores(m[2]);
+      const money = formatMoney(m[3]);
+      premios.push({
+        aciertos: `${m[1]} aciertos`,
+        ganadores: g,
+        pozo: money || 'A confirmar',
+        premioIndividual: g === 'Vacante' ? 'Vacante' : (money || 'A confirmar')
+      });
+    }
+  }
+
+  return {
+    draw: {
+      sorteo,
+      fecha,
+      modalidades: [{
+        nombre: 'Extracto de 20 números (00 al 99)',
+        bolillas: bolillas.sort((a, b) => a - b),
+        premios
+      }]
+    },
+    pozoProximo,
+    source: 'loteriadelaciudad.gob.ar'
+  };
+}
+
+async function parsePoceadaLotba(existingUltimo = null) {
+  const html = await fetchHtml('https://poceada.loteriadelaciudad.gob.ar/');
+  return parsePoceadaLotbaFromHtml(html, existingUltimo);
+}
+
+function parseQuinielaPlusTuJugadaFromHtml(html, existingUltimo = null) {
+  const $ = cheerio.load(html);
+  const $clone = $('body').clone();
+  $clone.find('script, style, noscript, svg').remove();
+  const bodyText = cleanText($clone.text());
+
+  const sorteoM = bodyText.match(/sorteo\s*N?\.?[°º]?\s*(\d{4,6})/i);
+  const sorteo = sorteoM
+    ? Number(sorteoM[1])
+    : (existingUltimo?.sorteo ? Number(existingUltimo.sorteo) : null);
+  if (!sorteo) throw new Error('Quiniela Plus TuJugada: sorteo no encontrado');
+
+  const fallbackYear = Number(getFechaAR().slice(0, 4));
+  let fecha = parseFecha(bodyText, fallbackYear);
+  if (!fecha && existingUltimo && Number(existingUltimo.sorteo) === sorteo && isValidIsoDate(existingUltimo.fecha)) {
+    fecha = existingUltimo.fecha;
+  }
+  if (!fecha) throw new Error(`Quiniela Plus TuJugada: fecha no encontrada para sorteo ${sorteo}`);
+
+  // Extraer desglose de pozo próximo (Plus + Chance)
+  let plusPozoStr = null;
+  let chancePozoStr = null;
+  const plusM = bodyText.match(/(?:quiniela\s+plus|pozo\s+plus|tradicional)[^$\n]{0,45}(\$\s*[\d.,]+(?:\s*millones)?)/i);
+  const chanceM = bodyText.match(/(?:chance\s+plus|pozo\s+chance|super\s+chance)[^$\n]{0,45}(\$\s*[\d.,]+(?:\s*millones)?)/i);
+  if (plusM) plusPozoStr = formatMoney(plusM[1]);
+  if (chanceM) chancePozoStr = formatMoney(chanceM[1]);
+
+  let pozoProximo = null;
+  let pozoDesglose = null;
+  const totalM = bodyText.match(/(?:pozo\s+(?:pr[óo]ximo|estimado|total|acumulado)[^$\n]{0,45})(\$\s*[\d.,]+(?:\s*millones)?)/i);
+
+  const plusVal = parseArgentineMoneyValue(plusPozoStr);
+  const chanceVal = parseArgentineMoneyValue(chancePozoStr);
+  if (Number.isFinite(plusVal) && plusVal > 0 && Number.isFinite(chanceVal) && chanceVal > 0) {
+    pozoDesglose = `Plus: ${plusPozoStr} + Chance: ${chancePozoStr}`;
+    pozoProximo = formatArgentineMoneyInt(plusVal + chanceVal) || (totalM ? formatMoney(totalM[1]) : null);
+  } else if (totalM) {
+    pozoProximo = formatMoney(totalM[1]);
+  } else if (plusPozoStr) {
+    pozoProximo = plusPozoStr;
+  }
+
+  // Extraer modalidades (Quiniela Plus, Super Plus, Chance Plus)
+  const modalidades = [];
+  const modSpecs = [
+    { key: 'Quiniela Plus (Tradicional)', re: /quiniela\s+plus|tradicional/i },
+    { key: 'Super Plus', re: /super\s+plus/i },
+    { key: 'Chance Plus', re: /chance\s+plus/i }
+  ];
+
+  const tables = $('table').toArray();
+  for (const spec of modSpecs) {
+    if (modalidades.some(m => m.nombre === spec.key)) continue;
+    for (const tbl of tables) {
+      const $tbl = $(tbl);
+      const ctx = cleanText($tbl.prevAll('h1,h2,h3,h4,p,div').first().text() + ' ' + $tbl.text());
+      if (!spec.re.test(ctx)) continue;
+      const numTokens = cleanText($tbl.text()).match(/\b\d{2}\b/g) || [];
+      const bolillas = parseNumbersArray(numTokens, 0, 99, 20);
+      if (bolillas) {
+        const nextTbl = $tbl.nextAll('table').first();
+        const premios = nextTbl.length && /aciertos|ganad|premio/i.test(normalizeKey(nextTbl.text()))
+          ? parseTablePremios($, nextTbl)
+          : [];
+        modalidades.push({
+          nombre: spec.key,
+          bolillas: bolillas.sort((a, b) => a - b),
+          premios
+        });
+        break;
+      }
+    }
+  }
+
+  if (modalidades.length === 0) {
+    throw new Error('Quiniela Plus TuJugada: no se pudieron extraer modalidades');
+  }
+
+  return {
+    draw: { sorteo, fecha, modalidades },
+    pozoProximo,
+    pozoDesglose,
+    source: 'tujugada.com.ar'
+  };
+}
+
+async function parseQuinielaPlusTuJugada(existingUltimo = null) {
+  const html = await fetchHtml('https://www.tujugada.com.ar/quiniela-plus.asp');
+  return parseQuinielaPlusTuJugadaFromHtml(html, existingUltimo);
+}
+
+function parseBrincoQuini6ResultadosFromHtml(html, existingUltimo = null) {
+  const $ = cheerio.load(html);
+  const $clone = $('body').clone();
+  $clone.find('script, style, noscript, svg').remove();
+  const bodyText = cleanText($clone.text());
+
+  const sorteoM = bodyText.match(/sorteo\s*N?\.?[°º]?\s*(\d{3,5})/i);
+  const sorteo = sorteoM
+    ? Number(sorteoM[1])
+    : (existingUltimo?.sorteo ? Number(existingUltimo.sorteo) : null);
+  if (!sorteo) throw new Error('Brinco quini-6-resultados: sorteo no encontrado');
+
+  const fallbackYear = Number(getFechaAR().slice(0, 4));
+  let fecha = parseFecha(bodyText, fallbackYear);
+  if (!fecha && existingUltimo && Number(existingUltimo.sorteo) === sorteo && isValidIsoDate(existingUltimo.fecha)) {
+    fecha = existingUltimo.fecha;
+  }
+  if (!fecha) throw new Error(`Brinco quini-6-resultados: fecha no encontrada para sorteo ${sorteo}`);
+
+  let pozoProximo = null;
+  const pozoM = bodyText.match(/(?:pozo\s+(?:pr[óo]ximo|estimado)|pr[óo]ximo\s+sorteo)[^$\n]{0,45}(\$\s*[\d.,]+(?:\s*millones)?)/i);
+  if (pozoM) pozoProximo = formatMoney(pozoM[1]);
+
+  const modalidades = [];
+  const modDefs = [
+    { nombre: 'Brinco Tradicional', re: /brinco\s+tradicional|tradicional/i },
+    { nombre: 'Brinco Junior Siempre Sale', re: /junior|siempre\s+sale/i }
+  ];
+
+  $('h1, h2, h3, h4, strong, .titulo, .modalidad').each((_, el) => {
+    const heading = cleanText($(el).text());
+    if (!heading || heading.length > 70) return;
+    const def = modDefs.find(d => d.re.test(heading));
+    if (!def || modalidades.some(m => m.nombre === def.nombre)) return;
+
+    const $sec = $(el).closest('section, article, div');
+    const secText = cleanText($sec.text());
+    const numTokens = secText.match(/\b\d{1,2}\b/g) || [];
+    const bolillas = parseNumbersArray(numTokens, 0, 39, 6);
+    if (!bolillas) return;
+
+    const $tbl = $sec.find('table').first();
+    const premios = $tbl.length ? parseTablePremios($, $tbl) : [];
+    modalidades.push({
+      nombre: def.nombre,
+      bolillas: bolillas.sort((a, b) => a - b),
+      premios
+    });
+  });
+
+  if (modalidades.length === 0) {
+    throw new Error('Brinco quini-6-resultados: no se pudieron extraer modalidades');
+  }
+
+  return {
+    draw: sanitizeBrincoDraw({ sorteo, fecha, modalidades }),
+    pozoProximo,
+    source: 'quini-6-resultados.com.ar'
+  };
+}
+
+async function parseBrincoQuini6Resultados(existingUltimo = null) {
+  const urls = [
+    'https://www.quini-6-resultados.com.ar/brinco/',
+    'https://www.quini-6-resultados.com.ar/brinco/sorteo-anterior.htm'
+  ];
+  let lastErr = null;
+  for (const url of urls) {
+    try {
+      const html = await fetchHtml(url);
+      return parseBrincoQuini6ResultadosFromHtml(html, existingUltimo);
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr || new Error('Brinco quini-6-resultados: sin respuesta');
+}
+
 // ============================================================================
 // PARSERS DE QUINIELAS (Primario: La Nación JSON / Loterías Mundiales + Respaldo)
 // ============================================================================
@@ -1891,11 +2309,16 @@ function mergeCompatiblePoceadoDraws(primary, secondary) {
     }
   }
 
+  const cuponesGanadores = Array.isArray(primary.cuponesGanadores) && primary.cuponesGanadores.length > 0
+    ? primary.cuponesGanadores
+    : (Array.isArray(secondary.cuponesGanadores) && secondary.cuponesGanadores.length > 0 ? secondary.cuponesGanadores : undefined);
+
   return {
     ...primary,
     ...(primary.numeroPlus === undefined && secondary.numeroPlus !== undefined
       ? { numeroPlus: secondary.numeroPlus }
       : {}),
+    ...(cuponesGanadores ? { cuponesGanadores } : {}),
     modalidades: [...mergedMods.values()]
   };
 }
@@ -1924,7 +2347,12 @@ async function runBestSource(gameKey, data, parsers) {
     return false;
   }
 
-  const sourcePriority = (label) => (label === 'lanacion' ? 2 : (label === 'clarin' ? 1 : 0));
+  const sourcePriority = (label) => {
+    if (label === 'lotba' || label === 'tujugada' || label === 'quini6resultados') return 3;
+    if (label === 'lanacion') return 2;
+    if (label === 'clarin') return 1;
+    return 0;
+  };
   results.sort((a, b) => {
     const fechaCmp = String(b.res.draw.fecha || '').localeCompare(String(a.res.draw.fecha || ''));
     if (fechaCmp !== 0) return fechaCmp;
@@ -1941,8 +2369,10 @@ async function runBestSource(gameKey, data, parsers) {
   }
 
   const best = results[0];
-  const bestPozo = best.res.pozoProximo || results.find(r => r.res.pozoProximo)?.res.pozoProximo || null;
-  const changed = archiveIfNewDraw(gameKey, gameCfg, mergedDraw, bestPozo);
+  const officialPozoRes = results.find(r => (r.label === 'lotba' || r.label === 'tujugada' || r.label === 'quini6resultados') && r.res.pozoProximo);
+  const bestPozo = officialPozoRes?.res.pozoProximo || best.res.pozoProximo || results.find(r => r.res.pozoProximo)?.res.pozoProximo || null;
+  const bestDesglose = officialPozoRes?.res.pozoDesglose || best.res.pozoDesglose || results.find(r => r.res.pozoDesglose)?.res.pozoDesglose || null;
+  const changed = archiveIfNewDraw(gameKey, gameCfg, mergedDraw, bestPozo, bestDesglose);
   const summary = results.map(r => `${r.label}:${r.res.draw.fecha}#${r.res.draw.sorteo}`).join(', ');
   console.log(`[${changed ? 'ACTUALIZADO' : 'SIN CAMBIOS'}] ${gameKey} | elegida=${best.label} | fecha=${mergedDraw.fecha} | sorteo=${mergedDraw.sorteo} | mods=${mergedDraw.modalidades.length} | candidatas=[${summary}]${errors.length ? ` | fallos=[${errors.join(' | ')}]` : ''}`);
   return changed;
@@ -2059,6 +2489,7 @@ async function main() {
       ['lanacion', () => parseLaNacionPoceado('telekino', LA_NACION_POCEADOS.telekino.url, data.poceados.telekino?.ultimo)]
     ]],
     ['brinco', [
+      ['quini6resultados', () => parseBrincoQuini6Resultados(data.poceados.brinco?.ultimo)],
       ['clarin', () => parseClarinPoceado('brinco', CLARIN_POCEADOS.brinco.url, data.poceados.brinco)],
       ['lanacion', () => parseLaNacionPoceado('brinco', LA_NACION_POCEADOS.brinco.url, data.poceados.brinco?.ultimo)]
     ]],
@@ -2067,11 +2498,13 @@ async function main() {
       ['lanacion', () => parseLaNacionPoceado('loto5', LA_NACION_POCEADOS.loto5.url, data.poceados.loto5?.ultimo)]
     ]],
     ['laPoceada', [
+      ['lotba', () => parsePoceadaLotba(data.poceados.laPoceada?.ultimo)],
       ['clarin', () => parseClarinPoceado('laPoceada', CLARIN_POCEADOS.laPoceada.url, data.poceados.laPoceada)],
       ['lanacion', () => parseLaNacionPoceado('laPoceada', LA_NACION_POCEADOS.laPoceada.url, data.poceados.laPoceada?.ultimo)],
       ['notitimba', () => parsePoceadaNotitimba(data.poceados.laPoceada?.ultimo)]
     ]],
     ['quinielaPlus', [
+      ['tujugada', () => parseQuinielaPlusTuJugada(data.poceados.quinielaPlus?.ultimo)],
       ['clarin', () => parseClarinPoceado('quinielaPlus', CLARIN_POCEADOS.quinielaPlus.url, data.poceados.quinielaPlus)],
       ['lanacion', () => parseLaNacionPoceado('quinielaPlus', LA_NACION_POCEADOS.quinielaPlus.url, data.poceados.quinielaPlus?.ultimo)]
     ]]
@@ -2089,6 +2522,12 @@ async function main() {
 
   if (beforeSnapshot === afterSnapshot) {
     console.log('Sin cambios reales en poceados ni quinielas; no se sobrescribe resultados.json.');
+    try {
+      await fs.access(RESULTADOS_DAT_PATH);
+    } catch {
+      await fs.writeFile(RESULTADOS_DAT_PATH, encodeResultadosDat(prevData), 'utf-8');
+      console.log('Generado resultados.dat faltante.');
+    }
     return;
   }
 
@@ -2096,7 +2535,8 @@ async function main() {
   data.actualizadoEl = getIsoAR();
   delete data.notaEstado;
   await fs.writeFile(RESULTADOS_PATH, JSON.stringify(data, null, 2) + '\n', 'utf-8');
-  console.log(`Guardado resultados.json (${data.actualizadoEl}).`);
+  await fs.writeFile(RESULTADOS_DAT_PATH, encodeResultadosDat(data), 'utf-8');
+  console.log(`Guardado resultados.json y resultados.dat (${data.actualizadoEl}).`);
 }
 
 if (process.argv[1] && import.meta.url === `file://${path.resolve(process.argv[1])}`) {
@@ -2107,6 +2547,12 @@ if (process.argv[1] && import.meta.url === `file://${path.resolve(process.argv[1
 }
 
 export {
+  encodeResultadosDat,
+  sanitizeBrincoDraw,
+  sanitizeTelekinoDraw,
+  parsePoceadaLotbaFromHtml,
+  parseQuinielaPlusTuJugadaFromHtml,
+  parseBrincoQuini6ResultadosFromHtml,
   extractLaNacionJson,
   parseLaNacionPoceadoFromHtml,
   parseClarinPoceadoFromHtml,
