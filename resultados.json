@@ -1813,42 +1813,34 @@
             ],
             "premios": [
               {
-                "aciertos": "15 aciertos",
+                "aciertos": "14 aciertos",
                 "ganadores": 17,
                 "pozo": "$ 365.999,00",
                 "premioIndividual": "$ 365.999,00"
-              },
-              {
-                "aciertos": "14 aciertos",
-                "ganadores": 98570,
-                "pozo": "$ 4.000.000,00",
-                "premioIndividual": "$ 4.000.000,00"
-              },
-              {
-                "aciertos": "13 aciertos",
-                "ganadores": 158284,
-                "pozo": "$ 4.000.000,00",
-                "premioIndividual": "$ 4.000.000,00"
-              },
-              {
-                "aciertos": "12 aciertos",
-                "ganadores": 301733,
-                "pozo": "$ 4.000.000,00",
-                "premioIndividual": "$ 4.000.000,00"
-              },
-              {
-                "aciertos": "11 aciertos",
-                "ganadores": 326653,
-                "pozo": "$ 4.000.000,00",
-                "premioIndividual": "$ 4.000.000,00"
-              },
-              {
-                "aciertos": "10 aciertos",
-                "ganadores": 793406,
-                "pozo": "$ 4.000.000,00",
-                "premioIndividual": "$ 4.000.000,00"
               }
             ]
+          }
+        ],
+        "cuponesGanadores": [
+          {
+            "carton": "098570",
+            "premio": "$ 4.000.000,00"
+          },
+          {
+            "carton": "158284",
+            "premio": "$ 4.000.000,00"
+          },
+          {
+            "carton": "301733",
+            "premio": "$ 4.000.000,00"
+          },
+          {
+            "carton": "326653",
+            "premio": "$ 4.000.000,00"
+          },
+          {
+            "carton": "793406",
+            "premio": "$ 4.000.000,00"
           }
         ]
       },
@@ -1924,40 +1916,10 @@
               ],
               "premios": [
                 {
-                  "aciertos": "15 aciertos",
+                  "aciertos": "14 aciertos",
                   "ganadores": 21,
                   "pozo": "$ 305.717,00",
                   "premioIndividual": "$ 305.717,00"
-                },
-                {
-                  "aciertos": "14 aciertos",
-                  "ganadores": 114,
-                  "pozo": "$ 4.000.000,00",
-                  "premioIndividual": "$ 4.000.000,00"
-                },
-                {
-                  "aciertos": "13 aciertos",
-                  "ganadores": 509,
-                  "pozo": "$ 4.000.000,00",
-                  "premioIndividual": "$ 4.000.000,00"
-                },
-                {
-                  "aciertos": "12 aciertos",
-                  "ganadores": 212,
-                  "pozo": "$ 4.000.000,00",
-                  "premioIndividual": "$ 4.000.000,00"
-                },
-                {
-                  "aciertos": "11 aciertos",
-                  "ganadores": 229,
-                  "pozo": "$ 4.000.000,00",
-                  "premioIndividual": "$ 4.000.000,00"
-                },
-                {
-                  "aciertos": "10 aciertos",
-                  "ganadores": 468,
-                  "pozo": "$ 4.000.000,00",
-                  "premioIndividual": "$ 4.000.000,00"
                 }
               ]
             }
@@ -2034,40 +1996,10 @@
               ],
               "premios": [
                 {
-                  "aciertos": "15 aciertos",
+                  "aciertos": "14 aciertos",
                   "ganadores": 24,
                   "pozo": "$ 222.740,00",
                   "premioIndividual": "$ 222.740,00"
-                },
-                {
-                  "aciertos": "14 aciertos",
-                  "ganadores": 112,
-                  "pozo": "$ 3.000.000,00",
-                  "premioIndividual": "$ 3.000.000,00"
-                },
-                {
-                  "aciertos": "13 aciertos",
-                  "ganadores": 788,
-                  "pozo": "$ 3.000.000,00",
-                  "premioIndividual": "$ 3.000.000,00"
-                },
-                {
-                  "aciertos": "12 aciertos",
-                  "ganadores": 362,
-                  "pozo": "$ 3.000.000,00",
-                  "premioIndividual": "$ 3.000.000,00"
-                },
-                {
-                  "aciertos": "11 aciertos",
-                  "ganadores": 17,
-                  "pozo": "$ 3.000.000,00",
-                  "premioIndividual": "$ 3.000.000,00"
-                },
-                {
-                  "aciertos": "10 aciertos",
-                  "ganadores": 621,
-                  "pozo": "$ 3.000.000,00",
-                  "premioIndividual": "$ 3.000.000,00"
                 }
               ]
             }
@@ -2144,40 +2076,10 @@
               ],
               "premios": [
                 {
-                  "aciertos": "15 aciertos",
+                  "aciertos": "14 aciertos",
                   "ganadores": 28,
                   "pozo": "$ 194.115,00",
                   "premioIndividual": "$ 194.115,00"
-                },
-                {
-                  "aciertos": "14 aciertos",
-                  "ganadores": 326,
-                  "pozo": "$ 3.000.000,00",
-                  "premioIndividual": "$ 3.000.000,00"
-                },
-                {
-                  "aciertos": "13 aciertos",
-                  "ganadores": 8,
-                  "pozo": "$ 3.000.000,00",
-                  "premioIndividual": "$ 3.000.000,00"
-                },
-                {
-                  "aciertos": "12 aciertos",
-                  "ganadores": 313,
-                  "pozo": "$ 3.000.000,00",
-                  "premioIndividual": "$ 3.000.000,00"
-                },
-                {
-                  "aciertos": "11 aciertos",
-                  "ganadores": 297,
-                  "pozo": "$ 3.000.000,00",
-                  "premioIndividual": "$ 3.000.000,00"
-                },
-                {
-                  "aciertos": "10 aciertos",
-                  "ganadores": 338,
-                  "pozo": "$ 3.000.000,00",
-                  "premioIndividual": "$ 3.000.000,00"
                 }
               ]
             }
@@ -2246,12 +2148,6 @@
             ],
             "premios": [
               {
-                "aciertos": "cupones ganadores - sueldos 1 año",
-                "ganadores": "Vacante",
-                "pozo": "$ 9.879.172,76",
-                "premioIndividual": "Vacante"
-              },
-              {
                 "aciertos": "6 aciertos",
                 "ganadores": "Vacante",
                 "pozo": "$ 894.227.242,25",
@@ -2274,6 +2170,12 @@
                 "ganadores": 4799,
                 "pozo": "$ 2.080,44",
                 "premioIndividual": "$ 2.080,44"
+              },
+              {
+                "aciertos": "Estímulo Agenciero",
+                "ganadores": "Vacante",
+                "pozo": "$ 9.879.172,76",
+                "premioIndividual": "Vacante"
               }
             ]
           },
@@ -2289,10 +2191,10 @@
             ],
             "premios": [
               {
-                "aciertos": "6 aciertos",
-                "ganadores": "Vacante",
+                "aciertos": "5 aciertos",
+                "ganadores": 10,
                 "pozo": "$ 34.000.625,61",
-                "premioIndividual": "Vacante"
+                "premioIndividual": "$ 3.400.062,56"
               }
             ]
           }
@@ -2359,9 +2261,9 @@
               "premios": [
                 {
                   "aciertos": "6 aciertos",
-                  "ganadores": "Vacante",
+                  "ganadores": "A confirmar",
                   "pozo": "$ 34.549.876,08",
-                  "premioIndividual": "Vacante"
+                  "premioIndividual": "A confirmar"
                 }
               ]
             }
@@ -2427,9 +2329,9 @@
               "premios": [
                 {
                   "aciertos": "6 aciertos",
-                  "ganadores": "Vacante",
+                  "ganadores": "A confirmar",
                   "pozo": "$ 33.612.021,23",
-                  "premioIndividual": "Vacante"
+                  "premioIndividual": "A confirmar"
                 }
               ]
             }
@@ -2495,9 +2397,9 @@
               "premios": [
                 {
                   "aciertos": "6 aciertos",
-                  "ganadores": "Vacante",
+                  "ganadores": "A confirmar",
                   "pozo": "$ 33.849.441,95",
-                  "premioIndividual": "Vacante"
+                  "premioIndividual": "A confirmar"
                 }
               ]
             }
@@ -2693,7 +2595,7 @@
       "fuente": "Lotería de la Ciudad",
       "fuenteUrl": "https://poceada.loteriadelaciudad.gob.ar/",
       "estadoFuente": "ok",
-      "pozoProximo": "$ 955.300.000",
+      "pozoProximo": "$ 204.000.000",
       "rango": [
         0,
         99
@@ -2899,12 +2801,6 @@
                   "ganadores": 40,
                   "pozo": "$ 71.255,00",
                   "premioIndividual": "$ 71.255,00"
-                },
-                {
-                  "aciertos": "8 aciertos",
-                  "ganadores": "A confirmar",
-                  "pozo": "$ 1.400 millones",
-                  "premioIndividual": "A confirmar"
                 }
               ]
             }
@@ -3274,7 +3170,7 @@
       "fuente": "Lotería de la Provincia de Buenos Aires",
       "fuenteUrl": "https://loteria.gba.gob.ar/resultados",
       "estadoFuente": "ok",
-      "pozoProximo": "$ 140.000.000",
+      "pozoProximo": "$ 430.000.000",
       "rango": [
         0,
         99
@@ -3768,12 +3664,6 @@
                   "ganadores": 165,
                   "pozo": "$ 5.000,00",
                   "premioIndividual": "$ 5.000,00"
-                },
-                {
-                  "aciertos": "8 aciertos",
-                  "ganadores": 3,
-                  "pozo": "A confirmar",
-                  "premioIndividual": "A confirmar"
                 }
               ]
             },
@@ -4874,7 +4764,8 @@
             }
           ]
         }
-      ]
+      ],
+      "pozoDesglose": "Plus: $ 380.000.000 + Chance: $ 50.000.000"
     }
   },
   "quinielas": {
