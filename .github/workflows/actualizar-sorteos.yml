@@ -2,6 +2,11 @@ name: Actualizar Resultados Reales (El Viejo Timbero)
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/actualizar-sorteos.mjs'
+      - '.github/workflows/actualizar-sorteos.yml'
   schedule:
     # Cada 30 min durante la jornada de sorteos AR (10:12 a 01:42 AR del día siguiente)
     - cron: '12,42 13-23 * * *'

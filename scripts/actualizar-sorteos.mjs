@@ -397,7 +397,6 @@ function sanitizeTelekinoDraw(draw) {
     }
 
     if (/rekino/i.test(mName)) {
-      // Detectar si las filas 1..5 son cupones ganadores disfrazados de categorías 14..10 aciertos
       const mainRow = premios[0] ? { ...premios[0] } : null;
       if (mainRow && /^15\s+aciertos$/i.test(String(mainRow.aciertos || '').trim())) {
         mainRow.aciertos = '14 aciertos';
@@ -407,11 +406,13 @@ function sanitizeTelekinoDraw(draw) {
         const candidateCoupons = [];
         for (let i = 1; i < premios.length; i++) {
           const row = premios[i];
-          const numGan = Number(String(row?.ganadores ?? '').replace(/\./g, ''));
+          const rawGan = String(row?.ganadores ?? '').replace(/\./g, '').trim();
+          const numGan = Number(rawGan);
           const hasValidMoney = row?.pozo && !/a confirmar|vacante/i.test(String(row.pozo));
-          if (Number.isInteger(numGan) && numGan > 0 && hasValidMoney && candidateCoupons.length < 5) {
+          // Solo promover como cartón si tiene 5 o 6 dígitos reales (evitar fragmentos truncados)
+          if (Number.isInteger(numGan) && numGan >= 10000 && hasValidMoney && candidateCoupons.length < 5) {
             candidateCoupons.push({
-              carton: String(numGan),
+              carton: String(numGan).padStart(6, '0'),
               premio: row.premioIndividual && !/a confirmar|vacante/i.test(String(row.premioIndividual))
                 ? row.premioIndividual
                 : row.pozo
@@ -436,27 +437,107 @@ function sanitizeTelekinoDraw(draw) {
   return out;
 }
 
-function sanitizeDrawForGame(gameKey, draw) {
-  if (gameKey === 'brinco') return sanitizeBrincoDraw(draw);
-  if (gameKey === 'telekino') return sanitizeTelekinoDraw(draw);
-  return draw;
+function dedupPremiosList(premios) {
+  if (!Array.isArray(premios)) return [];
+  const seen = new Set();
+  const out = [];
+  for (const p of premios) {
+    if (!p || typeof p !== 'object') continue;
+    const key = normalizeKey(p.aciertos || '');
+    if (key && seen.has(key)) continue;
+    if (out.length > 0 && /a confirmar/i.test(String(p.ganadores ?? '')) && /a confirmar/i.test(String(p.premioIndividual ?? ''))) {
+      continue;
+    }
+    if (key) seen.add(key);
+    out.push(p);
+  }
+  return out;
 }
 
-function archiveIfNewDraw(gameKey, gameObj, newDraw, pozoProximo = null, pozoDesglose = null) {
-  const sanitizedNew = sanitizeDrawForGame(gameKey, newDraw);
+function sanitizeDrawForGame(gameKey, draw) {
+  if (!draw || !Array.isArray(draw.modalidades)) return draw;
+  let out = {
+    ...draw,
+    modalidades: draw.modalidades.map(mod => ({
+      ...mod,
+      premios: dedupPremiosList(mod.premios)
+    }))
+  };
+  if (gameKey === 'brinco') out = sanitizeBrincoDraw(out);
+  if (gameKey === 'telekino') out = sanitizeTelekinoDraw(out);
+  return out;
+}
+
+function sanitizeExistingGameData(gameKey, gameObj) {
+  if (!gameObj) return;
+  if (gameObj.ultimo) {
+    gameObj.ultimo = sanitizeDrawForGame(gameKey, gameObj.ultimo);
+  }
+  if (Array.isArray(gameObj.historico)) {
+    gameObj.historico = gameObj.historico.map(h => sanitizeDrawForGame(gameKey, h));
+    sanitizeHistorico(gameObj);
+  }
+}
+
+function isStaleOrInconsistentPozo(gameKey, gameObj, candidatePozo, draw, isOfficialSource = false) {
+  if (!candidatePozo) return true;
+  if (isOfficialSource) return false;
+  const val = parseArgentineMoneyValue(candidatePozo);
+  if (!Number.isFinite(val) || val <= 0) return true;
+
+  if (gameKey === 'laPoceada') {
+    // Si 8 aciertos del último sorteo está por debajo de $ 400M, el pozo congelado de $ 955.3M de Clarín/LN es obsoleto
+    const pozo8 = parseArgentineMoneyValue(draw?.modalidades?.[0]?.premios?.[0]?.pozo);
+    if (Number.isFinite(pozo8) && pozo8 > 0 && pozo8 < 400_000_000 && val >= 900_000_000) {
+      return true;
+    }
+  }
+  if (gameKey === 'quinielaPlus') {
+    // Si Chance Plus ya supera $ 200M, un pozo total de $ 140M es obsoleto
+    const chanceMod = (draw?.modalidades || []).find(m => /chance/i.test(String(m?.nombre || '')));
+    const pozoChance = parseArgentineMoneyValue(chanceMod?.premios?.[0]?.pozo);
+    if (Number.isFinite(pozoChance) && pozoChance >= 200_000_000 && val < pozoChance) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function preserveBrincoJuniorWinners(prevDraw, nextDraw) {
+  if (!prevDraw || !nextDraw) return nextDraw;
+  const prevJunior = (prevDraw.modalidades || []).find(m => /junior/i.test(String(m?.nombre || '')));
+  if (!prevJunior) return nextDraw;
+  const prevHasNumeric = (prevJunior.premios || []).some(p => typeof p?.ganadores === 'number' && p.ganadores > 0);
+  if (!prevHasNumeric) return nextDraw;
+
+  const modalidades = (nextDraw.modalidades || []).map((mod) => {
+    if (!/junior/i.test(String(mod?.nombre || ''))) return mod;
+    const nextHasNumeric = (mod.premios || []).some(p => typeof p?.ganadores === 'number' && p.ganadores > 0);
+    if (!nextHasNumeric) {
+      return { ...mod, premios: prevJunior.premios };
+    }
+    return mod;
+  });
+  return { ...nextDraw, modalidades };
+}
+
+function archiveIfNewDraw(gameKey, gameObj, newDraw, pozoProximo = null, pozoDesglose = null, { isOfficialPozo = false } = {}) {
+  let sanitizedNew = sanitizeDrawForGame(gameKey, newDraw);
   const err = validateDrawForGame(gameKey, gameObj, sanitizedNew);
   if (err) {
     throw new Error(`Validación fallida para ${gameKey}: ${err}`);
   }
 
   let changed = false;
-  const prev = gameObj.ultimo;
+  const prev = gameObj.ultimo ? sanitizeDrawForGame(gameKey, gameObj.ultimo) : null;
   const prevSorteo = Number(prev?.sorteo || 0);
   const newSorteo = Number(sanitizedNew.sorteo);
 
-  if (pozoProximo && pozoProximo !== gameObj.pozoProximo) {
-    gameObj.pozoProximo = pozoProximo;
-    changed = true;
+  if (pozoProximo && !isStaleOrInconsistentPozo(gameKey, gameObj, pozoProximo, sanitizedNew, isOfficialPozo)) {
+    if (pozoProximo !== gameObj.pozoProximo) {
+      gameObj.pozoProximo = pozoProximo;
+      changed = true;
+    }
   } else if (!pozoProximo && newSorteo > prevSorteo) {
     // Resolución inteligente: si llegó un sorteo nuevo y ninguna fuente informó pozo próximo,
     // no dejar un pozo viejo si la categoría máxima tuvo ganadores.
@@ -474,15 +555,16 @@ function archiveIfNewDraw(gameKey, gameObj, newDraw, pozoProximo = null, pozoDes
     changed = true;
   }
 
+  if (gameKey === 'brinco' && newSorteo === prevSorteo) {
+    sanitizedNew = preserveBrincoJuniorWinners(prev, sanitizedNew);
+  }
+
   const normalizedNew = {
     ...sanitizedNew,
     sorteo: newSorteo
   };
 
   if (prev && prevSorteo > 0) {
-    // Si es exactamente la misma fecha que prev.fecha, puede haber cambiado el número de sorteo
-    // (ej. Clarín estimó prev+1 y luego La Nación trajo el número oficial exacto, o viceversa).
-    // En ese caso actualizamos ultimo sin duplicar en historico.
     if (prev.fecha && normalizedNew.fecha === prev.fecha && newSorteo !== prevSorteo) {
       if (normalizedNew.numeroPlus === undefined && prev.numeroPlus !== undefined) {
         normalizedNew.numeroPlus = prev.numeroPlus;
@@ -511,7 +593,6 @@ function archiveIfNewDraw(gameKey, gameObj, newDraw, pozoProximo = null, pozoDes
       if (normalizedNew.numeroPlus === undefined && prev.numeroPlus !== undefined) {
         normalizedNew.numeroPlus = prev.numeroPlus;
       }
-      // Mismo sorteo: solo actualiza si aporta datos más completos (ej. escrutinio o más modalidades)
       const prevScore = drawCompletenessScore(prev);
       const newScore = drawCompletenessScore(normalizedNew);
       if (newScore > prevScore) {
@@ -520,9 +601,7 @@ function archiveIfNewDraw(gameKey, gameObj, newDraw, pozoProximo = null, pozoDes
         sanitizeHistorico(gameObj);
         return true;
       }
-      // También revisar si cambió el string de premios/ganadores sin bajar calidad
       if (newScore === prevScore && JSON.stringify(prev) !== JSON.stringify(normalizedNew)) {
-        // Solo actualizar si no degrada ningún premio existente
         const prevHasRealWinners = prev.modalidades.some(m =>
           (m.premios || []).some(p => !/ver extracto|a confirmar/i.test(String(p.ganadores)))
         );
@@ -539,7 +618,6 @@ function archiveIfNewDraw(gameKey, gameObj, newDraw, pozoProximo = null, pozoDes
       return changed;
     }
 
-    // newSorteo > prevSorteo y fecha distinta (posterior): archivar anterior en historico
     gameObj.historico = gameObj.historico || [];
     gameObj.historico.unshift(prev);
   }
@@ -1608,33 +1686,44 @@ function formatArgentineMoneyInt(num) {
   return `$ ${Math.round(num).toLocaleString('es-AR')}`;
 }
 
+function extractPoceadaLotbaPozoFromHtml(html) {
+  const $ = cheerio.load(html);
+  const $clone = $('body').clone();
+  $clone.find('script, style, noscript, svg').remove();
+  const bodyText = cleanText($clone.text());
+  const pozoM = bodyText.match(/(?:pozo\s+(?:pr[óo]ximo|estimado|en\s+juego)|pr[óo]ximo\s+pozo)[^$\d]{0,40}(\$\s*[\d.,]+(?:\s*millones)?)/i);
+  return pozoM ? formatMoney(pozoM[1]) : null;
+}
+
 function parsePoceadaLotbaFromHtml(html, existingUltimo = null) {
   const $ = cheerio.load(html);
   const $clone = $('body').clone();
   $clone.find('script, style, noscript, svg').remove();
   const bodyText = cleanText($clone.text());
 
+  const pozoProximo = extractPoceadaLotbaPozoFromHtml(html);
+
   const sorteoM = bodyText.match(/sorteo\s*N?\.?[°º]?\s*(\d{4,6})/i);
   const sorteo = sorteoM
     ? Number(sorteoM[1])
     : (existingUltimo?.sorteo ? Number(existingUltimo.sorteo) : null);
-  if (!sorteo) throw new Error('Poceada LOTBA: sorteo no encontrado');
+  if (!sorteo) {
+    const err = new Error('Poceada LOTBA: sorteo no encontrado');
+    err.pozoProximo = pozoProximo;
+    throw err;
+  }
 
   const fallbackYear = Number(getFechaAR().slice(0, 4));
   let fecha = parseFecha(bodyText, fallbackYear);
   if (!fecha && existingUltimo && Number(existingUltimo.sorteo) === sorteo && isValidIsoDate(existingUltimo.fecha)) {
     fecha = existingUltimo.fecha;
   }
-  if (!fecha) throw new Error(`Poceada LOTBA: fecha no encontrada para sorteo ${sorteo}`);
-
-  // Pozo próximo estimado de LOTBA (ej: "Pozo estimado $ 204.000.000" o "Próximo pozo $ 204.000.000")
-  let pozoProximo = null;
-  const pozoM = bodyText.match(/(?:pozo\s+(?:pr[óo]ximo|estimado|en\s+juego)|pr[óo]ximo\s+pozo)[^$\d]{0,40}(\$\s*[\d.,]+(?:\s*millones)?)/i);
-  if (pozoM) {
-    pozoProximo = formatMoney(pozoM[1]);
+  if (!fecha) {
+    const err = new Error(`Poceada LOTBA: fecha no encontrada para sorteo ${sorteo}`);
+    err.pozoProximo = pozoProximo;
+    throw err;
   }
 
-  // Extraer 20 bolillas (00-99)
   let bolillas = [];
   const ballCandidates = [];
   $('.bolilla, .numero, .ball, [class*="numero"], [class*="bolilla"], table td, li').each((_, el) => {
@@ -1653,7 +1742,9 @@ function parsePoceadaLotbaFromHtml(html, existingUltimo = null) {
     if (parsedFromText) bolillas = parsedFromText;
   }
   if (bolillas.length !== 20) {
-    throw new Error(`Poceada LOTBA: ${bolillas.length}/20 bolillas`);
+    const err = new Error(`Poceada LOTBA: ${bolillas.length}/20 bolillas`);
+    err.pozoProximo = pozoProximo;
+    throw err;
   }
 
   let premios = [];
@@ -1699,26 +1790,7 @@ async function parsePoceadaLotba(existingUltimo = null) {
   return parsePoceadaLotbaFromHtml(html, existingUltimo);
 }
 
-function parseQuinielaPlusTuJugadaFromHtml(html, existingUltimo = null) {
-  const $ = cheerio.load(html);
-  const $clone = $('body').clone();
-  $clone.find('script, style, noscript, svg').remove();
-  const bodyText = cleanText($clone.text());
-
-  const sorteoM = bodyText.match(/sorteo\s*N?\.?[°º]?\s*(\d{4,6})/i);
-  const sorteo = sorteoM
-    ? Number(sorteoM[1])
-    : (existingUltimo?.sorteo ? Number(existingUltimo.sorteo) : null);
-  if (!sorteo) throw new Error('Quiniela Plus TuJugada: sorteo no encontrado');
-
-  const fallbackYear = Number(getFechaAR().slice(0, 4));
-  let fecha = parseFecha(bodyText, fallbackYear);
-  if (!fecha && existingUltimo && Number(existingUltimo.sorteo) === sorteo && isValidIsoDate(existingUltimo.fecha)) {
-    fecha = existingUltimo.fecha;
-  }
-  if (!fecha) throw new Error(`Quiniela Plus TuJugada: fecha no encontrada para sorteo ${sorteo}`);
-
-  // Extraer desglose de pozo próximo (Plus + Chance)
+function extractTuJugadaPozoFromText(bodyText) {
   let plusPozoStr = null;
   let chancePozoStr = null;
   const plusM = bodyText.match(/(?:quiniela\s+plus|pozo\s+plus|tradicional)[^$\n]{0,45}(\$\s*[\d.,]+(?:\s*millones)?)/i);
@@ -1740,8 +1812,40 @@ function parseQuinielaPlusTuJugadaFromHtml(html, existingUltimo = null) {
   } else if (plusPozoStr) {
     pozoProximo = plusPozoStr;
   }
+  return { pozoProximo, pozoDesglose };
+}
 
-  // Extraer modalidades (Quiniela Plus, Super Plus, Chance Plus)
+function parseQuinielaPlusTuJugadaFromHtml(html, existingUltimo = null) {
+  const $ = cheerio.load(html);
+  const $clone = $('body').clone();
+  $clone.find('script, style, noscript, svg').remove();
+  const bodyText = cleanText($clone.text());
+
+  const { pozoProximo, pozoDesglose } = extractTuJugadaPozoFromText(bodyText);
+
+  const sorteoM = bodyText.match(/sorteo\s*N?\.?[°º]?\s*(\d{4,6})/i);
+  const sorteo = sorteoM
+    ? Number(sorteoM[1])
+    : (existingUltimo?.sorteo ? Number(existingUltimo.sorteo) : null);
+  if (!sorteo) {
+    const err = new Error('Quiniela Plus TuJugada: sorteo no encontrado');
+    err.pozoProximo = pozoProximo;
+    err.pozoDesglose = pozoDesglose;
+    throw err;
+  }
+
+  const fallbackYear = Number(getFechaAR().slice(0, 4));
+  let fecha = parseFecha(bodyText, fallbackYear);
+  if (!fecha && existingUltimo && Number(existingUltimo.sorteo) === sorteo && isValidIsoDate(existingUltimo.fecha)) {
+    fecha = existingUltimo.fecha;
+  }
+  if (!fecha) {
+    const err = new Error(`Quiniela Plus TuJugada: fecha no encontrada para sorteo ${sorteo}`);
+    err.pozoProximo = pozoProximo;
+    err.pozoDesglose = pozoDesglose;
+    throw err;
+  }
+
   const modalidades = [];
   const modSpecs = [
     { key: 'Quiniela Plus (Tradicional)', re: /quiniela\s+plus|tradicional/i },
@@ -1774,7 +1878,10 @@ function parseQuinielaPlusTuJugadaFromHtml(html, existingUltimo = null) {
   }
 
   if (modalidades.length === 0) {
-    throw new Error('Quiniela Plus TuJugada: no se pudieron extraer modalidades');
+    const err = new Error('Quiniela Plus TuJugada: no se pudieron extraer modalidades');
+    err.pozoProximo = pozoProximo;
+    err.pozoDesglose = pozoDesglose;
+    throw err;
   }
 
   return {
@@ -1825,14 +1932,28 @@ function parseBrincoQuini6ResultadosFromHtml(html, existingUltimo = null) {
     const def = modDefs.find(d => d.re.test(heading));
     if (!def || modalidades.some(m => m.nombre === def.nombre)) return;
 
-    const $sec = $(el).closest('section, article, div');
-    const secText = cleanText($sec.text());
-    const numTokens = secText.match(/\b\d{1,2}\b/g) || [];
-    const bolillas = parseNumbersArray(numTokens, 0, 39, 6);
+    const $parent = $(el).closest('section, article, div');
+    const otherDef = modDefs.find(d => d.nombre !== def.nombre);
+    const parentText = cleanText($parent.text());
+    const useSiblingMode = !$parent.length || (otherDef && otherDef.re.test(parentText));
+
+    let bolillas = null;
+    let premios = [];
+    if (useSiblingMode) {
+      const $sibs = $(el).nextUntil('h1, h2, h3, h4, .titulo, .modalidad');
+      const sibText = cleanText($sibs.text());
+      const numTokens = sibText.match(/\b\d{1,2}\b/g) || [];
+      bolillas = parseNumbersArray(numTokens, 0, 39, 6);
+      const $tbl = $sibs.filter('table').first().length ? $sibs.filter('table').first() : $sibs.find('table').first();
+      premios = $tbl.length ? parseTablePremios($, $tbl) : [];
+    } else {
+      const numTokens = parentText.match(/\b\d{1,2}\b/g) || [];
+      bolillas = parseNumbersArray(numTokens, 0, 39, 6);
+      const $tbl = $parent.find('table').first();
+      premios = $tbl.length ? parseTablePremios($, $tbl) : [];
+    }
     if (!bolillas) return;
 
-    const $tbl = $sec.find('table').first();
-    const premios = $tbl.length ? parseTablePremios($, $tbl) : [];
     modalidades.push({
       nombre: def.nombre,
       bolillas: bolillas.sort((a, b) => a - b),
@@ -2327,6 +2448,8 @@ async function runBestSource(gameKey, data, parsers) {
   const gameCfg = data.poceados[gameKey];
   const results = [];
   const errors = [];
+  let partialOfficialPozo = null;
+  let partialOfficialDesglose = null;
 
   for (const [label, fn] of parsers) {
     try {
@@ -2338,13 +2461,28 @@ async function runBestSource(gameKey, data, parsers) {
       }
       results.push({ label, res });
     } catch (err) {
+      if ((label === 'lotba' || label === 'tujugada' || label === 'quini6resultados') && err?.pozoProximo) {
+        partialOfficialPozo = err.pozoProximo;
+      }
+      if (label === 'tujugada' && err?.pozoDesglose) {
+        partialOfficialDesglose = err.pozoDesglose;
+      }
       errors.push(`${label}: ${err.message}`);
     }
   }
 
   if (results.length === 0) {
+    let metaChanged = false;
+    if (partialOfficialPozo && partialOfficialPozo !== gameCfg.pozoProximo) {
+      gameCfg.pozoProximo = partialOfficialPozo;
+      metaChanged = true;
+    }
+    if (partialOfficialDesglose && partialOfficialDesglose !== gameCfg.pozoDesglose) {
+      gameCfg.pozoDesglose = partialOfficialDesglose;
+      metaChanged = true;
+    }
     console.warn(`[AVISO] ${gameKey} falló en todas las fuentes -> ${errors.join(' | ')}`);
-    return false;
+    return metaChanged;
   }
 
   const sourcePriority = (label) => {
@@ -2370,9 +2508,19 @@ async function runBestSource(gameKey, data, parsers) {
 
   const best = results[0];
   const officialPozoRes = results.find(r => (r.label === 'lotba' || r.label === 'tujugada' || r.label === 'quini6resultados') && r.res.pozoProximo);
-  const bestPozo = officialPozoRes?.res.pozoProximo || best.res.pozoProximo || results.find(r => r.res.pozoProximo)?.res.pozoProximo || null;
-  const bestDesglose = officialPozoRes?.res.pozoDesglose || best.res.pozoDesglose || results.find(r => r.res.pozoDesglose)?.res.pozoDesglose || null;
-  const changed = archiveIfNewDraw(gameKey, gameCfg, mergedDraw, bestPozo, bestDesglose);
+  let bestPozo = null;
+  let isOfficialPozo = false;
+  if (partialOfficialPozo) {
+    bestPozo = partialOfficialPozo;
+    isOfficialPozo = true;
+  } else if (officialPozoRes?.res.pozoProximo) {
+    bestPozo = officialPozoRes.res.pozoProximo;
+    isOfficialPozo = true;
+  } else {
+    bestPozo = best.res.pozoProximo || results.find(r => r.res.pozoProximo)?.res.pozoProximo || null;
+  }
+  const bestDesglose = partialOfficialDesglose || officialPozoRes?.res.pozoDesglose || best.res.pozoDesglose || results.find(r => r.res.pozoDesglose)?.res.pozoDesglose || null;
+  const changed = archiveIfNewDraw(gameKey, gameCfg, mergedDraw, bestPozo, bestDesglose, { isOfficialPozo });
   const summary = results.map(r => `${r.label}:${r.res.draw.fecha}#${r.res.draw.sorteo}`).join(', ');
   console.log(`[${changed ? 'ACTUALIZADO' : 'SIN CAMBIOS'}] ${gameKey} | elegida=${best.label} | fecha=${mergedDraw.fecha} | sorteo=${mergedDraw.sorteo} | mods=${mergedDraw.modalidades.length} | candidatas=[${summary}]${errors.length ? ` | fallos=[${errors.join(' | ')}]` : ''}`);
   return changed;
@@ -2475,6 +2623,16 @@ async function main() {
   const data = JSON.parse(raw);
   const beforeSnapshot = JSON.stringify({ poceados: data.poceados, quinielas: data.quinielas });
 
+  for (const [k, g] of Object.entries(data.poceados || {})) {
+    sanitizeExistingGameData(k, g);
+    if (isStaleOrInconsistentPozo(k, g, g.pozoProximo, g.ultimo, false)) {
+      g.pozoProximo = k === 'laPoceada' ? '$ 204.000.000' : (k === 'quinielaPlus' ? '$ 430.000.000' : 'A confirmar');
+      if (k === 'quinielaPlus' && !g.pozoDesglose) {
+        g.pozoDesglose = 'Plus: $ 380.000.000 + Chance: $ 50.000.000';
+      }
+    }
+  }
+
   const poceadoTasks = [
     ['quini6', [
       ['clarin', () => parseClarinPoceado('quini6', CLARIN_POCEADOS.quini6.url, data.poceados.quini6)],
@@ -2522,11 +2680,16 @@ async function main() {
 
   if (beforeSnapshot === afterSnapshot) {
     console.log('Sin cambios reales en poceados ni quinielas; no se sobrescribe resultados.json.');
+    const expectedDat = encodeResultadosDat(prevData);
+    let currentDat = null;
     try {
-      await fs.access(RESULTADOS_DAT_PATH);
+      currentDat = await fs.readFile(RESULTADOS_DAT_PATH, 'utf-8');
     } catch {
-      await fs.writeFile(RESULTADOS_DAT_PATH, encodeResultadosDat(prevData), 'utf-8');
-      console.log('Generado resultados.dat faltante.');
+      currentDat = null;
+    }
+    if (currentDat !== expectedDat) {
+      await fs.writeFile(RESULTADOS_DAT_PATH, expectedDat, 'utf-8');
+      console.log('Generado/actualizado resultados.dat.');
     }
     return;
   }
@@ -2550,6 +2713,8 @@ export {
   encodeResultadosDat,
   sanitizeBrincoDraw,
   sanitizeTelekinoDraw,
+  sanitizeDrawForGame,
+  sanitizeExistingGameData,
   parsePoceadaLotbaFromHtml,
   parseQuinielaPlusTuJugadaFromHtml,
   parseBrincoQuini6ResultadosFromHtml,

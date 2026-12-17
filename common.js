@@ -329,6 +329,89 @@ function compareResultadosFreshnessDesc(a, b) {
   return kb.ts - ka.ts;
 }
 
+function sanitizeClientDraw(gameKey, draw) {
+  if (!draw || !Array.isArray(draw.modalidades)) return draw;
+  let cuponesGanadores = Array.isArray(draw.cuponesGanadores) ? [...draw.cuponesGanadores] : [];
+  const modalidades = draw.modalidades.map((mod) => {
+    const mName = String(mod?.nombre || '');
+    const seen = new Set();
+    let premios = (Array.isArray(mod?.premios) ? mod.premios : []).filter((p) => {
+      if (!p || typeof p !== 'object') return false;
+      const k = String(p.aciertos || '').trim().toLowerCase();
+      if (k && seen.has(k)) return false;
+      if (seen.size > 0 && /a confirmar/i.test(String(p.ganadores ?? '')) && /a confirmar/i.test(String(p.premioIndividual ?? ''))) return false;
+      if (k) seen.add(k);
+      return true;
+    });
+
+    if (gameKey === 'brinco' && /tradicional/i.test(mName)) {
+      const reg = [];
+      const est = [];
+      for (const p of premios) {
+        if (/cupones\s*ganadores|sueldos?\s*1\s*a[ñn]o|est[íi]mulo/i.test(String(p.aciertos || ''))) {
+          est.push({ ...p, aciertos: 'Estímulo Agenciero' });
+        } else {
+          reg.push(p);
+        }
+      }
+      premios = [...reg, ...est];
+    } else if (gameKey === 'brinco' && /junior/i.test(mName)) {
+      premios = premios.map((p) => {
+        const hasPozo = p.pozo && !/^(vacante|a confirmar|-|—)$/i.test(String(p.pozo).trim());
+        const isVac = p.ganadores === 0 || /^vac/i.test(String(p.ganadores ?? '').trim());
+        if (isVac && hasPozo) {
+          return {
+            ...p,
+            ganadores: 'A confirmar',
+            premioIndividual: p.premioIndividual && !/^vac/i.test(String(p.premioIndividual).trim()) ? p.premioIndividual : 'A confirmar'
+          };
+        }
+        return p;
+      });
+    } else if (gameKey === 'telekino' && /rekino/i.test(mName)) {
+      const main = premios[0] ? { ...premios[0] } : null;
+      if (main && /^15\s+aciertos$/i.test(String(main.aciertos || '').trim())) {
+        main.aciertos = '14 aciertos';
+      }
+      if (cuponesGanadores.length === 0 && premios.length > 1) {
+        const cands = [];
+        for (let i = 1; i < premios.length && cands.length < 5; i++) {
+          const r = premios[i];
+          const n = Number(String(r?.ganadores ?? '').replace(/\./g, '').trim());
+          if (Number.isInteger(n) && n >= 10000 && r?.pozo && !/a confirmar|vacante/i.test(String(r.pozo))) {
+            cands.push({
+              carton: String(n).padStart(6, '0'),
+              premio: r.premioIndividual && !/a confirmar|vacante/i.test(String(r.premioIndividual)) ? r.premioIndividual : r.pozo
+            });
+          }
+        }
+        if (cands.length === 5) cuponesGanadores = cands;
+      }
+      premios = main ? [main] : [];
+    }
+
+    return { ...mod, premios };
+  });
+
+  return {
+    ...draw,
+    ...(cuponesGanadores.length > 0 ? { cuponesGanadores } : {}),
+    modalidades
+  };
+}
+
+function sanitizeResultadosClient(data) {
+  if (!data?.poceados) return data;
+  for (const [k, g] of Object.entries(data.poceados)) {
+    if (!g || typeof g !== 'object') continue;
+    if (g.ultimo) g.ultimo = sanitizeClientDraw(k, g.ultimo);
+    if (Array.isArray(g.historico)) {
+      g.historico = g.historico.map(h => sanitizeClientDraw(k, h));
+    }
+  }
+  return data;
+}
+
 let _cacheResultados = null;
 let _inflightResultados = null;
 
@@ -343,7 +426,7 @@ export async function fetchResultados({ force = false, includeApi = true } = {})
       fetchDatWithTimeout(`${JSDELIVR_DAT_URL}?t=${ts}`, { cache: 'no-store' }, 7500)
     ];
 
-    if (includeApi && Date.now() >= _githubApiBlockedUntil) {
+    if (force && includeApi && Date.now() >= _githubApiBlockedUntil) {
       datSources.unshift(
         fetchDatWithTimeout(
           API_DAT_URL,
@@ -360,9 +443,38 @@ export async function fetchResultados({ force = false, includeApi = true } = {})
 
     if (datValid.length > 0) {
       datValid.sort(compareResultadosFreshnessDesc);
-      _cacheResultados = datValid[0];
+      _cacheResultados = sanitizeResultadosClient(datValid[0]);
       updateJackpotTicker(_cacheResultados);
       return _cacheResultados;
+    }
+
+    if (!force && includeApi && Date.now() >= _githubApiBlockedUntil) {
+      try {
+        const apiDat = await fetchDatWithTimeout(
+          API_DAT_URL,
+          { cache: 'no-store', headers: { Accept: 'application/vnd.github.raw+json' } },
+          7500
+        );
+        _cacheResultados = sanitizeResultadosClient(apiDat);
+        updateJackpotTicker(_cacheResultados);
+        return _cacheResultados;
+      } catch (_) {
+        // Continuar a copia local / fallback
+      }
+    }
+
+    // Fallback: Copia estática local .dat antes que resultados.json remoto
+    try {
+      const localDat = await fetchDatWithTimeout(
+        `/resultados.dat?t=${Date.now()}`,
+        { cache: 'no-store' },
+        5000
+      );
+      _cacheResultados = sanitizeResultadosClient(localDat);
+      updateJackpotTicker(_cacheResultados);
+      return _cacheResultados;
+    } catch (_) {
+      // Continuar a fallback remoto JSON
     }
 
     // Fallback remoto: resultados.json en rama datos
@@ -388,23 +500,9 @@ export async function fetchResultados({ force = false, includeApi = true } = {})
 
     if (valid.length > 0) {
       valid.sort(compareResultadosFreshnessDesc);
-      _cacheResultados = valid[0];
+      _cacheResultados = sanitizeResultadosClient(valid[0]);
       updateJackpotTicker(_cacheResultados);
       return _cacheResultados;
-    }
-
-    // Fallback: Copia estática local (prioriza .dat y luego .json)
-    try {
-      const localDat = await fetchDatWithTimeout(
-        `/resultados.dat?t=${Date.now()}`,
-        { cache: 'no-store' },
-        6000
-      );
-      if (!_cacheResultados) _cacheResultados = localDat;
-      updateJackpotTicker(_cacheResultados);
-      return _cacheResultados;
-    } catch (_) {
-      // Continuar a resultados.json local
     }
 
     try {
@@ -413,7 +511,7 @@ export async function fetchResultados({ force = false, includeApi = true } = {})
         { cache: 'no-store' },
         6000
       );
-      if (!_cacheResultados) _cacheResultados = localData;
+      if (!_cacheResultados) _cacheResultados = sanitizeResultadosClient(localData);
       updateJackpotTicker(_cacheResultados);
       return _cacheResultados;
     } catch (err) {
