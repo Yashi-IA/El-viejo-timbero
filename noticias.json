@@ -1,5 +1,5 @@
 {
-  "actualizadoEl": "2026-12-17T23:29:53-03:00",
+  "actualizadoEl": "2026-12-18T06:51:34-03:00",
   "fuentesConsultadas": 4,
   "destacadoEspecial": {
     "etiqueta": "Sorteo Especial Destacado",
@@ -20,17 +20,6 @@
       "fuente": "Clarin.com",
       "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNbkcwVVdBUDNjUnozRmhWYnRPejB0d0JuSkdiSmVaVWNZd1lfQlpXdFk1OHkxeTF5eXgyMWxJOHJCOVQzdGQzNDhqNkxkQnM1T1pDUjdYakJQQVRWR21RU29aMWkwU1FnZjR2RGoxU1ItOGVxb1l4YmNtMC1Sb0pkZVNRQ3F1MXZnTXhHRExwUjlwRllDOFdxdUdoVUN5ZWVqeS1seWtHWGE4UzNQQ2xyeWUtd2xnS3A1V1pVMjlXb21tS1MxZDRIR09oTdIB0AFBVV95cUxOZllFZGNMaFZFUThDSEp2d0FnTTEyUUNxMmlhZlJiZ0V4S3FoTUI5WXdmNkxCMmdFNTllOGJHQmtaU2xHWWNKcDltdV90ekNWeF9WTWQyWWl3anBkZF9CcUswRExSYWFrQktzeWhQLVhjWC1JRUhmekx2dU9nSVhsUlhCbllOc2xwc19PT3VsR0hTYVN6ME9Kd2FYRjE4M2F1anpoVkxGWGRuemRpQkYyTzVVcjlESFRsN0JKcXlIQTRqZmdKU0NSQTFjNHVoS1lE?oc=5",
       "fecha": "2026-12-17T21:44:14.000Z"
-    },
-    {
-      "id": "n-bm8gYXB1ZXN0ZX",
-      "titulo": "¡No apuestes sin antes ver el Cronicazo! Llegaron los números nuevos para la Quiniela",
-      "resumen": "Novedad oficial publicada por Crónica sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "quinielas",
-      "etiqueta": "Actualidad",
-      "destacada": false,
-      "fuente": "Crónica",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQWnM1ZE1rU2tuRmVpQVc1NFRGbVFQQnNOZVp1b0N3ZDBWdkhOSjItUUM4V3V2djRadXAtTU1xOUU3N1BVNUFMdk0zSV9sQmM0WWxUczFXRF85Q3R5czh2RTJPN3dnWGw2ZTFvM2NnOUV1U1dTZm4zd0U0U2o4WXdLb3VsYXJXbkVaaTAtdEQtZWpSeDl4bTRncUNjRU1HQ001SEs2LUg3OElfQUE0QUptOXI3Ri1OakxIYmtzdzY5MWtpcVZLemc?oc=5",
-      "fecha": "2026-12-17T19:24:00.000Z"
     },
     {
       "id": "n-c2luIGdhbmFkb3",
@@ -95,8 +84,19 @@
       "etiqueta": "Ganadores",
       "destacada": false,
       "fuente": "DameNoticias",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPYlIwYzZwRHhveUtZMDVPR0xib3FVWklnMEtUMi1jR1RaZ29DWHlNMUJEbFVSU0M5SXd5WEhlamVxaXNxZEI1a05ENVJXTG9tRWNUVGR0dnpwRW5iMXJpNy1ScUg5NXZZeGpUV25tTHdZVmFNbGtHRVFTaThIampJdkpESUdudzJGX0RvVWZhcl93eFNOVDM2LWdvM18zQlk?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQd0lOVDdXRTU2d3BhQXIxc0hDNkYyckhOYUw5ODNJOWV5Q0FXakZHMjRqbUJuLWdOaGpNMWpGT1dkSFo3eHRiZUJNMVR1eGEwNHhDcFpWRC1oV2VfTnBUQ0lUeWdMeEtEWUlJUnZ3QzhjeXlhMWcwU0FJbG5OR0Q4RVpRWmp3Y1JTWDQzSVB1OGJtTGowSWhtU2swNzVmbHFtbmJCRQ?oc=5",
       "fecha": "2026-12-17T13:31:30.000Z"
+    },
+    {
+      "id": "n-dW4gc2FuanVhbm",
+      "titulo": "Un sanjuanino ganó más de $30 millones en el Quini 6: dónde se vendió la boleta",
+      "resumen": "Novedad oficial publicada por Diario 13 San Juan sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "quini6",
+      "etiqueta": "Ganadores",
+      "destacada": false,
+      "fuente": "Diario 13 San Juan",
+      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPYTIycjBtRnZMYWp4SXZUZDl6NmVnZmYxb05ZZ0xacHR6OG9JaXduVmROVm5iYzBQOFFyamFKMFRBUWZ2MEItQ002emY1bW5pTUZVZWdIZ3gzVjFIcGNOX1lMVnVwN0gwLUxkRFUyTk1zQ24wUExlWmd6T3loSFlkNWZhRUp2dUhmdUhKLUI2TWRoanlEYjZSSEMzMHVtX1NWRnhxSEVIY2NYRFRvUGZJbkYzY0dfdE9SM3V5NlBjenYxTFpsVW9QcVdSME5mVEJFdlJMM056cjYyWi1hWEHSAewBQVVfeXFMTXlUVlpqZDJNb25LVWRKWHlrT3E1N2FMVVdzMnZyTFRyMmhmcU11YUlkYVZYS1FBZVoxc3hyMmhyWXozRU1zTEtfWmVNNUF1Rkl3YnVCWUhCbXBjU1B0aV9mUDdaS2JhZEQzeGg0Nm5hMkphamNBSDNpUEloeUNVQWZNbWtub2FudlBXOE9sRXgzZzh0cWUyQ1hCbjRPQUZBMkhLNHVlcmNaTGYzOEhid2hTRGJnYkw0dDlHZ2k1a2ctX3pYcTRseV9sUmF6enlqYjgtWk9BTHZReFNXZkN0NmVYRUxhNzhPZGdyR2I?oc=5",
+      "fecha": "2026-12-17T13:25:32.000Z"
     },
     {
       "id": "n-bGEgc3VlcnRlIG",
@@ -198,28 +198,6 @@
       "fecha": "2026-12-17T10:00:00.000Z"
     },
     {
-      "id": "n-bG90byBwbHVzIG",
-      "titulo": "Loto Plus HOY: números ganadores del sorteo 3.944 del miércoles 16 de diciembre de 2026",
-      "resumen": "Novedad oficial publicada por www.examedia.com.ar sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "lotoPlus",
-      "etiqueta": "Ganadores",
-      "destacada": false,
-      "fuente": "www.examedia.com.ar",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE92cHEzc3E1RDFxU3A4RmtWTlJiaTNmR3p6WVJ0S0JqUXc1REF1elpsWEdITm9WVDBkdWNaems4TkJJUzBJWmY0VkJBQVBHV1JzSkF6U2FIalhOMF8za3c?oc=5",
-      "fecha": "2026-12-17T04:58:00.000Z"
-    },
-    {
-      "id": "n-dG9kbyB2YWNhbn",
-      "titulo": "Todo vacante en el Quini 6 en la previa del megasorteo de Navidad",
-      "resumen": "Novedad oficial publicada por La Capital sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "especiales",
-      "etiqueta": "Sorteo Especial",
-      "destacada": true,
-      "fuente": "La Capital",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNWFVnejR6eXNPZWFyLUotWUZpN0Nac2xSeUFWSk9MQkpVa2I5aUg1WURQY2VPVUdEdUROUXJWNVBqQmhMUExfVHJKdEEzMlZPOW9lRHF2VjVqcXJUZjJlWU0xWkExdVg5cGFvdkhlWHhnREdqSDJSV1VRQ3FsQ05SZlNfNjdwUUNRNk5WQzVMcjhJS1pLdWJjbmxxQnk0N3ZjWUN0M2NUVk1QNGlKalRlNWk1S2RiSGJrcUFvZw?oc=5",
-      "fecha": "2026-12-17T00:50:00.000Z"
-    },
-    {
       "id": "n-cXVpbmkgNiBsb3",
       "titulo": "Quini 6: los números ganadores del sorteo 3.435 de este miércoles 16 de diciembre diciembre 2026",
       "resumen": "Novedad oficial publicada por Canal Showsport sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
@@ -229,6 +207,17 @@
       "fuente": "Canal Showsport",
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxONjB5NElSb2ZoQkdTRnhYLTFtb2p0Y3ZYYnNXUGttRG11OTFjMDhRRjdWbFR6ekFpMlI2ZmNEVnBHVU1lVV9VRG13STZ4OEYtZl85UmVjYVc5UUExMUUtbl9Qamxrci1vN3FGZUM3clpxTG9IekZ5ZURoVXRjc1R5MXYzeU1BNzNyQmo3aG1Od3BrLW52VGVleTcwTlU5RGFBWThiLU50dW5FdV91V2tMVQ?oc=5",
       "fecha": "2026-12-17T00:24:40.000Z"
+    },
+    {
+      "id": "n-cXVpbmllbGEgbm",
+      "titulo": "Quiniela Nacional: resultado del sorteo de la Vespertina de hoy, miércoles 16 de diciembre",
+      "resumen": "Novedad oficial publicada por Clarin.com sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "quinielas",
+      "etiqueta": "Actualidad",
+      "destacada": false,
+      "fuente": "Clarin.com",
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNdUR2THhENFZwR1hTR1FaSHRrYnNFOFozNHIta1Y3NXk5NU1iVlQwWVVIdzMzM0phWGlzeElicXR4b1VzRl94OWRYaDZaMDExalJnWGdZXzlfZGJ5UUxyQmFycFNRaTBQcUc0NkFSbFBpZmRoOWwyLXJXbVRoakNHSTJ5amVocWNWemszYWJMS256YUQwMU5KUFJqRXU4dDJvdk9od1ZibGR1ZFdXTWJhdi1vV0p0dmpOSDcwSWtCc1Z3RXFfVDdVUERYQkY3eDTSAdQBQVVfeXFMUHJDQ0s5OXhlbHhlNkE5RV9sY0JwZXR6TmZtbVRvX2NSc05GZHRxZHpNVVBSWnVJR3B6VjlaT1Z6dWRzX0RuYXFlZ1lhMVNWQ1B4ak9WbVZxdV9lM05ycVVDQWJ0OUhvQmhINTJfc1BTMmdkODYzbnBIejFqcFZHSGZrQTF4dWsyMVBnN3ozREJLajJ2VXRYVmxUUVJ0MEZtNGV5ZmExeHczSHJSQlJ0d3hWSlY3T1RvbnE4SF9sbUNZMUUtLVJiMGF6aHhBYjZZT25JLXY?oc=5",
+      "fecha": "2026-12-16T21:55:28.000Z"
     },
     {
       "id": "n-ZWwgZ29yZG8gZG",
@@ -265,14 +254,25 @@
     },
     {
       "id": "n-cXVpbmllbGEgbm",
-      "titulo": "Quiniela Nacional: resultado del sorteo de la Vespertina de hoy, miércoles 16 de diciembre",
-      "resumen": "Novedad oficial publicada por Clarin.com sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "titulo": "Quiniela Nacional: conocé todos los números ganadores del 16 de diciembre",
+      "resumen": "Novedad oficial publicada por A24.com sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
       "categoria": "quinielas",
-      "etiqueta": "Actualidad",
+      "etiqueta": "Ganadores",
       "destacada": false,
-      "fuente": "Clarin.com",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNdUR2THhENFZwR1hTR1FaSHRrYnNFOFozNHIta1Y3NXk5NU1iVlQwWVVIdzMzM0phWGlzeElicXR4b1VzRl94OWRYaDZaMDExalJnWGdZXzlfZGJ5UUxyQmFycFNRaTBQcUc0NkFSbFBpZmRoOWwyLXJXbVRoakNHSTJ5amVocWNWemszYWJMS256YUQwMU5KUFJqRXU4dDJvdk9od1ZibGR1ZFdXTWJhdi1vV0p0dmpOSDcwSWtCc1Z3RXFfVDdVUERYQkY3eDTSAdQBQVVfeXFMUHJDQ0s5OXhlbHhlNkE5RV9sY0JwZXR6TmZtbVRvX2NSc05GZHRxZHpNVVBSWnVJR3B6VjlaT1Z6dWRzX0RuYXFlZ1lhMVNWQ1B4ak9WbVZxdV9lM05ycVVDQWJ0OUhvQmhINTJfc1BTMmdkODYzbnBIejFqcFZHSGZrQTF4dWsyMVBnN3ozREJLajJ2VXRYVmxUUVJ0MEZtNGV5ZmExeHczSHJSQlJ0d3hWSlY3T1RvbnE4SF9sbUNZMUUtLVJiMGF6aHhBYjZZT25JLXY?oc=5",
-      "fecha": "2026-12-16T17:30:00.000Z"
+      "fuente": "A24.com",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQMzBSbFVVeUlLcWdsMVoyY3VVQ3BQUUpSMjQwTnFKWXdXNUVwblBhMVcyQmJlZFZIZzFEb2dtRUMyOTJfczZqNTFjYzZiVXU4MEVPOXlPZjkyOW5lcVRDZmpMMDE1a3ZXN0xxWlRMTnZHZmRWZUJSUl9ZQURFa0Y4Q3dYM0tSd29LaG1aTkRHVnkzU3lvZEEzbFFTeUFvSXJIU2xwN21IbE3SAa4BQVVfeXFMTVJkWlZDWmU3aTY1YVhtUE1LanNPYmhSQkhVYzdTa0RQWHRCaTFyc0N3YjVrZ1Zqd1BDNnFMMWFWRkVKWWpJUXEtQjgxb2tSa055cUZURWtySG9oejFCVGtKX3hJa2NMTHctUFV5clZhTEVvdGcxNjZJX2Y2Q1J0VzNLd0p2NHpMbldjSGVOQ2hWWEwwRmppN0VXZGRWUWRhVm9nSVVUWVNldUtSRXN3?oc=5",
+      "fecha": "2026-12-16T14:41:57.000Z"
+    },
+    {
+      "id": "n-bGxlZ2EgZWwgZ3",
+      "titulo": "Llega el gran premio de Navidad: el Quini 6 sorteará USD 3 millones libre de impuestos y habrá ganadores antes del 24 de diciembre",
+      "resumen": "Novedad oficial publicada por El Cronista sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "especiales",
+      "etiqueta": "Sorteo Especial",
+      "destacada": true,
+      "fuente": "El Cronista",
+      "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPV01kaWpzRnZQQmE3NGZNVS1CQmVNRzlZeVY3X192VnpHeUoycWdTN2E0dTJxNG5EclRsUk5MQnZjTEVzT21GV3ZFSmpGbTBwaGZHNld2dTRONm5vUmE1VFNudDRSbndVUUw1b0hNU2llaFpjbjJadGVmNXJDSUNIdmJ1QUp4VVQyeW9wMzlKMFBkV3dSQ19tUnZvMzFHcmVBb0VkWU5hNE9iT2Zvdi1ZaER0aFNaemZxVGExOU1JdnlRd0V5bkk2MnNtcGtmYmNPNUdjTTVtdnpIeW43dHo5LWlNYkxzN0xQMkRZRFhBWEhWV0ZaazNRZUlONExDWEN2bVHSAZwCQVVfeXFMTThYUGdkbnQ2Ym9Nb2szcVRmSFlWbldhVGdLSXE0REtjM2xGN2d6bTd0MXZTbW53dnhFWGZKRUVzeXZpTUxpbjR5WnZadmcyQl9pa2FlRjJrSUVOd2hVeG1naEJGWG9WempYYkhuYUxkVDZrdHN0UEsxU05tdXJzR3NwWXotWTE3aDR6dC1FalVSaTU0MmhubU53cm9SRVNaeE9xRWVqcHlTaVdGR1NESnFrU2JFaTA2MGpvR2UxRmVvMWh4TURQcW41U3l2VzRSOERvZkJ5ZjE2YzNKODY0UUw2bjZsSUF5U2ZULTR3VEtJSmpKS2tTeGJldDljRnBDMGVYQ1haVnVyVm5KUllqeTR3c1hNX0JQNkFFUTk?oc=5",
+      "fecha": "2026-12-16T12:21:08.000Z"
     }
   ]
 }
