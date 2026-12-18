@@ -1,5 +1,5 @@
 {
-  "actualizadoEl": "2026-12-17T22:36:07-03:00",
+  "actualizadoEl": "2026-12-18T02:18:31-03:00",
   "poceados": {
     "quini6": {
       "nombre": "Quini 6",
@@ -2633,19 +2633,19 @@
               {
                 "aciertos": "8 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 191.610.996,00",
+                "pozo": "$ 191.610.996",
                 "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "7 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 8.988.732,00",
+                "pozo": "$ 8.988.732",
                 "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "6 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 1.355.319,00",
+                "pozo": "$ 1.355.319",
                 "premioIndividual": "Vacante"
               }
             ]
@@ -3257,7 +3257,7 @@
             ],
             "premios": [
               {
-                "aciertos": "8 aciertos",
+                "aciertos": "7 aciertos",
                 "ganadores": 3,
                 "pozo": "$ 4.167.510,00",
                 "premioIndividual": "$ 4.167.510,00"
@@ -6169,6 +6169,7 @@
             "nombre": "Nocturna",
             "hora": "21:00",
             "sorteo": 0,
+            "letras": "H-N-S-X",
             "extracto": [
               "1395",
               "1940",
@@ -10564,6 +10565,33 @@
               "4749",
               "4074",
               "1079"
+            ]
+          },
+          "turista": {
+            "nombre": "Turista",
+            "hora": "22:15",
+            "sorteo": 0,
+            "extracto": [
+              "3331",
+              "2948",
+              "4969",
+              "7384",
+              "0247",
+              "3694",
+              "7374",
+              "0960",
+              "0687",
+              "0910",
+              "1032",
+              "6493",
+              "4460",
+              "8992",
+              "7006",
+              "1288",
+              "2655",
+              "0639",
+              "8040",
+              "8108"
             ]
           }
         }
