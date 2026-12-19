@@ -1,5 +1,5 @@
 {
-  "actualizadoEl": "2026-12-19T12:36:31-03:00",
+  "actualizadoEl": "2026-12-19T14:35:11-03:00",
   "poceados": {
     "quini6": {
       "nombre": "Quini 6",
@@ -6085,6 +6085,7 @@
             "nombre": "La Primera",
             "hora": "12:00",
             "sorteo": 0,
+            "letras": "O-N-Q-X",
             "extracto": [
               "9267",
               "1917",
