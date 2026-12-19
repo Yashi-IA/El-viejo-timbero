@@ -1,15 +1,59 @@
 {
-  "actualizadoEl": "2026-12-19T06:26:46-03:00",
+  "actualizadoEl": "2026-12-19T12:57:18-03:00",
   "fuentesConsultadas": 4,
   "destacadoEspecial": {
     "etiqueta": "Sorteo Especial Destacado",
-    "titulo": "Cuándo se sortea el Quini 6 de Navidad 2026: pozo de $16.400 millones, horario y canales en vivo",
-    "descripcion": "Novedad oficial publicada por Rafaela Noticias sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOd3dSbElwSWNDbUU3djJNTTYtUDlmQzBQVWk0cU5SRmQxVnB5SFJyRTk1MTVUYkd5YmgzeUtQTHlacFNQZThEZHpsY0Eyd204d2toX1U2VTFJeTUyZGpLbTRZZFpqTjhab0MzZlItVzBjSktNWEEwcDM4ejFybkZndFluRU43b0VzSTdBUkxmLXNtMS1QamR4dUwyU3pkcTY5RUdGbDlwV2FaTGVWM3J0Z1VmY040Q1lKUUpsVWliVUwxck82UGhodXFsYmnSAcwBQVVfeXFMTnd3UmxJcEljQ21FN3YyTU02LVA5ZkMwUFVpNHFOUkZkMVZweUhSckU5NTE1VGJHeWJoM3lLUEx5WnBTUGU4RGR6bGNBMndtOHdraF9VNlUxSXk1MmRqS200WWRaak44Wm9DM2ZSLVcwY0pLTVhBMHAzOHoxcm5GZ3RZbkVON29Fc0k3QVJMZi1zbTEtUGpkeHVMMlN6ZHE2OUVHRmw5cFdhWkxlVjNydGdVZmNONENZSlFKbFVpYlVMMXJPNlBoaHVxbGJp?oc=5",
-    "fuente": "Rafaela Noticias",
+    "titulo": "Quini 6: sorteo especial de Navidad con un premio extraordinario de 3 millones de dólares",
+    "descripcion": "Novedad oficial publicada por Power Max sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQMkV1a0dMajJER2RRcmt3ZmtVQWkzSUYyZ29MMU9NNjFwbVh3bTNzZEpCNUZrVlhOVTdhT182Y21kMzlpcDdGT2RBSUEzcmFaQjVicml2OGJwMHM0ejlJMnQ1NmowUXlYVzF2VXRzVHRVRzNYSVNnMnI1dWJxRG05OGJqOTdVdnNFOXJVVXIzQmNEUTZqRUZnVUtjUXJkMUVFenROYjdTejZabWlZTlJLN2Rxb3Q1UQ?oc=5",
+    "fuente": "Power Max",
     "juegoRelacionado": "quini6"
   },
   "articulos": [
+    {
+      "id": "n-cXVpbmkgNiBzb3",
+      "titulo": "Quini 6: sorteo especial de Navidad con un premio extraordinario de 3 millones de dólares",
+      "resumen": "Novedad oficial publicada por Power Max sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "especiales",
+      "etiqueta": "Sorteo Especial",
+      "destacada": true,
+      "fuente": "Power Max",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQMkV1a0dMajJER2RRcmt3ZmtVQWkzSUYyZ29MMU9NNjFwbVh3bTNzZEpCNUZrVlhOVTdhT182Y21kMzlpcDdGT2RBSUEzcmFaQjVicml2OGJwMHM0ejlJMnQ1NmowUXlYVzF2VXRzVHRVRzNYSVNnMnI1dWJxRG05OGJqOTdVdnNFOXJVVXIzQmNEUTZqRUZnVUtjUXJkMUVFenROYjdTejZabWlZTlJLN2Rxb3Q1UQ?oc=5",
+      "fecha": "2026-12-19T14:08:59.000Z"
+    },
+    {
+      "id": "n-ZWwgZGVjaW1vIH",
+      "titulo": "El décimo que llevó una sustituta y dejó el Gordo de Navidad en un juzgado de Fuerteventura",
+      "resumen": "Novedad oficial publicada por La Provincia sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "especiales",
+      "etiqueta": "Sorteo Especial",
+      "destacada": true,
+      "fuente": "La Provincia",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPc0R6VnJ0YzJfM2FGNnRyeTcwZlFWVDQ3eDhDT3NGRHA0Zmk4bk9rU0UzcDUzakpYcVFsSDVGNUxzRjA2Rm1sUVUxYkd6V2tnU1paTXNuYUZ1US04VkZTeTdfX1BpM0txSmVid2doOTB0b3ZSOC15QjhtUGtlMV9jSHZlTzNTbElVR1Z5TWdyR0lXR01ZNXBkZTFpWWktOUtmTFHSAacBQVVfeXFMTVBaQ29ZVnpVc3UxRVNGbjZweUVKQ2t5RG9rcXlpeE1LazdaX3NtdjRaUEhMVGRQeDB6aEdnZXN4c05LbXRtMVhiQ01LSkJ2SzZ2NU5wLV92WkJLZWc0dTNrUVBMbnhNcDc5OHhFbmNUeWo3ZkRjWTBnRktMMTlRNXhVQTRYUFRCRWZRWmJJWlFpMG44Z0dRRUktelNJYlBydjBmUnlKVUk?oc=5",
+      "fecha": "2026-12-19T13:00:16.000Z"
+    },
+    {
+      "id": "n-cXVpbmkgNiBkZS",
+      "titulo": "Quini 6 de Navidad: cómo será el sorteo de 3 millones de dólares con Soledad Pastorutti",
+      "resumen": "Novedad oficial publicada por Aire de Santa Fe sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "especiales",
+      "etiqueta": "Sorteo Especial",
+      "destacada": true,
+      "fuente": "Aire de Santa Fe",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOUjU3ZU1zMGsyRUxBSktfTEljdnpoT0NLcjVxMVg0ZkxsamRJMTgzVDl4NXB0c2xMak53cElYenFObGpSYzQ2UmozN2tNTkh4UnBwS21vZ0hrd2llU0xqdF9DQmFQSkpkcUhrbjIzTy1ZTkN2M1ROcFQ5X0o0V1ZzcDRpS21sWTNhQUJjbEZuQVJNMEpDak1CUWVUY0JWUTZiQ3JKd3lMazdCeXVYcXF6djlVNW9hTzk4NzZVREUydExpMDA?oc=5",
+      "fecha": "2026-12-19T12:15:00.000Z"
+    },
+    {
+      "id": "n-cXVpbmllbGEgbm",
+      "titulo": "Quiniela Nacional: resultados en VIVO de hoy, sábado 19 de diciembre de 2026",
+      "resumen": "Novedad oficial publicada por Radio Mitre sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "quinielas",
+      "etiqueta": "Actualidad",
+      "destacada": false,
+      "fuente": "Radio Mitre",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPSWw3LXJnT2JYUFlSd1puempfR1BXUlh2aU9KZG9NT09paEMxV0pzSlBBS0MzaUFiek1BVWdRam4wQVZ0WXpqT2FQbTRJV3BKUHlwVWROR1VTNWNULUZnV01LSmx5bzVNbHJPakFRb2RjNUZ5Z0JLSHlCQzRWQkoxNVVfb19wLWRTT1ZscnFaalQxQzRhbUVoNzdoazJJWVk1ejhuS2ZIdExpNkJRcTFoaFhMSzI?oc=5",
+      "fecha": "2026-12-19T11:00:09.000Z"
+    },
     {
       "id": "n-cXVpbmllbGEgbm",
       "titulo": "Quiniela Nacional: resultado del sorteo de la Vespertina de hoy, viernes 18 de diciembre",
@@ -55,6 +99,17 @@
       "fecha": "2026-12-18T12:00:01.000Z"
     },
     {
+      "id": "n-cXVpbmkgNiBkZS",
+      "titulo": "Quini 6 de Navidad: el sorteo que sale “sí o sí” y reparte 3 millones de dólares libres de impuestos",
+      "resumen": "Novedad oficial publicada por La Nación sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "especiales",
+      "etiqueta": "Sorteo Especial",
+      "destacada": true,
+      "fuente": "La Nación",
+      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQb3FhckxEQmdBZGl0ZzVHc2ZMSEdHTU9SSkdab0NzYlAtTFh0RGxVZmVuX2M3N1dydWFDRWNpbTZzY2FvZ19zX0FSRG04OVJXaVFTUnhZUWRLc1Y2OEd2Qm9MVTdXTWxmQ09FQmFCNXoweG9PeDBPS04ybnJ5Ukx5el85Zk4wZ3AtaXBaLWJ3VzFfX0ZWczk4TmZRNVJUX0xOdjY2U0RGWGVoWGZhRUVfRF9Kb0JkQXBJcE93Zk4wb2FDWGNyNkw5MGx6cW1BWFBFalQ3d1dOWkJ0NUZPR1BKSQ?oc=5",
+      "fecha": "2026-12-18T11:49:00.000Z"
+    },
+    {
       "id": "n-ZXN0ZSBkb21pbm",
       "titulo": "Este domingo el Brinco sorteará un pozo de $1.000 millones estimados",
       "resumen": "Novedad oficial publicada por Loteria de Santa Fe sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
@@ -75,6 +130,17 @@
       "fuente": "Eldía",
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxON0Fob2xGaUExQWxWRlRzSmRSbWlrYTlyLVY1eHVPSEpwb3hBc2hzc1pFZkFUM244SENZenpFbVhJWDNzY0tvM25feV9iVWJIS1RVUGhzRW9jTS1GZ0Y1OFh4YUw4YzFMREwyVFdFblNSTkJTQ0hHZmJQSVRKT1BqLXdPb1hRN2NveXBzRzFka1NOTTh1dFHSAZsBQVVfeXFMTk1tQ2h2cG43bUNCSmExcGJFbDY4UzA5QWlJUU5kek01TUs4TzN4cVhtcjUyNXhnRS1SeU9aRVVsZVNmQ19RTm5GNG5UajR4aGozUDJWZEFPS0NELXVTOE5aMVpRSTh5MUoySW1TeFNQbkdoVElZWFVQT19XZDE1YWxzdl9xOHF4dHNQRThJZHJqTklTU3VTSUZET3c?oc=5",
       "fecha": "2026-12-18T11:00:00.000Z"
+    },
+    {
+      "id": "n-Y3VhbmRvIGVzIG",
+      "titulo": "Cuándo es el sorteo del Quini 6 de Navidad que sale sí o sí y reparte 3 millones de dólares libres de impuestos",
+      "resumen": "Novedad oficial publicada por La Nación sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "especiales",
+      "etiqueta": "Sorteo Especial",
+      "destacada": true,
+      "fuente": "La Nación",
+      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOWkZ0WlFFTk5Cd0dBM3ZwQVRGaFJXMk5IbFlvWmg2M2VhaWh4Slo2ZEk1VnMyeVVMaVcyQURRa282ZHdYLXpkemh4bzh1Nkx3U2xYQlNFMUo3QXdjM0l4YTZNZ3JTVmpodmhKaE80c3hqNnYtRmxobHcyQUpPcnkyR2YtM1pfSWduaVEySjI2UmkwejVhREh4OUpxRlR3UlRRWUxoMTBTdTNzWkdtalJwZ1dub2dfNFBTalJPMDNmaHdOU3ZUczUzNzNLZFJEVGtsdFEzWkVhTnI4Q0RBOUxoTDNB?oc=5",
+      "fecha": "2026-12-18T10:24:00.000Z"
     },
     {
       "id": "n-cXVpbmllbGEgbm",
@@ -119,17 +185,6 @@
       "fuente": "Perfil",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOWnBrS1J4a0stS1NNX3lVSF9JRm1mVlRLQVFvOEYzeDNKdFRtRXliU0tqbnR5QXc3dEdOYUdBS0JZMi01a3pMUjFWel8wVmxDY3hORmRYZGdObHpOejd4VGpWRktWcVFOZ1pTY0tqMXFYTElsRkp3ek9VaUkxZ01tY2xJekF1TUhYeFh1Y0N1Qm9zZ3J6aHRQWjd3dWNRS3FaRTR1cUhXQVdtZFMwVU9HNTE2OA?oc=5",
       "fecha": "2026-12-17T16:01:45.000Z"
-    },
-    {
-      "id": "n-cXVpbmllbGEgbm",
-      "titulo": "Quiniela Nacional: resultado del sorteo de la Primera de hoy, jueves 17 de diciembre",
-      "resumen": "Novedad oficial publicada por Clarin.com sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "quinielas",
-      "etiqueta": "Actualidad",
-      "destacada": false,
-      "fuente": "Clarin.com",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPYnJNYjE3TGlaaHlsVWY2MXpBbzdVVndzMlJHc19lNkJKeVctWUUzZzB5TmxURkRHaVJHTXBMUlJ6Wnh2R1dnNHdkTzhUcVVpNDV3cnR5OWhVV2d2SzJXOEhEMVpGNldlSDVuWUtKd1NkM0plWTJ1X1A1dTdMdXl0LUM1SWhsR21pb24zX3lJWHJVUmthM1BSVnVPbnMwVWFXdEpXYVUyemlwTnJCUi1EYmhZbHdwU3BZVDdDNVZtejJhdERVUTBr0gHMAUFVX3lxTE9yOWVwZW9HbERmZlFGYUkwZ3IwNXRvRlM0b3pER1loNkZleFdPdXB4eHdJUHZWN00zM2h5czhKUW81Q3NON2F0azlFUU9pd1NfQWQyQk5KM1haa0Q0Zk5qZHNzUEEyTUZxRi1iMnRPd1UxQ3YzNVpWbVVTVlBzMWdFS0hlcFVvd01WZ3dTdC1rd2J4UVNnY25wem9FT3ptUk5GaHdZakZtQ0JQWDVIazR6SF96UVFDRnVLNE12LTMtSDh4Z21JUFFqd2pLYg?oc=5",
-      "fecha": "2026-12-17T15:19:52.000Z"
     },
     {
       "id": "n-bmFjaG8gZ3Vlcn",
@@ -218,61 +273,6 @@
       "fuente": "El Ciudadano",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQMHd1UDdaTVRUVEwyeGJBS3JvUVFTTFNCeUJsZDh6M3ZlQUpIZmRwVnJnQmJMNzFZYTI0Y2xNWEdFNG9VVnZKaGtNYTBaYnhSNTVFc3Vsb0xEWG4wRUxHRDRqeFVHdGRGTkJjelFNeDI0eUlLWHRvWHpJTXJfSFBuVXBvdy1TWE5Hd3dzdXFjdzRZSS00Vngxa1AzMzl3Y1pNT3dEdHhIR1VuME05eVFoay1rSdIBswFBVV95cUxQMHd1UDdaTVRUVEwyeGJBS3JvUVFTTFNCeUJsZDh6M3ZlQUpIZmRwVnJnQmJMNzFZYTI0Y2xNWEdFNG9VVnZKaGtNYTBaYnhSNTVFc3Vsb0xEWG4wRUxHRDRqeFVHdGRGTkJjelFNeDI0eUlLWHRvWHpJTXJfSFBuVXBvdy1TWE5Hd3dzdXFjdzRZSS00Vngxa1AzMzl3Y1pNT3dEdHhIR1VuME05eVFoay1rSQ?oc=5",
       "fecha": "2026-12-17T12:04:05.000Z"
-    },
-    {
-      "id": "n-cXVlIHNlIHNhYm",
-      "titulo": "Qué se sabe del Gordo de Navidad 2026: día, horario, valor del billete y cuánto dinero hay en premios",
-      "resumen": "Novedad oficial publicada por El Destape sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "especiales",
-      "etiqueta": "Sorteo Especial",
-      "destacada": true,
-      "fuente": "El Destape",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOR2RRdnZfTnVFOF95amJOR2Y4bzZBSjZjOUFYaXlXcDdLYWRReWhITU5sc0ZUdXc4YjdIN1VkMmx3ZEh2WmJqS3FQbFBPalpRWkdLTE40X1owOUVIWWlhZkNZWlpBYnQ2bWJTX0M4TmxhX1VRQWduZFc1Nmhpa0JtWjFhTGRHaWFQaWcteUUzeWZlQlpJXzdaSDlqeHdNWXB2Y1kyVFNHMmhPUDdmT2FGN1kyNVNQWGN1MVdNaXpmR1I1NmQwUjlN0gHbAUFVX3lxTE1ydmY0clhHR1Y3YW15c2gybXk0dXNBWGN3NnNRV0puYTEwVFZfbkZxZG9mUXJ2VkQxWHI3QVZ3Y3ZLY2F3a0s5OENZaDNKRnZ4X0tFNkdHTjd3bi1Tc3E0QTBtYTZoNE5HbEdYM0R3dlRiREdwRmVrTWFNSVRxWkNpQW96dTJzTTZ0cHUtNVBQZzhVdmtQV3VMOGFqVTB2eWtHem0zUFNTVnBEVHRLS1lEQVAwQ181NXJEd2h0N3UwRENQczhIazBLLVduVlJwRmtnTVA3REh3aGhXdw?oc=5",
-      "fecha": "2026-12-17T11:35:55.000Z"
-    },
-    {
-      "id": "n-cXVpbmkgNiB2YW",
-      "titulo": "Quini 6 vacante: de cuánto es el pozo del megasorteo de Navidad de este domingo",
-      "resumen": "Novedad oficial publicada por La Capital sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "especiales",
-      "etiqueta": "Sorteo Especial",
-      "destacada": true,
-      "fuente": "La Capital",
-      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQOTFwU05fa2JmNDM2RzdCQXpQM2d4WDRaODM4eUZ4WndjR3VkVGR6TFl5SWZKV1FjNF9Zb240QlptbjlxaTdlMDE5WWZDbnp2dUNGRmUwOGl6Xy1lY1E1N0RMTkNadkNxR0JFMGw3cjZ0UWQxZUR3M1JUd0h3YUJnaC05OWVLcWJqekdHVWZDS094dzA2SDhvd0NfeWNrNEM5MjFPSzdETHN0bzBhOXJGdjFhRWhRSnRoZDJ4UWJGS0pVUUwxSHhZS0ZPM3FEZw?oc=5",
-      "fecha": "2026-12-17T11:08:00.000Z"
-    },
-    {
-      "id": "n-cXVpbmkgNiBob3",
-      "titulo": "Quini 6 HOY: los resultados del miércoles 16 de diciembre de 2026",
-      "resumen": "Novedad oficial publicada por Lmneuquen.com sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "quini6",
-      "etiqueta": "Actualidad",
-      "destacada": false,
-      "fuente": "Lmneuquen.com",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOTmt5OU9idlQ5RFo4VzZ2WFZFT0x2YmlkcG9yZ2szUlZWZnlRbTlXdTY0VWVqYndnVDRSMW5iSF9BN2E2MjZINlhSR3lxX2JlYlZuZlFQQ2pOVkFXcjMtV251V0ZBY2NWQXBDbEZ1X04zYkp4N3hkUjBjSHZ3VEJKMEt6NWxNckZZWmVCdFpKQmFob3lIa2ZUei15WU1mSXfSAaQBQVVfeXFMTXI5cFNaMXdCcnYyeUs0R0I2aXhERWR5R3kzaXk3ZTRfVkstZWFHclZJTnJSRm1ZZU9Ia2taZm5tcy0xMEpGOHhrTnd0RUlyNkFRSUtPZzhveVpXS1pwajJDSmtfbm0yMjJoU3p4Z2V6Sl9mekNxVjljOFlPLUVlRFoxNlU0YlZxdkpQMXpkOW1yNm9XQXMyTm1nZHBIUmcwakF6WUU?oc=5",
-      "fecha": "2026-12-17T10:00:00.000Z"
-    },
-    {
-      "id": "n-dW5hIGFkbWluaX",
-      "titulo": "Una administración vende por error los décimos del Gordo de Navidad que respaldaban 450 papeletas de una asociación: “Está denunciado”",
-      "resumen": "Novedad oficial publicada por EL PAÍS sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "especiales",
-      "etiqueta": "Sorteo Especial",
-      "destacada": true,
-      "fuente": "EL PAÍS",
-      "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxNS25tRmR4OVpFemNlU2dHM0ZxRU9RUVdtSnB0VWtJdENYNDZFQ011VHpfM0EtOUI3QjNUV01nanRoTG02RFpJN3hjcjdaTjF2aTBCd3d5ZTZOVHRnX21TUnk5SzNGSGxZRHpyQUxUbzlYYVBCMnd0UVRaTktJRnFVenVXaFNqUkJxajVYRXJjWm1pWUJTbHFqc09ZU21UWmRkXzJTVlZRelVhSngyektzZUhnbW1KdlkzVVIxb1BwWHhLanlycGJTRldoVVhRNHZMWUQyRUhpSGNqWFdManVPZHFHbWo0eEZDNDJjbVRoTTlHN1g4TFozX0JHQklrQ1NIMXVv0gGXAkFVX3lxTE8tMkRPbERsdFZMT1RFZ3lkbzdteDZEdzl0cjR3VDdLZVVOYXdtaHQwaHQ4dGRhYnIxSnRSS1FtSUNXTEVBRnBjYWVhNWs4aldkVlJ4MFVheVdDdUMwS013UE43UC1BVlhfWmIxYVFDcEJqd0RjTk1rQVZ1aVdDUTRBRjRMbXJSVXA4N1hDM2FLUXBMN0Y0dVZMNmwtQ3dvSGo3WjhBVlJGYzB4MVVWVDJXVlEyVnVZX0ZpaHdILUZqYVg1VXdaRk1Qb1gyT0hNdzdNeG5Ga1JGNnhGdllsemI5YWUyaURMd015Sl9rbnk1WU55WEVzNkg3X0tTR0Q5aVFzZGstM08weDdOTFVyeTBZeUZfbjRyWQ?oc=5",
-      "fecha": "2026-12-17T09:38:31.000Z"
-    },
-    {
-      "id": "n-cXVpbmkgNiBsb3",
-      "titulo": "Quini 6: los números ganadores del sorteo 3.435 de este miércoles 16 de diciembre diciembre 2026",
-      "resumen": "Novedad oficial publicada por Canal Showsport sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "quini6",
-      "etiqueta": "Ganadores",
-      "destacada": false,
-      "fuente": "Canal Showsport",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxONjB5NElSb2ZoQkdTRnhYLTFtb2p0Y3ZYYnNXUGttRG11OTFjMDhRRjdWbFR6ekFpMlI2ZmNEVnBHVU1lVV9VRG13STZ4OEYtZl85UmVjYVc5UUExMUUtbl9Qamxrci1vN3FGZUM3clpxTG9IekZ5ZURoVXRjc1R5MXYzeU1BNzNyQmo3aG1Od3BrLW52VGVleTcwTlU5RGFBWThiLU50dW5FdV91V2tMVQ?oc=5",
-      "fecha": "2026-12-17T00:24:40.000Z"
     }
   ]
 }
