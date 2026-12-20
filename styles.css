@@ -343,7 +343,7 @@ a:hover {
 /* Quick Search in Header */
 .header-search-wrap {
   position: relative;
-  width: 170px;
+  width: 220px;
 }
 
 .header-search-input {
@@ -4947,3 +4947,793 @@ textarea.input-control:focus {
   font-size: 0.94rem;
   color: var(--text, #0F172A);
 }
+
+/* ==========================================================================
+   PANEL HORIZONTAL PRINCIPAL (Portada Sorteos) + NAVEGACIÓN DE JUEGOS
+   ========================================================================== */
+.hero-horizontal-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px 26px 20px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hero-horizontal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: nowrap;
+}
+
+.hero-horizontal-top .hero-top-row {
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 18px;
+}
+
+.hero-horizontal-top .hero-emblem-card {
+  width: 76px;
+  height: 76px;
+  border-radius: 16px;
+  padding: 6px;
+}
+
+.hero-copy-block {
+  min-width: 0;
+}
+
+.hero-horizontal-top .hero-eyebrow {
+  margin-bottom: 4px;
+  font-size: 0.74rem;
+}
+
+.hero-horizontal-top .hero-title {
+  font-size: clamp(1.38rem, 2.25vw, 1.85rem);
+  margin-bottom: 6px;
+}
+
+.hero-horizontal-top .hero-lead {
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.hero-updated-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.hero-updated-text {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.hero-refresh-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--emerald);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.hero-refresh-link:hover {
+  text-decoration: underline;
+}
+
+.hero-horizontal-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 10px;
+  flex: 0 0 248px;
+  padding-left: 24px;
+  border-left: 1px solid var(--border);
+}
+
+.hero-horizontal-aside .btn {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+  min-height: 42px;
+  font-size: 0.88rem;
+}
+
+.hero-games-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.hero-games-strip .quick-game-chip {
+  flex: 1 0 auto;
+  min-height: 54px;
+  padding: 8px 10px;
+  gap: 7px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.hero-games-strip .quick-game-chip > span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.hero-games-strip .qg-logo-img {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.hero-games-strip .qg-name {
+  font-size: 0.78rem;
+  line-height: 1.18;
+  white-space: nowrap;
+}
+
+.hero-games-strip .qg-meta {
+  font-size: 0.69rem;
+  line-height: 1.18;
+  white-space: nowrap;
+}
+
+.hero-games-strip .quick-game-chip.active {
+  background: linear-gradient(135deg, rgba(15, 118, 110, 0.12) 0%, rgba(217, 119, 6, 0.1) 100%);
+  border-color: var(--emerald);
+  box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.14), var(--shadow-xs);
+}
+
+.hero-games-strip .quick-game-chip.active .qg-name {
+  color: var(--emerald);
+}
+
+.hero-games-strip .quick-game-link {
+  border-style: dashed;
+  border-color: rgba(217, 119, 6, 0.45);
+}
+
+.hero-games-strip .quick-game-link:hover {
+  border-style: solid;
+  border-color: var(--amber);
+}
+
+/* ==========================================================================
+   MÁQUINA DEL TIMBERO — Máquina de monedas / Tragamonedas vintage
+   ========================================================================== */
+.slot-machine {
+  position: relative;
+  border-radius: 22px;
+  padding: 14px 20px 18px;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(251, 191, 36, 0.18), transparent 44%),
+    linear-gradient(160deg, #3b1713 0%, #241215 48%, #181c24 100%);
+  border: 3px solid #d9a441;
+  box-shadow:
+    inset 0 2px 0 rgba(254, 243, 199, 0.36),
+    inset 0 0 0 3px rgba(0, 0, 0, 0.3),
+    0 14px 28px rgba(15, 23, 42, 0.28);
+  color: #f8fafc;
+  overflow: visible;
+}
+
+[data-theme="dark"] .slot-machine {
+  background:
+    radial-gradient(circle at 20% 0%, rgba(251, 191, 36, 0.22), transparent 46%),
+    linear-gradient(160deg, #2d1210 0%, #190e12 52%, #0f141c 100%);
+  border-color: #c8922f;
+  box-shadow:
+    inset 0 2px 0 rgba(254, 243, 199, 0.22),
+    inset 0 0 0 3px rgba(0, 0, 0, 0.42),
+    0 16px 34px rgba(0, 0, 0, 0.5);
+}
+
+/* Luces de marquesina arriba del gabinete */
+.slot-marquee-lights {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10px 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(253, 230, 138, 0.22);
+}
+
+.slot-marquee-lights span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fffbeb, #f59e0b 68%, #92400e 100%);
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.85);
+}
+
+.slot-marquee-lights span:nth-child(even) {
+  background: radial-gradient(circle at 35% 35%, #fef2f2, #ef4444 68%, #991b1b 100%);
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.78);
+}
+
+.slot-machine.is-spinning .slot-marquee-lights span {
+  animation: bulbChase 0.28s linear infinite alternate;
+}
+.slot-machine.is-spinning .slot-marquee-lights span:nth-child(even) {
+  animation-delay: 0.14s;
+}
+
+.slot-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.slot-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.slot-coin-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #fef08a 0%, #f59e0b 60%, #b45309 100%);
+  color: #451a03;
+  border: 2px solid #fef3c7;
+  box-shadow: 0 3px 10px rgba(245, 158, 11, 0.4);
+  flex-shrink: 0;
+}
+
+.slot-kicker-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 2px;
+}
+
+.slot-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px #34d399;
+}
+
+.slot-machine.is-spinning .slot-led {
+  background: #fbbf24;
+  box-shadow: 0 0 10px #fbbf24;
+  animation: ledBlink 0.22s linear infinite alternate;
+}
+
+.slot-kicker {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fde68a;
+}
+
+.slot-status {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.67rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(52, 211, 153, 0.2);
+  color: #a7f3d0;
+}
+
+.slot-machine.is-spinning .slot-status {
+  background: rgba(251, 191, 36, 0.26);
+  color: #fef08a;
+}
+
+.slot-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  font-weight: 800;
+  color: #fffbeb;
+  line-height: 1.15;
+}
+
+/* Selector de 6 juegos sin cortes */
+.slot-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  grid-template-columns: none;
+}
+
+.slot-tabs .qc-tab {
+  min-height: 35px;
+  padding: 6px 11px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(253, 230, 138, 0.3);
+  color: #f1f5f9;
+  border-radius: 9px;
+}
+
+.slot-tabs .qc-tab:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.slot-tabs .qc-tab.active {
+  background: linear-gradient(180deg, #fde68a 0%, #f59e0b 100%);
+  border-color: #fef3c7;
+  color: #451a03;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.42);
+}
+
+.slot-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+}
+
+.slot-window-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* Ventana de rodillos metálica + línea roja de pago */
+.slot-reel-frame {
+  position: relative;
+  background: linear-gradient(180deg, #111827 0%, #1f2937 50%, #111827 100%);
+  border: 3px solid #e5b85b;
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow:
+    inset 0 8px 18px rgba(0, 0, 0, 0.62),
+    inset 0 -8px 18px rgba(0, 0, 0, 0.62),
+    0 2px 0 rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.slot-payline {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, rgba(239, 68, 68, 0.9), rgba(239, 68, 68, 0.18) 12%, rgba(239, 68, 68, 0.18) 88%, rgba(239, 68, 68, 0.9));
+  pointer-events: none;
+  z-index: 1;
+}
+
+.slot-reels-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+
+.slot-reels-row.is-8-reels {
+  gap: 7px;
+}
+
+.slot-reel {
+  flex: 1 1 0;
+  max-width: 78px;
+  min-width: 44px;
+  height: 76px;
+  border-radius: 10px;
+  background:
+    linear-gradient(180deg, #94a3b8 0%, #e2e8f0 13%, #ffffff 34%, #fffbeb 52%, #e2e8f0 86%, #64748b 100%);
+  border: 2px solid #b45309;
+  box-shadow:
+    inset 0 6px 8px rgba(15, 23, 42, 0.25),
+    inset 0 -6px 8px rgba(15, 23, 42, 0.25),
+    0 4px 10px rgba(0, 0, 0, 0.45);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.slot-reels-row.is-8-reels .slot-reel {
+  max-width: 66px;
+  height: 68px;
+}
+
+.slot-reel-num {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+  font-weight: 900;
+  color: #1e293b;
+  letter-spacing: -0.02em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.slot-reel:nth-child(odd) .slot-reel-num {
+  color: #991b1b;
+}
+
+.slot-reel:nth-child(3n) .slot-reel-num {
+  color: #065f46;
+}
+
+.slot-reels-row.is-8-reels .slot-reel-num {
+  font-size: clamp(1.15rem, 1.9vw, 1.55rem);
+}
+
+.slot-reel.is-rolling .slot-reel-num {
+  animation: reelBlurSpin 0.14s linear infinite;
+  filter: blur(1.4px);
+}
+
+.slot-reel.is-stopped {
+  animation: reelBounceStop 0.28s cubic-bezier(0.22, 1.45, 0.4, 1) both;
+}
+
+.slot-bottom-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.slot-machine .badge-info {
+  background: rgba(56, 189, 248, 0.2);
+  color: #e0f2fe;
+  border: 1px solid rgba(56, 189, 248, 0.34);
+}
+
+.slot-machine .badge-ultimo {
+  background: rgba(52, 211, 153, 0.2);
+  color: #d1fae5;
+  border: 1px solid rgba(52, 211, 153, 0.34);
+}
+
+.slot-coin-plate {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  border-radius: 9px;
+  background: linear-gradient(180deg, #475569 0%, #1e293b 100%);
+  border: 1px solid #94a3b8;
+  color: #fde68a;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.coin-slot-slit {
+  width: 4px;
+  height: 15px;
+  border-radius: 3px;
+  background: #020617;
+  box-shadow: inset 0 0 2px #000, 0 0 0 1px rgba(253, 230, 138, 0.45);
+}
+
+/* Columna derecha: botones + palanca física */
+.slot-controls-col {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.slot-action-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 196px;
+}
+
+.slot-spin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fde047 0%, #f59e0b 65%, #d97706 100%);
+  border: 1.5px solid #fef3c7;
+  color: #451a03;
+  font-weight: 900;
+  font-size: 0.94rem;
+  box-shadow: 0 4px 0 #92400e, 0 8px 18px rgba(0, 0, 0, 0.35);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+.slot-spin-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.slot-spin-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #92400e, 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+.slot-spin-btn .spin-icon {
+  display: inline-block;
+  font-size: 1.12rem;
+  line-height: 1;
+}
+
+.slot-machine.is-spinning .spin-icon {
+  animation: cageSpin 0.45s linear infinite;
+}
+
+.slot-save-btn {
+  min-height: 38px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(253, 230, 138, 0.42);
+  color: #fef3c7;
+  font-weight: 700;
+}
+
+.slot-save-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.slot-links {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: center;
+  font-size: 0.75rem;
+}
+
+.slot-links a {
+  color: #fde68a;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.slot-links a:hover {
+  text-decoration: underline;
+}
+
+/* Palanca lateral con perilla roja */
+.slot-lever {
+  position: relative;
+  width: 38px;
+  height: 108px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.slot-lever:disabled {
+  cursor: wait;
+}
+
+.lever-base {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 30px;
+  border-radius: 6px 8px 8px 6px;
+  background: linear-gradient(180deg, #94a3b8 0%, #334155 100%);
+  border: 2px solid #e5b85b;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+}
+
+.lever-arm {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  width: 8px;
+  height: 62px;
+  margin-left: -4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #64748b 0%, #f1f5f9 48%, #475569 100%);
+  transform-origin: bottom center;
+  transform: rotate(0deg);
+  transition: transform 0.24s cubic-bezier(0.3, 1.4, 0.4, 1);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.lever-knob {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #fecaca 0%, #ef4444 38%, #991b1b 100%);
+  border: 1.5px solid #fef2f2;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+}
+
+.slot-lever:hover .lever-knob {
+  filter: brightness(1.08);
+}
+
+.slot-machine.is-spinning .lever-arm,
+.slot-lever:active .lever-arm {
+  transform: rotate(28deg) translateY(8px);
+}
+
+@keyframes cageSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes reelBlurSpin {
+  0% { transform: translateY(-28px); opacity: 0.45; }
+  50% { transform: translateY(0); opacity: 0.9; }
+  100% { transform: translateY(28px); opacity: 0.45; }
+}
+
+@keyframes reelBounceStop {
+  0% { transform: translateY(-12px); opacity: 0.65; }
+  65% { transform: translateY(3px); opacity: 1; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes bulbChase {
+  from { opacity: 0.4; transform: scale(0.88); }
+  to { opacity: 1; transform: scale(1.12); }
+}
+
+@keyframes ledBlink {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 1100px) {
+  .slot-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .slot-controls-col {
+    justify-content: space-between;
+  }
+  .slot-action-stack {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero-horizontal-panel {
+    padding: 18px 14px 14px;
+    margin-bottom: 22px;
+  }
+  .hero-horizontal-top {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .hero-horizontal-aside {
+    flex: 1 1 100%;
+    width: 100%;
+    padding-left: 0;
+    padding-top: 14px;
+    border-left: none;
+    border-top: 1px solid var(--border);
+    align-items: stretch;
+  }
+  .slot-machine {
+    padding: 12px 12px 16px;
+  }
+  .slot-reels-row,
+  .slot-reels-row.is-8-reels {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .slot-reel,
+  .slot-reels-row.is-8-reels .slot-reel {
+    flex: 0 0 calc(25% - 6px);
+    min-width: 0;
+    height: 58px;
+  }
+  .slot-lever {
+    display: none;
+  }
+  .slot-action-stack {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* ==========================================================================
+   PULIDO DE PORTADA: Estadísticas ancho completo, emblema limpio y margen footer
+   ========================================================================== */
+.home-bottom-grid.home-bottom-full {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.stats-full-card {
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.stats-full-card .bento-head {
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.stats-tabs-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.stats-bars-4col {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.game-logo-lg {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14);
+  object-fit: contain;
+}
+
+.site-footer {
+  margin-top: 32px;
+}
+
+@media (max-width: 1024px) {
+  .stats-bars-4col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .stats-bars-4col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+

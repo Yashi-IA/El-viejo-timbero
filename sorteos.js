@@ -22,7 +22,9 @@ const HERO_SIM_CONFIG = {
   quini6: { count: 6, min: 0, max: 45, label: 'Quini 6' },
   lotoPlus: { count: 6, min: 0, max: 45, label: 'Loto Plus' },
   brinco: { count: 6, min: 0, max: 39, label: 'Brinco' },
-  loto5: { count: 5, min: 0, max: 36, label: 'Loto 5 Plus' }
+  loto5: { count: 5, min: 0, max: 36, label: 'Loto 5 Plus' },
+  laPoceada: { count: 8, min: 0, max: 99, label: 'La Poceada' },
+  quinielaPlus: { count: 8, min: 0, max: 99, label: 'Quiniela Plus' }
 };
 
 let data = null;
@@ -90,21 +92,35 @@ function updateLastUpdatedBadge() {
   }
 }
 
+function syncHeroNavActive() {
+  document.querySelectorAll('#hero-quick-games [data-jump-game]').forEach((btn) => {
+    const active = btn.dataset.jumpGame === currentGame;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+}
+
 function selectGameAndScroll(gameKey) {
   if (!data?.poceados?.[gameKey]) return;
   currentGame = gameKey;
   currentDrawIndex = 0;
-  renderPills();
+  syncHeroNavActive();
   renderGame();
-  document.getElementById('detalle-sorteos')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const target = document.getElementById('detalle-sorteos');
+  if (target) {
+    const rect = target.getBoundingClientRect();
+    if (rect.top > window.innerHeight * 0.72 || rect.top < -80) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
 }
 
 /* ==========================================================================
-   HERO QUICK METADATA & HERO SIMULADOR RÁPIDO
+   HERO QUICK METADATA & BOLILLERO DEL TIMBERO
    ========================================================================== */
 function hydrateHeroQuickGames() {
   if (!data?.poceados) return;
-  for (const key of ['quini6', 'lotoPlus', 'telekino', 'brinco']) {
+  for (const key of ORDER) {
     const metaEl = document.getElementById(`qg-meta-${key}`);
     const g = data.poceados[key];
     if (metaEl && g?.ultimo?.sorteo) {
@@ -116,16 +132,18 @@ function hydrateHeroQuickGames() {
     btn.dataset.boundJump = '1';
     btn.addEventListener('click', () => selectGameAndScroll(btn.dataset.jumpGame));
   });
+  syncHeroNavActive();
 }
 
-function renderHeroSim() {
+function renderHeroSim(animate = false) {
   const ballsWrap = document.getElementById('hero-sim-balls');
   const metaWrap = document.getElementById('hero-sim-meta');
   const labLink = document.getElementById('hero-sim-lab-link');
   if (!ballsWrap) return;
 
+  ballsWrap.classList.toggle('is-8-reels', heroSimCombo.length >= 8);
   ballsWrap.innerHTML = heroSimCombo
-    .map((n, idx) => `<span class="bolilla ${ballClass(idx)}">${pad2(n)}</span>`)
+    .map((n, idx) => `<div class="slot-reel${animate ? ' is-stopped' : ''}"${animate ? ` style="animation-delay:${idx * 55}ms"` : ''}><span class="slot-reel-num">${pad2(n)}</span></div>`)
     .join('');
 
   if (metaWrap) {
@@ -142,6 +160,8 @@ function renderHeroSim() {
   }
 }
 
+let slotSpinTimer = null;
+
 function generateHeroSimCombo() {
   const cfg = HERO_SIM_CONFIG[heroSimGame] || HERO_SIM_CONFIG.quini6;
   const pool = [];
@@ -150,8 +170,42 @@ function generateHeroSimCombo() {
     const j = Math.floor(Math.random() * (i + 1));
     [pool[i], pool[j]] = [pool[j], pool[i]];
   }
-  heroSimCombo = pool.slice(0, cfg.count).sort((a, b) => a - b);
-  renderHeroSim();
+  const nextCombo = pool.slice(0, cfg.count).sort((a, b) => a - b);
+
+  const machine = document.getElementById('slot-machine');
+  const statusEl = document.getElementById('slot-status');
+  const genBtn = document.getElementById('hero-sim-gen');
+  const leverBtn = document.getElementById('slot-lever-btn');
+
+  if (!machine) {
+    heroSimCombo = nextCombo;
+    renderHeroSim(true);
+    return;
+  }
+
+  clearTimeout(slotSpinTimer);
+  machine.classList.add('is-spinning');
+  if (statusEl) statusEl.textContent = 'GIRANDO...';
+  if (genBtn) genBtn.disabled = true;
+  if (leverBtn) leverBtn.disabled = true;
+
+  // Placeholder spinning slots matching target count immediately
+  const ballsWrap = document.getElementById('hero-sim-balls');
+  if (ballsWrap) {
+    ballsWrap.classList.toggle('is-8-reels', cfg.count >= 8);
+    ballsWrap.innerHTML = nextCombo
+      .map((_, idx) => `<div class="slot-reel is-rolling" style="animation-delay:${idx * 35}ms"><span class="slot-reel-num">${pad2((idx * 13 + Math.floor(Math.random() * 10)) % (cfg.max + 1))}</span></div>`)
+      .join('');
+  }
+
+  slotSpinTimer = setTimeout(() => {
+    heroSimCombo = nextCombo;
+    renderHeroSim(true);
+    machine.classList.remove('is-spinning');
+    if (statusEl) statusEl.textContent = '¡LISTA!';
+    if (genBtn) genBtn.disabled = false;
+    if (leverBtn) leverBtn.disabled = false;
+  }, 520);
 }
 
 function initHeroSimulador() {
@@ -176,6 +230,12 @@ function initHeroSimulador() {
     genBtn.addEventListener('click', generateHeroSimCombo);
   }
 
+  const leverBtn = document.getElementById('slot-lever-btn');
+  if (leverBtn && !leverBtn.dataset.boundLever) {
+    leverBtn.dataset.boundLever = '1';
+    leverBtn.addEventListener('click', generateHeroSimCombo);
+  }
+
   const saveBtn = document.getElementById('hero-sim-save');
   if (saveBtn && !saveBtn.dataset.boundSave) {
     saveBtn.dataset.boundSave = '1';
@@ -190,30 +250,15 @@ function initHeroSimulador() {
     });
   }
 
-  renderHeroSim();
+  renderHeroSim(false);
 }
 
 /* ==========================================================================
-   PANEL ÚNICO DE RESULTADOS POCEADOS (#game-pills & #sorteos-root)
+   PANEL ÚNICO DE RESULTADOS POCEADOS (#hero-quick-games & #sorteos-root)
    Incluye tarjeta oficial de PREMIO EXTRA para Quini 6
    ========================================================================== */
 function renderPills() {
-  const wrap = document.getElementById('game-pills');
-  if (!wrap || !data?.poceados) return;
-  wrap.innerHTML = ORDER.map(key => {
-    const g = data.poceados[key];
-    if (!g) return '';
-    return `<button type="button" class="game-pill ${key === currentGame ? 'active' : ''}" data-game="${key}">${getGameLogoHtml(key, 22)}<span>${g.nombre}</span></button>`;
-  }).join('') + `<a class="game-pill" href="/quinielas.html">${getGameLogoHtml('quinielas', 22)}<span>Quinielas (7 provincias) →</span></a>`;
-
-  wrap.querySelectorAll('button[data-game]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      currentGame = btn.dataset.game;
-      currentDrawIndex = 0;
-      renderPills();
-      renderGame();
-    });
-  });
+  syncHeroNavActive();
 }
 
 function renderQuini6ExtraCard(draw) {
@@ -427,7 +472,8 @@ function renderGame() {
    ========================================================================== */
 function renderEstadisticas() {
   const root = document.getElementById('stats-bars-root');
-  if (!root || !data?.poceados) return;
+  const subtitleEl = document.getElementById('stats-subtitle');
+  if (!root || !data) return;
 
   const tabs = document.querySelectorAll('[data-stats-game]');
   tabs.forEach((t) => {
@@ -440,20 +486,50 @@ function renderEstadisticas() {
     });
   });
 
-  const game = data.poceados[statsGame];
-  const draws = getSortedUniqueDraws(game);
   const freq = new Map();
-  for (const d of draws) {
-    for (const mod of d.modalidades || []) {
-      for (const n of mod.bolillas || []) {
-        freq.set(n, (freq.get(n) || 0) + 1);
+  if (statsGame === 'quinielas') {
+    const qData = data.quinielas || {};
+    let totalExtractos = 0;
+    for (const prov of Object.values(qData)) {
+      const fechas = prov?.fechas;
+      if (!fechas || typeof fechas !== 'object') continue;
+      for (const dia of Object.values(fechas)) {
+        if (!dia || typeof dia !== 'object') continue;
+        for (const turno of Object.values(dia)) {
+          const ext = Array.isArray(turno?.extracto) ? turno.extracto : [];
+          if (ext.length) totalExtractos += 1;
+          for (const raw of ext) {
+            const digits = String(raw).replace(/\D/g, '');
+            if (digits.length < 2) continue;
+            const n = Number(digits.slice(-2));
+            if (Number.isNaN(n)) continue;
+            freq.set(n, (freq.get(n) || 0) + 1);
+          }
+        }
       }
+    }
+    if (subtitleEl) {
+      subtitleEl.textContent = `Terminaciones de 2 cifras (00–99) en ${totalExtractos} extractos de las 7 provincias cargadas`;
+    }
+  } else {
+    const game = data.poceados?.[statsGame];
+    const draws = getSortedUniqueDraws(game);
+    for (const d of draws) {
+      for (const mod of d.modalidades || []) {
+        for (const n of mod.bolillas || []) {
+          freq.set(Number(n), (freq.get(Number(n)) || 0) + 1);
+        }
+      }
+    }
+    if (subtitleEl) {
+      const gName = game?.nombre || statsGame;
+      subtitleEl.textContent = `Frecuencia real de ${gName} calculada sobre ${draws.length} sorteos históricos cargados`;
     }
   }
 
   const top = [...freq.entries()]
     .sort((a, b) => b[1] - a[1] || a[0] - b[0])
-    .slice(0, 6);
+    .slice(0, 8);
 
   if (top.length === 0) {
     root.innerHTML = `<p style="margin:0;color:var(--muted);font-size:0.84rem;">Sin datos suficientes para estadísticas.</p>`;
@@ -518,20 +594,8 @@ function bindRefreshButton() {
   const btn = document.getElementById('btn-refresh-resultados');
   if (!btn || btn.dataset.boundRefresh) return;
   btn.dataset.boundRefresh = '1';
-  btn.addEventListener('click', async () => {
-    const prevLabel = btn.textContent;
-    btn.disabled = true;
-    btn.textContent = 'Buscando...';
-    try {
-      const freshData = await fetchResultados({ force: true });
-      applyFreshSorteosData(freshData);
-      showToast('Resultados actualizados al instante.');
-    } catch (_) {
-      showToast('No se pudieron verificar nuevos datos en este momento.');
-    } finally {
-      btn.disabled = false;
-      btn.textContent = prevLabel;
-    }
+  btn.addEventListener('click', () => {
+    window.location.reload();
   });
 }
 
