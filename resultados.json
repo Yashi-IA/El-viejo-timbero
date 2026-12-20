@@ -1,5 +1,5 @@
 {
-  "actualizadoEl": "2026-12-19T22:40:56-03:00",
+  "actualizadoEl": "2026-12-19T23:16:09-03:00",
   "poceados": {
     "quini6": {
       "nombre": "Quini 6",
@@ -2556,42 +2556,78 @@
       ],
       "cantidadBolillas": 5,
       "ultimo": {
-        "sorteo": 1474,
-        "fecha": "2026-12-12",
+        "sorteo": 1475,
+        "fecha": "2026-12-19",
         "modalidades": [
           {
             "nombre": "Sorteo Tradicional (00 al 36)",
             "bolillas": [
-              0,
-              1,
-              7,
-              9,
-              21
+              2,
+              4,
+              5,
+              8,
+              19
             ],
             "premios": [
               {
                 "aciertos": "5 aciertos",
-                "ganadores": 1,
+                "ganadores": "Vacante",
                 "pozo": "$ 50.000.000,00",
-                "premioIndividual": "$ 50.000.000,00"
+                "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "4 aciertos",
-                "ganadores": 15,
-                "pozo": "$ 4.853.412",
-                "premioIndividual": "$ 4.853.412"
+                "ganadores": 12,
+                "pozo": "$ 403.020,00",
+                "premioIndividual": "$ 403.020,00"
               },
               {
                 "aciertos": "3 aciertos",
-                "ganadores": 530,
-                "pozo": "$ 1200",
-                "premioIndividual": "$ 1200"
+                "ganadores": 392,
+                "pozo": "$ 1.200,00",
+                "premioIndividual": "$ 1.200,00"
               }
             ]
           }
         ]
       },
       "historico": [
+        {
+          "sorteo": 1474,
+          "fecha": "2026-12-12",
+          "modalidades": [
+            {
+              "nombre": "Sorteo Tradicional (00 al 36)",
+              "bolillas": [
+                0,
+                1,
+                7,
+                9,
+                21
+              ],
+              "premios": [
+                {
+                  "aciertos": "5 aciertos",
+                  "ganadores": 1,
+                  "pozo": "$ 50.000.000,00",
+                  "premioIndividual": "$ 50.000.000,00"
+                },
+                {
+                  "aciertos": "4 aciertos",
+                  "ganadores": 15,
+                  "pozo": "$ 4.853.412",
+                  "premioIndividual": "$ 4.853.412"
+                },
+                {
+                  "aciertos": "3 aciertos",
+                  "ganadores": 530,
+                  "pozo": "$ 1200",
+                  "premioIndividual": "$ 1200"
+                }
+              ]
+            }
+          ]
+        },
         {
           "sorteo": 1473,
           "fecha": "2026-12-05",
@@ -2745,20 +2781,20 @@
               {
                 "aciertos": "8 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 218.736.654,00",
+                "pozo": "$ 218.736.654",
                 "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "7 aciertos",
                 "ganadores": 1,
-                "pozo": "$ 14.914.800,00",
-                "premioIndividual": "$ 14.914.800,00"
+                "pozo": "$ 14.914.800",
+                "premioIndividual": "$ 14.914.800"
               },
               {
                 "aciertos": "6 aciertos",
                 "ganadores": 15,
-                "pozo": "$ 126.004,00",
-                "premioIndividual": "$ 126.004,00"
+                "pozo": "$ 126.004",
+                "premioIndividual": "$ 126.004"
               }
             ]
           }
@@ -6281,6 +6317,7 @@
             "nombre": "Nocturna",
             "hora": "21:00",
             "sorteo": 0,
+            "letras": "L-M-T-Z",
             "extracto": [
               "2265",
               "8398",
@@ -10651,6 +10688,33 @@
               "1792",
               "8566",
               "0630"
+            ]
+          },
+          "nocturna": {
+            "nombre": "Nocturna",
+            "hora": "21:00",
+            "sorteo": 0,
+            "extracto": [
+              "6519",
+              "1602",
+              "7262",
+              "7023",
+              "2570",
+              "7139",
+              "1009",
+              "9552",
+              "1784",
+              "0729",
+              "4833",
+              "4707",
+              "6083",
+              "0147",
+              "0747",
+              "9067",
+              "5258",
+              "0252",
+              "6745",
+              "3985"
             ]
           }
         }
