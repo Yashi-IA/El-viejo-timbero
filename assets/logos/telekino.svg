@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Telekino">
+  <defs>
+    <linearGradient id="tk-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#be123c"/>
+      <stop offset="100%" stop-color="#881337"/>
+    </linearGradient>
+    <linearGradient id="tk-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="16" fill="url(#tk-bg)" stroke="url(#tk-gold)" stroke-width="2.5"/>
+  <rect x="12" y="14" width="40" height="36" rx="7" fill="#fff1f2" opacity="0.96"/>
+  <rect x="17" y="19" width="8" height="8" rx="2" fill="#e11d48"/>
+  <rect x="28" y="19" width="8" height="8" rx="2" fill="#f59e0b"/>
+  <rect x="39" y="19" width="8" height="8" rx="2" fill="#e11d48"/>
+  <text x="32" y="44" text-anchor="middle" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-weight="900" font-size="14" fill="#881337" letter-spacing="0.5">TK</text>
+</svg>

@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=20261215">
+  <link rel="stylesheet" href="/styles.css?v=20261220e">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -154,7 +154,7 @@
             <circle cx="11" cy="11" r="7"></circle>
             <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
           </svg>
-          <input id="header-search" class="header-search-input" type="search" placeholder="Buscar sorteo, regla o sueño..." aria-label="Buscar sorteo, regla o sueño" autocomplete="off">
+          <input id="header-search" class="header-search-input" type="search" placeholder="Buscar sorteo o sueño..." aria-label="Buscar sorteo, regla o sueño" autocomplete="off">
           <div id="header-search-dropdown" class="search-dropdown" role="listbox" aria-label="Resultados de búsqueda"></div>
         </div>
         <a class="btn btn-primary btn-sm header-cta-desktop" href="/controlar-boleta.html">Controlar Boleta</a>
@@ -186,118 +186,173 @@
   </header>
 
   <main class="container">
-    <!-- HERO PROTAGONIZADO POR EL SIMULADOR Y LOS RESULTADOS OFICIALES -->
-    <section class="hero-grid" aria-label="Presentación y simulador rápido de jugadas">
-      <div class="hero-editorial">
-        <div>
-          <p class="hero-eyebrow">El Viejo Timbero • Tu mesa de juego y resultados en Argentina</p>
-          <div class="hero-top-row">
-            <div class="hero-emblem-card" aria-hidden="true">
-              <img src="/favicon.svg" alt="" width="76" height="76">
-            </div>
-            <div>
-              <h1 class="hero-title">Armá tu jugada y seguí los sorteos al instante</h1>
-              <p class="hero-lead">Diseñá combinaciones recreativas en nuestro Simulador con filtros, candados y prueba histórica, y consultá los extractos de los juegos poceados del país.</p>
-            </div>
+    <!-- PANEL HORIZONTAL PRINCIPAL: Navegación de sorteos + estado en vivo -->
+    <section class="hero-horizontal-panel" aria-label="Presentación y navegación de sorteos">
+      <div class="hero-horizontal-top">
+        <div class="hero-top-row">
+          <div class="hero-emblem-card" aria-hidden="true">
+            <img src="/favicon.svg" alt="" width="76" height="76">
           </div>
-
-          <div class="hero-primary-actions">
-            <a class="btn btn-primary" href="/simulador.html">Abrir el Simulador Completo →</a>
-            <a class="btn btn-outline" href="/controlar-boleta.html">Controlar mi Boleta</a>
+          <div class="hero-copy-block">
+            <p class="hero-eyebrow">El Viejo Timbero • Tu mesa de juego y resultados en Argentina</p>
+            <h1 class="hero-title">Armá tu jugada y seguí los sorteos al instante</h1>
+            <p class="hero-lead">Elegí un juego acá abajo para ver su último extracto, premios e historial sin dar vueltas.</p>
+            <div class="hero-updated-row">
+              <span id="last-updated" class="hero-updated-text">Actualizando datos...</span>
+              <button type="button" id="btn-refresh-resultados" class="hero-refresh-link" title="Refrescar la página" aria-label="Refrescar la página">↻ Actualizar</button>
+            </div>
           </div>
         </div>
 
-        <div id="hero-quick-games" class="hero-quick-games" aria-label="Accesos rápidos a sorteos poceados">
-          <button type="button" class="quick-game-chip" data-jump-game="quini6">
-            <img class="qg-logo-img" src="https://images.seeklogo.com/logo-png/23/1/quini-6-logo-png_seeklogo-230523.png" alt="Quini 6" height="36" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-            <span>
-              <span class="qg-name">Quini 6</span>
-              <span class="qg-meta" id="qg-meta-quini6">Mié y Dom</span>
-            </span>
-          </button>
-          <button type="button" class="quick-game-chip" data-jump-game="lotoPlus">
-            <img class="qg-logo-img" src="https://loto.loteriadelaciudad.gob.ar/images/logos/logo-LOTO-plus.svg" alt="Loto Plus" height="36" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-            <span>
-              <span class="qg-name">Loto Plus</span>
-              <span class="qg-meta" id="qg-meta-lotoPlus">Mié y Sáb</span>
-            </span>
-          </button>
-          <button type="button" class="quick-game-chip" data-jump-game="telekino">
-            <img class="qg-logo-img" src="https://images.seeklogo.com/logo-png/20/1/telekino-logo-png_seeklogo-200519.png" alt="Telekino" height="36" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-            <span>
-              <span class="qg-name">Telekino</span>
-              <span class="qg-meta" id="qg-meta-telekino">Domingos</span>
-            </span>
-          </button>
-          <button type="button" class="quick-game-chip" data-jump-game="brinco">
-            <span>
-              <span class="qg-name">Brinco</span>
-              <span class="qg-meta" id="qg-meta-brinco">Domingos</span>
-            </span>
-          </button>
+        <div class="hero-horizontal-aside">
+          <a class="btn btn-primary" href="/simulador.html">Abrir Simulador Completo →</a>
+          <a class="btn btn-outline" href="/controlar-boleta.html">Controlar mi Boleta</a>
         </div>
       </div>
 
-      <!-- Simulador Rápido Protagonista (Puerta al Laboratorio del Simulador) -->
-      <aside class="quick-checker-card" aria-label="Simulador rápido de combinaciones">
-        <div class="qc-header">
+      <nav id="hero-quick-games" class="hero-games-strip" aria-label="Seleccionar sorteo o quiniela">
+        <button type="button" class="quick-game-chip active" data-jump-game="quini6" aria-pressed="true">
+          <img class="qg-logo-img" src="/assets/logos/quini6.svg" alt="Quini 6" width="34" height="34" decoding="async">
+          <span>
+            <span class="qg-name">Quini 6</span>
+            <span class="qg-meta" id="qg-meta-quini6">Mié y Dom</span>
+          </span>
+        </button>
+        <button type="button" class="quick-game-chip" data-jump-game="lotoPlus" aria-pressed="false">
+          <img class="qg-logo-img" src="/assets/logos/loto-plus.svg" alt="Loto Plus" width="34" height="34" decoding="async">
+          <span>
+            <span class="qg-name">Loto Plus</span>
+            <span class="qg-meta" id="qg-meta-lotoPlus">Mié y Sáb</span>
+          </span>
+        </button>
+        <button type="button" class="quick-game-chip" data-jump-game="telekino" aria-pressed="false">
+          <img class="qg-logo-img" src="/assets/logos/telekino.svg" alt="Telekino" width="34" height="34" decoding="async">
+          <span>
+            <span class="qg-name">Telekino</span>
+            <span class="qg-meta" id="qg-meta-telekino">Domingos</span>
+          </span>
+        </button>
+        <button type="button" class="quick-game-chip" data-jump-game="brinco" aria-pressed="false">
+          <img class="qg-logo-img" src="/assets/logos/brinco.svg" alt="Brinco" width="34" height="34" decoding="async">
+          <span>
+            <span class="qg-name">Brinco</span>
+            <span class="qg-meta" id="qg-meta-brinco">Domingos</span>
+          </span>
+        </button>
+        <button type="button" class="quick-game-chip" data-jump-game="loto5" aria-pressed="false">
+          <img class="qg-logo-img" src="/assets/logos/loto5.svg" alt="Loto 5 Plus" width="34" height="34" decoding="async">
+          <span>
+            <span class="qg-name">Loto 5</span>
+            <span class="qg-meta" id="qg-meta-loto5">Sábados</span>
+          </span>
+        </button>
+        <button type="button" class="quick-game-chip" data-jump-game="laPoceada" aria-pressed="false">
+          <img class="qg-logo-img" src="/assets/logos/la-poceada.svg" alt="La Poceada" width="34" height="34" decoding="async">
+          <span>
+            <span class="qg-name">La Poceada</span>
+            <span class="qg-meta" id="qg-meta-laPoceada">Mar, Jue y Sáb</span>
+          </span>
+        </button>
+        <button type="button" class="quick-game-chip" data-jump-game="quinielaPlus" aria-pressed="false">
+          <img class="qg-logo-img" src="/assets/logos/quiniela-plus.svg" alt="Quiniela Plus" width="34" height="34" decoding="async">
+          <span>
+            <span class="qg-name">Quiniela Plus</span>
+            <span class="qg-meta" id="qg-meta-quinielaPlus">Lun a Sáb</span>
+          </span>
+        </button>
+        <a class="quick-game-chip quick-game-link" href="/quinielas.html">
+          <img class="qg-logo-img" src="/assets/logos/quinielas.svg" alt="Quinielas en vivo" width="34" height="34" decoding="async">
+          <span>
+            <span class="qg-name">Quinielas →</span>
+            <span class="qg-meta">7 provincias</span>
+          </span>
+        </a>
+      </nav>
+    </section>
+
+    <!-- SIMULADOR RÁPIDO ESTILO MÁQUINA DE MONEDAS / TRAGAMONEDAS VINTAGE -->
+    <aside id="slot-machine" class="slot-machine" aria-label="Simulador rápido estilo máquina de monedas">
+      <div class="slot-marquee-lights" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="slot-top-bar">
+        <div class="slot-brand">
+          <span class="slot-coin-badge" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1.1 1.1-2 2.5-2s2.5.9 2.5 2-1.1 2-2.5 2-2.5.9-2.5 2 1.1 2 2.5 2 2.5-.9 2.5-2"/></svg>
+          </span>
           <div>
-            <span class="badge badge-ultimo" style="margin-bottom:6px;">El fuerte del sitio</span>
-            <h2 class="qc-title">Simulador Rápido de Boletas</h2>
+            <div class="slot-kicker-row">
+              <span class="slot-led" id="slot-led" aria-hidden="true"></span>
+              <span class="slot-kicker">Máquina del Timbero</span>
+              <span class="slot-status" id="slot-status">LISTA</span>
+            </div>
+            <h2 class="slot-title">Simulador Rápido de Boletas</h2>
           </div>
         </div>
 
-        <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);">Probá combinaciones al instante, guardá tus favoritas y pasá al Laboratorio para aplicar candados, filtros y ver las 3 agencias más cercanas con ruta.</p>
-
-        <div class="qc-tabs" role="tablist" aria-label="Elegir juego para simular">
+        <div class="qc-tabs slot-tabs" role="tablist" aria-label="Elegir juego para simular">
           <button type="button" class="qc-tab active" role="tab" aria-selected="true" data-hsim-game="quini6">Quini 6</button>
           <button type="button" class="qc-tab" role="tab" aria-selected="false" data-hsim-game="lotoPlus">Loto Plus</button>
           <button type="button" class="qc-tab" role="tab" aria-selected="false" data-hsim-game="brinco">Brinco</button>
           <button type="button" class="qc-tab" role="tab" aria-selected="false" data-hsim-game="loto5">Loto 5</button>
-        </div>
-
-        <div class="hero-sim-stage">
-          <div id="hero-sim-balls" class="bolillas-row compact" aria-live="polite">
-            <span class="bolilla c-green">04</span>
-            <span class="bolilla c-red">12</span>
-            <span class="bolilla c-blue">18</span>
-            <span class="bolilla c-teal">27</span>
-            <span class="bolilla c-amber">33</span>
-            <span class="bolilla c-purple">41</span>
-          </div>
-          <div id="hero-sim-meta" class="hero-sim-meta">
-            <span class="badge badge-info">Suma: 135</span>
-            <span class="badge badge-ultimo">Pares: 3 / Impares: 3</span>
-          </div>
-        </div>
-
-        <div class="hero-sim-actions">
-          <button id="hero-sim-gen" type="button" class="btn btn-primary">Generar jugada</button>
-          <button id="hero-sim-save" type="button" class="btn btn-amber">Guardar</button>
-        </div>
-
-        <div class="qc-footer-link" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-          <a id="hero-sim-lab-link" href="/simulador.html">Abrir simulador completo →</a>
-          <a href="/simulador.html?ubicacion=auto#agencia-cercana-card">Ver 3 agencias y ruta →</a>
-        </div>
-      </aside>
-    </section>
-
-    <!-- PANEL ÚNICO DE RESULTADOS POCEADOS (Sin contenido duplicado) -->
-    <section id="detalle-sorteos" aria-label="Extractos oficiales e historial de sorteos poceados" style="margin-top:24px;">
-      <div class="section-header-bar">
-        <div>
-          <h2 class="section-heading">Resultados de Sorteos Poceados</h2>
-          <p style="margin:4px 0 0;color:var(--muted);font-size:0.88rem;">Elegí el juego para ver el último extracto, el Premio Extra del Quini 6, los pozos y el historial.</p>
-        </div>
-        <div class="updated-meta-group">
-          <span id="last-updated" class="updated-badge">Actualizando datos...</span>
-          <button type="button" id="btn-refresh-resultados" class="btn btn-outline btn-sm" title="Buscar resultados nuevos ahora">Actualizar</button>
+          <button type="button" class="qc-tab" role="tab" aria-selected="false" data-hsim-game="laPoceada">La Poceada</button>
+          <button type="button" class="qc-tab" role="tab" aria-selected="false" data-hsim-game="quinielaPlus">Quiniela Plus</button>
         </div>
       </div>
 
-      <div id="game-pills" class="subnav-pills"></div>
+      <div class="slot-body">
+        <div class="slot-window-col">
+          <div class="slot-reel-frame">
+            <div class="slot-payline" aria-hidden="true"></div>
+            <div id="hero-sim-balls" class="slot-reels-row" aria-live="polite">
+              <div class="slot-reel"><span class="slot-reel-num">04</span></div>
+              <div class="slot-reel"><span class="slot-reel-num">12</span></div>
+              <div class="slot-reel"><span class="slot-reel-num">18</span></div>
+              <div class="slot-reel"><span class="slot-reel-num">27</span></div>
+              <div class="slot-reel"><span class="slot-reel-num">33</span></div>
+              <div class="slot-reel"><span class="slot-reel-num">41</span></div>
+            </div>
+          </div>
 
+          <div class="slot-bottom-strip">
+            <div id="hero-sim-meta" class="hero-sim-meta">
+              <span class="badge badge-info">Suma: 135</span>
+              <span class="badge badge-ultimo">Pares: 3 / Impares: 3</span>
+            </div>
+            <div class="slot-coin-plate" aria-hidden="true">
+              <span class="coin-slot-slit"></span>
+              <span>FICHA · RECREATIVO</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="slot-controls-col">
+          <div class="slot-action-stack">
+            <button id="hero-sim-gen" type="button" class="btn slot-spin-btn">
+              <span class="spin-icon" aria-hidden="true">↻</span>
+              <span>Tirar palanca</span>
+            </button>
+            <button id="hero-sim-save" type="button" class="btn slot-save-btn">Guardar jugada</button>
+            <div class="slot-links">
+              <a id="hero-sim-lab-link" href="/simulador.html">Abrir simulador completo →</a>
+              <a href="/simulador.html?ubicacion=auto#agencia-cercana-card">Ver 3 agencias y ruta →</a>
+            </div>
+          </div>
+
+          <button type="button" id="slot-lever-btn" class="slot-lever" aria-label="Tirar de la palanca para girar los rodillos" title="Tirar de la palanca">
+            <span class="lever-base"></span>
+            <span class="lever-arm">
+              <span class="lever-knob"></span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- EXTRACTO DEL JUEGO SELECCIONADO EN EL PANEL SUPERIOR -->
+    <section id="detalle-sorteos" aria-label="Extracto del sorteo seleccionado" style="margin-top:28px;">
       <div id="sorteos-root">
         <div class="card">
           <div class="skeleton skeleton-line w-40"></div>
@@ -315,71 +370,38 @@
       </div>
     </section>
 
-    <!-- ESTADÍSTICAS PROPIAS DE PORTADA + ACCESOS A SECCIONES DEDICADAS (Sin clonar subpáginas) -->
-    <section class="home-bottom-grid" aria-label="Estadísticas recientes y accesos al portal">
-      <article id="estadisticas" class="bento-card accent-forest">
+    <!-- ESTADÍSTICAS PROPIAS DE PORTADA (Todos los juegos poceados + Quinielas) -->
+    <section class="home-bottom-grid home-bottom-full" aria-label="Estadísticas de números más salidores">
+      <article id="estadisticas" class="bento-card accent-forest stats-full-card">
         <div class="bento-head">
           <div>
             <h2 class="bento-title">Números más salidores</h2>
-            <p class="bento-subtitle" style="margin:2px 0 0;">Frecuencia real calculada sobre los sorteos históricos cargados</p>
+            <p class="bento-subtitle" id="stats-subtitle" style="margin:2px 0 0;">Frecuencia real calculada sobre los sorteos históricos cargados</p>
           </div>
-          <div class="mini-tabs" id="stats-game-tabs">
+          <div class="mini-tabs stats-tabs-wrap" id="stats-game-tabs" role="tablist" aria-label="Elegir juego para ver estadísticas">
             <button type="button" class="mini-tab active" data-stats-game="quini6">Quini 6</button>
             <button type="button" class="mini-tab" data-stats-game="lotoPlus">Loto Plus</button>
+            <button type="button" class="mini-tab" data-stats-game="telekino">Telekino</button>
             <button type="button" class="mini-tab" data-stats-game="brinco">Brinco</button>
+            <button type="button" class="mini-tab" data-stats-game="loto5">Loto 5</button>
+            <button type="button" class="mini-tab" data-stats-game="laPoceada">La Poceada</button>
+            <button type="button" class="mini-tab" data-stats-game="quinielaPlus">Quiniela Plus</button>
+            <button type="button" class="mini-tab" data-stats-game="quinielas">Quinielas (2 cifras)</button>
           </div>
         </div>
-        <div id="stats-bars-root" class="stats-bars-grid">
+        <div id="stats-bars-root" class="stats-bars-grid stats-bars-4col">
           <div class="skeleton skeleton-line w-80"></div>
           <div class="skeleton skeleton-line w-80"></div>
         </div>
         <p style="margin:0;font-size:0.78rem;color:var(--muted);">Dato meramente estadístico de referencia histórica: cada sorteo es independiente y todas las bolillas mantienen la misma probabilidad.</p>
       </article>
-
-      <div class="portal-cards-grid" aria-label="Otras secciones de El Viejo Timbero">
-        <a class="portal-nav-card" href="/quinielas.html">
-          <div class="portal-nav-head">
-            <strong>Quinielas en Vivo</strong>
-            <span class="live-badge"><span class="live-dot"></span>7 provincias</span>
-          </div>
-          <p>Extractos de 20 premios por turno (Previa a Nocturna) y Tabla de los Sueños del 00 al 99.</p>
-          <span class="portal-nav-cta">Ver quinielas →</span>
-        </a>
-
-        <a class="portal-nav-card" href="/controlar-boleta.html">
-          <div class="portal-nav-head">
-            <strong>Controlar Boleta</strong>
-            <span class="badge badge-info">8 juegos</span>
-          </div>
-          <p>Verificá tus números contra sorteos actuales o anteriores, incluyendo Premio Extra del Quini 6.</p>
-          <span class="portal-nav-cta">Controlar ticket →</span>
-        </a>
-
-        <a class="portal-nav-card" href="/noticias.html">
-          <div class="portal-nav-head">
-            <strong>El Diario del Timbero</strong>
-            <span class="badge badge-warn">Blog</span>
-          </div>
-          <p>Notas editoriales, crónicas de pozos récord, Quini 6 de Fin de Año y actualidad oficial.</p>
-          <span class="portal-nav-cta">Leer notas →</span>
-        </a>
-
-        <a class="portal-nav-card" href="/reglas.html">
-          <div class="portal-nav-head">
-            <strong>Reglas y Probabilidades</strong>
-            <span class="badge badge-ultimo">Guía</span>
-          </div>
-          <p>Cómo se juega cada sorteo, tabla de probabilidades reales y cálculo de impuestos Ley 20.630.</p>
-          <span class="portal-nav-cta">Consultar guía →</span>
-        </a>
-      </div>
     </section>
 
     <!-- RESUMEN BREVE DE PORTADA (Único, no duplicado con reglas.html) -->
     <section class="editorial-section" aria-label="Sobre El Viejo Timbero">
       <h2>¿Cómo aprovechar El Viejo Timbero antes de pasar por tu agencia?</h2>
       <p>Pensamos este portal como un punto de encuentro ordenado para quienes siguen los sorteos oficiales de la Argentina. En lugar de obligarte a recorrer decenas de páginas lentas, reunimos en un solo lugar el extracto claro de cada poceado, un <a href="/simulador.html">Simulador interactivo</a> para explorar combinaciones con tranquilidad y un historial privado en <a href="/mis-jugadas.html">Mis Jugadas</a> para guardar tus boletas habituales y controlarlas con un clic.</p>
-      <p style="margin-bottom:0;">Recordá siempre que El Viejo Timbero es un servicio <strong>informativo e independiente para mayores de 18 años</strong>: no recibimos apuestas ni vendemos tickets. Si decidís jugar tu combinación, hacelo únicamente en agencias oficiales autorizadas de tu provincia y corroborá siempre cualquier acierto contra el extracto definitivo del organismo emisor.</p>
+      <p style="margin-bottom:0;">Recordá siempre que El Viejo Timbero es un servicio <strong>informativo e independiente para mayores de 18 años</strong>: no recibimos apuestas ni vendemos tickets. Las agencias oficiales que figuran en el sitio se muestran de manera <strong>voluntaria, gratuita y sin dinero ni comisiones de por medio</strong>, como un gesto de difusión mutua entre agencias y la comunidad. Si decidís jugar tu combinación, hacelo únicamente en agencias oficiales autorizadas de tu provincia y corroborá siempre cualquier acierto contra el extracto definitivo del organismo emisor.</p>
     </section>
   </main>
 
@@ -401,7 +423,7 @@
       </div>
       <div class="footer-legal-box">
         <p class="footer-legal">
-          <strong>Aviso Legal y Juego Responsable (+18):</strong> El Viejo Timbero es un portal informativo e independiente de consulta recreativa destinado exclusivamente a mayores de 18 años. No somos una entidad oficial de lotería, no vendemos boletos, no recibimos apuestas online ni intermediamos cobros. Ante cualquier discrepancia, siempre tiene validez exclusiva el extracto oficial publicado por cada lotería reguladora.
+          <strong>Aviso Legal y Juego Responsable (+18):</strong> El Viejo Timbero es un portal informativo e independiente de consulta recreativa destinado exclusivamente a mayores de 18 años. No somos una entidad oficial de lotería, no vendemos boletos, no recibimos apuestas online ni intermediamos cobros. La mención o visibilidad de agencias oficiales es <strong>voluntaria, sin pagos ni comisiones</strong>. Ante cualquier discrepancia, siempre tiene validez exclusiva el extracto oficial publicado por cada lotería reguladora.
         </p>
       </div>
       <p class="footer-copy">
