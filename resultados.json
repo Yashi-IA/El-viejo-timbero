@@ -1,5 +1,5 @@
 {
-  "actualizadoEl": "2026-12-19T23:16:09-03:00",
+  "actualizadoEl": "2026-12-20T01:57:12-03:00",
   "poceados": {
     "quini6": {
       "nombre": "Quini 6",
@@ -836,7 +836,7 @@
       "fuente": "Lotería de la Ciudad",
       "fuenteUrl": "https://www.loteriadelaciudad.gob.ar/",
       "estadoFuente": "ok",
-      "pozoProximo": "$ 25.316.000.000",
+      "pozoProximo": "$ 25.821.000.000",
       "rango": [
         0,
         45
@@ -860,20 +860,20 @@
               {
                 "aciertos": "6 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 5.143.174.797,00",
+                "pozo": "$ 5.143.174.797",
                 "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "5 aciertos",
                 "ganadores": 19,
-                "pozo": "$ 1.314.975,00",
-                "premioIndividual": "$ 1.314.975,00"
+                "pozo": "$ 1.314.975",
+                "premioIndividual": "$ 1.314.975"
               },
               {
                 "aciertos": "4 aciertos",
                 "ganadores": 704,
-                "pozo": "$ 7.098,00",
-                "premioIndividual": "$ 7.098,00"
+                "pozo": "$ 7.098",
+                "premioIndividual": "$ 7.098"
               }
             ]
           },
@@ -891,20 +891,20 @@
               {
                 "aciertos": "6 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 3.011.075.423,00",
+                "pozo": "$ 3.011.075.423",
                 "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "5 aciertos",
                 "ganadores": 12,
-                "pozo": "$ 2.082.044,00",
-                "premioIndividual": "$ 2.082.044,00"
+                "pozo": "$ 2.082.044",
+                "premioIndividual": "$ 2.082.044"
               },
               {
                 "aciertos": "4 aciertos",
                 "ganadores": 602,
-                "pozo": "$ 8.301,00",
-                "premioIndividual": "$ 8.301,00"
+                "pozo": "$ 8.301",
+                "premioIndividual": "$ 8.301"
               }
             ]
           },
@@ -922,7 +922,7 @@
               {
                 "aciertos": "6 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 347.985.590,00",
+                "pozo": "$ 347.985.590",
                 "premioIndividual": "Vacante"
               }
             ]
@@ -941,14 +941,14 @@
               {
                 "aciertos": "6 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 64.354.095,00",
+                "pozo": "$ 64.354.095",
                 "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "5 aciertos",
                 "ganadores": 8,
-                "pozo": "$ 8.044.262,00",
-                "premioIndividual": "$ 8.044.262,00"
+                "pozo": "$ 8.044.262",
+                "premioIndividual": "$ 8.044.262"
               }
             ]
           }
@@ -2562,30 +2562,30 @@
           {
             "nombre": "Sorteo Tradicional (00 al 36)",
             "bolillas": [
+              0,
               2,
-              4,
-              5,
-              8,
-              19
+              3,
+              20,
+              33
             ],
             "premios": [
               {
                 "aciertos": "5 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 50.000.000,00",
+                "pozo": "$ 50.000.000",
                 "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "4 aciertos",
                 "ganadores": 12,
-                "pozo": "$ 403.020,00",
-                "premioIndividual": "$ 403.020,00"
+                "pozo": "$ 403.020",
+                "premioIndividual": "$ 403.020"
               },
               {
                 "aciertos": "3 aciertos",
                 "ganadores": 392,
-                "pozo": "$ 1.200,00",
-                "premioIndividual": "$ 1.200,00"
+                "pozo": "$ 1200",
+                "premioIndividual": "$ 1200"
               }
             ]
           }
@@ -10715,6 +10715,33 @@
               "0252",
               "6745",
               "3985"
+            ]
+          },
+          "turista": {
+            "nombre": "Turista",
+            "hora": "22:15",
+            "sorteo": 0,
+            "extracto": [
+              "0273",
+              "8859",
+              "7182",
+              "7396",
+              "4893",
+              "1388",
+              "9322",
+              "1235",
+              "4506",
+              "0150",
+              "1697",
+              "3886",
+              "3861",
+              "7679",
+              "2694",
+              "8209",
+              "6824",
+              "0935",
+              "6409",
+              "1083"
             ]
           }
         }
