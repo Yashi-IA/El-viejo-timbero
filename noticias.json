@@ -1,15 +1,70 @@
 {
-  "actualizadoEl": "2026-12-20T06:34:29-03:00",
+  "actualizadoEl": "2026-12-20T13:14:05-03:00",
   "fuentesConsultadas": 4,
   "destacadoEspecial": {
     "etiqueta": "Sorteo Especial Destacado",
-    "titulo": "Inma, ganadora del Gordo de Navidad en 2025: \"Tardé 3 meses en cobrarlo. Pensé en quitarme la hipoteca, pero solo me dio para reformar el baño\"",
-    "descripcion": "Novedad oficial publicada por El Español sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-    "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNZXFmb3I0eWdMQ0MyQllTUjBDMWtxRHY4VTdlQ0cwb3RGQnEya3pyVVl2UjVLUDJtOEtMRDBMcXNKWmRMRU9HdmFhYTQydEZ0Z1BqR09sVWxnNWVaMXEycmdRS1BsalZVT0NhekpMUUJNT0FjRXpfOXM2Yk0xcVVYaHQwdFFYR2FBeDRjd2E1eE9uVkNGTVdubzNkVHR1RnpNbGhDMU5ZWXVzMFhCU1lnbXFqUkZYY0FPSk9ZQ1lTbk1zXy11djVCRTNaaDFwY0tzT2s4R0dUU2x1V3d3YlNJT1hFd0VIeXloa09OYkpQei1qa3NvQUVjcXhnWnBqNHhwT25BU9IBhAJBVV95cUxNZXFmb3I0eWdMQ0MyQllTUjBDMWtxRHY4VTdlQ0cwb3RGQnEya3pyVVl2UjVLUDJtOEtMRDBMcXNKWmRMRU9HdmFhYTQydEZ0Z1BqR09sVWxnNWVaMXEycmdRS1BsalZVT0NhekpMUUJNT0FjRXpfOXM2Yk0xcVVYaHQwdFFYR2FBeDRjd2E1eE9uVkNGTVdubzNkVHR1RnpNbGhDMU5ZWXVzMFhCU1lnbXFqUkZYY0FPSk9ZQ1lTbk1zXy11djVCRTNaaDFwY0tzT2s4R0dUU2x1V3d3YlNJT1hFd0VIeXloa09OYkpQei1qa3NvQUVjcXhnWnBqNHhwT25BUw?oc=5",
-    "fuente": "El Español",
+    "titulo": "Quini 6 de Navidad: sortearán 3 millones de dólares libres de impuestos y el premio se repartirá sí o sí",
+    "descripcion": "Novedad oficial publicada por La Voz del Interior sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQdkRuVTJLM1BheFdwdm1SOTJzMTZxWnNiSVEwTEZhMHpZc3g0eHVDT2RBeEhDUnR0S3cwU0dRMkNzTmcyVjFmel9UclJYT1F0OUcwX3dJT2xrMEc4VlowT29jM1h3WVV3UkNpTWUzR1pEY1VQZmZwSEJXRkcxeDczeUliUEtqQXNVQ1hnQnRrWTc1YkZVMmNLeTV3ZGJrcmI5TDdRa2RqLUE4TkhEVFprTE81ZVV4TENHTkpUZ041V25NQ1VJSWFzUHNaUQ?oc=5",
+    "fuente": "La Voz del Interior",
     "juegoRelacionado": "quini6"
   },
   "articulos": [
+    {
+      "id": "n-cXVpbmkgNiBkZS",
+      "titulo": "Quini 6 de Navidad: sortearán 3 millones de dólares libres de impuestos y el premio se repartirá sí o sí",
+      "resumen": "Novedad oficial publicada por La Voz del Interior sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "especiales",
+      "etiqueta": "Sorteo Especial",
+      "destacada": true,
+      "fuente": "La Voz del Interior",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQdkRuVTJLM1BheFdwdm1SOTJzMTZxWnNiSVEwTEZhMHpZc3g0eHVDT2RBeEhDUnR0S3cwU0dRMkNzTmcyVjFmel9UclJYT1F0OUcwX3dJT2xrMEc4VlowT29jM1h3WVV3UkNpTWUzR1pEY1VQZmZwSEJXRkcxeDczeUliUEtqQXNVQ1hnQnRrWTc1YkZVMmNLeTV3ZGJrcmI5TDdRa2RqLUE4TkhEVFprTE81ZVV4TENHTkpUZ041V25NQ1VJSWFzUHNaUQ?oc=5",
+      "fecha": "2026-12-20T15:38:29.000Z"
+    },
+    {
+      "id": "n-dGVsZWtpbm8gMj",
+      "titulo": "Telekino 2459: todos los premios del sorteo de este domingo 20 de diciembre",
+      "resumen": "Novedad oficial publicada por La Nación sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "telekino",
+      "etiqueta": "Actualidad",
+      "destacada": false,
+      "fuente": "La Nación",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQY3dQcW5DdV9BWS1PSzV1ZDJHTUZzR3dsekhGbzlORlJkTnpsaFdnMGVYMUV4dmw3VzBIRTNyaGIzTUN6Nk5iVmRCRXV6M2FCcDZ6RGZDWThIZmoxdEFFU25oNzA3QVMyMGpIQ1B1SlNKTVdrTGZDa3V3Uk1yNDVienBXWVZlWENnUlE4REU5Rkw2Vmp2U1RQTHc2T0cwWGFHT0JWc0djRFduR1VNaFJzNThTQmtubktLR1RPRkU5WTV1Zw?oc=5",
+      "fecha": "2026-12-20T13:15:00.000Z"
+    },
+    {
+      "id": "n-cG96b3MgbWlsbG",
+      "titulo": "Pozos millonarios quedaron vacantes en el Loto Plus: qué números salieron",
+      "resumen": "Novedad oficial publicada por NoticiasNet sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "lotoPlus",
+      "etiqueta": "Actualidad",
+      "destacada": false,
+      "fuente": "NoticiasNet",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNZkdIWEtOQXJtZU1WRC1KZFBDZEsxdkZuQVNNcFpGa1FwWG9tcXFDX1JhaTdqQzJhY05OU2dnX2V3UWlBdF8zVF9iZjJoNHB1NDJ4R3FmVFpHZW5MOURlUDR6OV9vS0RyQmdsTURfaHYzZU1TQVgyU1NkRWNIeTcybmdCbmdSU05fNGRtaWk5ZHlOZ2xwNVB2UjNjNzd6VkVnT1lpQ0NBMm5ucGdDWFRmbW1DN29zVk9xd3lOV25UUEROcEFRZlZVR3lB0gHPAUFVX3lxTE1OTWVhdnBWdllKOGtrM1ZNaHkyTGI0bjMxT0xlZW5lbG82R3RHN0o5R1BOVzByUU1RLVUtamZjY3A2T2Q3TmJxbFV1MGU0MEthb2thTXdla29IVkFLZkdwZTdiWG91Ulh2bi1JZDdDR2NDVzdqb3pSZnpBYVFkNXJ5TFlWdk9NTWVOZUtTRkdlRk1NTHBJRDNaeTJlc05iRFNwY1o4T09QWUZtQTFOSk5rdGRGZTJ4dXROeGkxRkN1ZDRHM1hiVlNqMlhSd1pnUQ?oc=5",
+      "fecha": "2026-12-20T12:28:36.000Z"
+    },
+    {
+      "id": "n-cmVzdWx0YWRvcy",
+      "titulo": "Resultados de Telekino: controlá el cartón 2459 y números ganadores del domingo 20 de diciembre",
+      "resumen": "Novedad oficial publicada por Sitio Andino sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "telekino",
+      "etiqueta": "Ganadores",
+      "destacada": false,
+      "fuente": "Sitio Andino",
+      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPSjZ1cXRNVkJPd29uQXh2cDNhVjFsS2FzRHd0YVAyN2gwZjFIWkNBZV9WMnl4QUhhalpReDBTeGxycnUxTElxbzVOWWFqbkgzWXY2SUZQa3dZUzlfNTF0VElpNFhaUE9VWS1tRVB3MkR3eUpaRlBrdFF0dHNsb0EySy0xcGxndDdsNTFVcEEzS3YtbGo5Sy05cE1mV0dWNzdlWnk2V29BSUFMSjA3M29UMkZMSnhYNl9QN2oxVGI4dm8zeHlCY1V1X3RDNzM3YUNFWUtJ0gHYAUFVX3lxTE9IMDdMZUZYa3JQSV90NVd1NFNWZGJLRm53ZE83b3ZqY0E5N2EtQ1BuTTQwUDFNekZSZHk4bWVEaVpVY2dZSkNJSEpjY0RWSERJU1laNUpXOW50ZXk5RFZ5cW1ZUUdaYTZqekdyd2htLXhFZW5Ta3hZUkEyS2N6b3MzdWJfUnJfOTZlcXJGMjZIMnh6WWZEeWdqYW9URjR5ZlprZ296NE05TmZLWTJTRU42eEdOWTZ4SWdLelR5QzhCeUFhUGhPNzdyelJRb1MwZEl0bDBDM0R5aA?oc=5",
+      "fecha": "2026-12-20T11:10:53.000Z"
+    },
+    {
+      "id": "n-cmVzdWx0YWRvcy",
+      "titulo": "Resultados del Brinco hoy: los números ganadores del sorteo 1385 del domingo 20 de diciembre",
+      "resumen": "Novedad oficial publicada por Sitio Andino sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "brinco",
+      "etiqueta": "Ganadores",
+      "destacada": false,
+      "fuente": "Sitio Andino",
+      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPWTZFLVRhMXpDRDU2U1RhaVp3M1k1UDVITi02V3ZiZDRrNTZXVURKRVJKQjZSNEF6N1Z3VzFaLXFFSmtzZEtWMk9OUEozaHMySFg0OHhPUGpQcjBkRVZiYXA3c19OOW9hN1VMR3FTSDlqTjU2R19aNXlnSEJsNjhDbjNsVlNtc1hKd3hVNkY4N3JaTTdzejZid09YblRfbnlFbVYwNmpWNTl3QjcwQTl1NUZPLXE0UW9JM05WV0ExMTdfNUw3TW9HbXVVM0VjQ1NEeW040gHYAUFVX3lxTE5xTzNNSjc5NE1MVTY0a044S2twN1NFa1M2ZUtSNHdIUG1Pdk1SMUFiWUNRT3FXbEtNY2ZWQmVqLXBSQmNRbGJLV2M3dzJCa3VKdkpESXlyRjRRSnFFOXBRLVdja2RmM3lRc1lsQWxpUU5qYkROUTBMM1BqaVA1WG5BVkJyeUZVaDBIRzBVbDZ0Tl9Cd1BCNUQ1WmF3TVhteXpSdnJ2WHkwSU5VRUM3UnlrVkdxTEx1LXByZkk3UzBFeFlJeVJFSV8wSWtlZTNETzNZLVFaNmwzTQ?oc=5",
+      "fecha": "2026-12-20T11:05:00.000Z"
+    },
     {
       "id": "n-aW5tYSBnYW5hZG",
       "titulo": "Inma, ganadora del Gordo de Navidad en 2025: \"Tardé 3 meses en cobrarlo. Pensé en quitarme la hipoteca, pero solo me dio para reformar el baño\"",
@@ -18,19 +73,8 @@
       "etiqueta": "Sorteo Especial",
       "destacada": true,
       "fuente": "El Español",
-      "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNZXFmb3I0eWdMQ0MyQllTUjBDMWtxRHY4VTdlQ0cwb3RGQnEya3pyVVl2UjVLUDJtOEtMRDBMcXNKWmRMRU9HdmFhYTQydEZ0Z1BqR09sVWxnNWVaMXEycmdRS1BsalZVT0NhekpMUUJNT0FjRXpfOXM2Yk0xcVVYaHQwdFFYR2FBeDRjd2E1eE9uVkNGTVdubzNkVHR1RnpNbGhDMU5ZWXVzMFhCU1lnbXFqUkZYY0FPSk9ZQ1lTbk1zXy11djVCRTNaaDFwY0tzT2s4R0dUU2x1V3d3YlNJT1hFd0VIeXloa09OYkpQei1qa3NvQUVjcXhnWnBqNHhwT25BU9IBhAJBVV95cUxNZXFmb3I0eWdMQ0MyQllTUjBDMWtxRHY4VTdlQ0cwb3RGQnEya3pyVVl2UjVLUDJtOEtMRDBMcXNKWmRMRU9HdmFhYTQydEZ0Z1BqR09sVWxnNWVaMXEycmdRS1BsalZVT0NhekpMUUJNT0FjRXpfOXM2Yk0xcVVYaHQwdFFYR2FBeDRjd2E1eE9uVkNGTVdubzNkVHR1RnpNbGhDMU5ZWXVzMFhCU1lnbXFqUkZYY0FPSk9ZQ1lTbk1zXy11djVCRTNaaDFwY0tzT2s4R0dUU2x1V3d3YlNJT1hFd0VIeXloa09OYkpQei1qa3NvQUVjcXhnWnBqNHhwT25BUw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOcjhqTWZUSUVrbnN0Z2JqN05FcUJIdjNTTzNBS3drTi1VZUJSUldkTU1SNk1wZnBNUEN5MkRpbjNpSk8tYTNaOGVneWl3b2FmcHpnQ3kyaHhVTVRSeGdLUW45dHhhMkRHRWdZSks4LW45NVlhTnBjaEloSC1LajRGMWJRb0tqSUIwajZQMTRMelBDeVpLOVRTZnhXWlk4OXFnQjNfQUhKaUIxQ004UDFvUXBwSmttbmVVZEoxbFJkaDVhcHUwQTFPUkdYZGhTRVdYTzVteTM1ZlhXb3lHbkg4R3Y3bmVpMV9ET2RrTGlnNjdKZWV5djRPTUZIMjdMTlnSAYQCQVVfeXFMTWVxZm9yNHlnTENDMkJZU1IwQzFrcUR2OFU3ZUNHMG90RkJxMmt6clVZdlI1S1AybThLTEQwTHFzSlpkTEVPR3ZhYWE0MnRGdGdQakdPbFVsZzVlWjFxMnJnUUtQbGpWVU9DYXpKTFFCTU9BY0V6XzlzNmJNMXFVWGh0MHRRWEdhQXg0Y3dhNXhPblZDRk1Xbm8zZFR0dUZ6TWxoQzFOWVl1czBYQlNZZ21xalJGWGNBT0pPWUNZU25Nc18tdXY1QkUzWmgxcGNLc09rOEdHVFNsdVd3d2JTSU9YRXdFSHl5aGtPTmJKUHotamtzb0FFY3F4Z1pwajR4cE9uQVM?oc=5",
       "fecha": "2026-12-20T06:46:18.000Z"
-    },
-    {
-      "id": "n-ZWwgZ29yZG8gZG",
-      "titulo": "El Gordo de Navidad ya no se destina a ‘tapar agujeros’: los españoles prefieren comprar una vivienda antes que pagar deudas",
-      "resumen": "Novedad oficial publicada por Infobae sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "especiales",
-      "etiqueta": "Sorteo Especial",
-      "destacada": true,
-      "fuente": "Infobae",
-      "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOU0RIWFdJc0xmNmp3YWFWUURGSU80NG1iWlVISkwxOTVSQnJ5cmtIdDk5TkszTkVrNXNTLThTM0p5RmdjMmpaSUpxSUFrVUJfWUlxSE5pLXF4ZzNKM2RjT2RGZXhIUzVZSkJRUmlqV3JMUEtPaEVoX055MTZCdE40RWxJRUk0SGZTVlpYTlFFUVhwOW1ZWnh4OWo2SlU5X04zTTVnWm5DekdqUmZDQ0t6eXlmWEdGclB3SU9SZDJxRGV0ZTg2TWxDZVFSaTU4SGFPOW1SbWFCQ3k3T2hkNXMzc2E4ZHpqdUcxNEhiWmk1Tk13Y2poVHRF0gGSAkFVX3lxTE9lSGtqRTZpREc4d0o5VjFQcTVaNzhHVFA1OTBPWUJiaE5MT1ZjNnVqbElZQWlvOTNmMWRKNjNJeVgxY1UxWjluU05qeE14WmlZcW9FenRQb0szOGF6TlV6RnlTc3NTOU82Q1hHZjNDeElBMVVkMmowcjQzeU84UENwcEV1cTYzWlJDMHBOZk9SemctYmRhakExRW5QRXlMX2c4eGJtMHhiNm0tT3BaYTFWbXpsTEJUb2ZZQ3VzVUVPZU9wRW0zTUxQaEVBT3BtdFpadEZ6Y0lhV2czbDEzMEpiWC1XbjJncVVrdU81WXM0WnFfQUVuYWVraTZ0SXhEejlNQTEwTHFRbG83NVlmRnVXdFE?oc=5",
-      "fecha": "2026-12-20T06:00:00.000Z"
     },
     {
       "id": "n-bHVjaWEgeSBrZX",
@@ -77,17 +121,6 @@
       "fecha": "2026-12-19T14:08:59.000Z"
     },
     {
-      "id": "n-ZWwgZGVjaW1vIH",
-      "titulo": "El décimo que llevó una sustituta y dejó el Gordo de Navidad en un juzgado de Fuerteventura",
-      "resumen": "Novedad oficial publicada por La Provincia sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "especiales",
-      "etiqueta": "Sorteo Especial",
-      "destacada": true,
-      "fuente": "La Provincia",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPc0R6VnJ0YzJfM2FGNnRyeTcwZlFWVDQ3eDhDT3NGRHA0Zmk4bk9rU0UzcDUzakpYcVFsSDVGNUxzRjA2Rm1sUVUxYkd6V2tnU1paTXNuYUZ1US04VkZTeTdfX1BpM0txSmVid2doOTB0b3ZSOC15QjhtUGtlMV9jSHZlTzNTbElVR1Z5TWdyR0lXR01ZNXBkZTFpWWktOUtmTFHSAacBQVVfeXFMTVBaQ29ZVnpVc3UxRVNGbjZweUVKQ2t5RG9rcXlpeE1LazdaX3NtdjRaUEhMVGRQeDB6aEdnZXN4c05LbXRtMVhiQ01LSkJ2SzZ2NU5wLV92WkJLZWc0dTNrUVBMbnhNcDc5OHhFbmNUeWo3ZkRjWTBnRktMMTlRNXhVQTRYUFRCRWZRWmJJWlFpMG44Z0dRRUktelNJYlBydjBmUnlKVUk?oc=5",
-      "fecha": "2026-12-19T13:00:16.000Z"
-    },
-    {
       "id": "n-cXVpbmkgNiBkZS",
       "titulo": "Quini 6 de Navidad: cómo será el sorteo de 3 millones de dólares con Soledad Pastorutti",
       "resumen": "Novedad oficial publicada por Aire de Santa Fe sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
@@ -97,6 +130,17 @@
       "fuente": "Aire de Santa Fe",
       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOUjU3ZU1zMGsyRUxBSktfTEljdnpoT0NLcjVxMVg0ZkxsamRJMTgzVDl4NXB0c2xMak53cElYenFObGpSYzQ2UmozN2tNTkh4UnBwS21vZ0hrd2llU0xqdF9DQmFQSkpkcUhrbjIzTy1ZTkN2M1ROcFQ5X0o0V1ZzcDRpS21sWTNhQUJjbEZuQVJNMEpDak1CUWVUY0JWUTZiQ3JKd3lMazdCeXVYcXF6djlVNW9hTzk4NzZVREUydExpMDA?oc=5",
       "fecha": "2026-12-19T12:15:00.000Z"
+    },
+    {
+      "id": "n-Y3VhbmRvIHNlIH",
+      "titulo": "Cuándo se sortea el Gordo de Navidad 2026: todo lo que hay que saber",
+      "resumen": "Novedad oficial publicada por La Nación sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "especiales",
+      "etiqueta": "Sorteo Especial",
+      "destacada": true,
+      "fuente": "La Nación",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOenRGMzlINW16V05wSUZvLVlSYzhPaVlQWkF0M2VDaW0zU2pzRGF4STlaRXFFREJoeDh2bWM0SENnV0k2VEt4QmtCaVNhUUxPMjIyTzQ2RUJzM2xsbW9Ea2ZPTHdqcUE2Q0tseFNjeFZScUJkZU9pZUVhZ1N1VVhBQTJqLTNWUi10TlB3SllTcnVmWm5Tdm5Uam1JblZZNFllVnYzZllKdnl2Y2VtLVR3MUlLRlkwUkN1?oc=5",
+      "fecha": "2026-12-19T11:46:00.000Z"
     },
     {
       "id": "n-ZXN0ZSBkb21pbm",
@@ -130,6 +174,17 @@
       "fuente": "Diario Mendoza",
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQbm1nQ1ZmSTB4QnhYeFRvTFkzOGVpaDR1TmY2a3g5a21GOVBfZl9QOV9URjdnVHpuLVlpVUx5X0xnX0dXUzRreW5iUmtYSWpmMjg1OHFBWWNnWE5kUjVQT3JhWVJOMlczVV91a3hTS3ZWRWdIeExfc3QzeGdQT2xsYko5QXEya1hMZ05kYS1pcWNIMGQxa3hxQzFwVGxkUUhVNWN0dm1VZ2RRdUVMLUVQZGxIMFplbC1oVEh1QXZwcnRWUzRs0gHKAUFVX3lxTE5FMjZNNk85RVdvWjcyVDFHd3J1aElpbVV3Z19yUmJtbl9tazgtZGNISF9CanJGX0lVbDNKUzJsUjRNbXlHNEdob1VaNzhRV3dLeFFabUJGWV9vSUV5RnprbHdINTVPdEtqOVdITHY3bE9OeGt0bW5MUDZkSUU0YkJOQnZzUXNSeW0wX2pObHphT2VvbE5hZFk3TjJGX3N3anVVWjhEVUNVamlsMnd5ODNXR2F0N0hvSTZFbzRfRG5uMXdVeFA5Sk50NHc?oc=5",
       "fecha": "2026-12-18T16:00:00.000Z"
+    },
+    {
+      "id": "n-cXVpbmkgNiBkZS",
+      "titulo": "Quini 6 de Navidad: cuándo y a qué hora se sortean los 3 millones de dólares",
+      "resumen": "Novedad oficial publicada por MDZ Online sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "especiales",
+      "etiqueta": "Sorteo Especial",
+      "destacada": true,
+      "fuente": "MDZ Online",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNVTJGX2VQbHhzb3MyNnNWY19IQTk2S0daa0RYMjRsb01tQ19LOG11dGpOeEJYRU1aMVNkVWVhcHFEelpSVUR0UEhIcjF4c3pLZGtJeVJpUFhnRXRIZTVFakJLSnR1RUdPVWlxR1BrZ3YyV1VWZXc3NEFocDFmeUR0N2JoY1lWOXZkMnBqQ0lqMlp4SWNRQ25qYWZLb2hVQUV6d2ZNb3JfWVlLMmUzeTN6ZEh2NFB5dnRKUnBCS08wbzVQV1dia2lYd2dn?oc=5",
+      "fecha": "2026-12-18T12:19:31.000Z"
     },
     {
       "id": "n-cXVpbmllbGEgbm",
@@ -178,11 +233,11 @@
     {
       "id": "n-cXVpbmllbGEgbm",
       "titulo": "Quiniela Nacional: resultado del sorteo de la Vespertina de hoy, jueves 17 de diciembre",
-      "resumen": "Novedad oficial publicada por Clarín sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "resumen": "Novedad oficial publicada por Clarin.com sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
       "categoria": "quinielas",
       "etiqueta": "Actualidad",
       "destacada": false,
-      "fuente": "Clarín",
+      "fuente": "Clarin.com",
       "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNbkcwVVdBUDNjUnozRmhWYnRPejB0d0JuSkdiSmVaVWNZd1lfQlpXdFk1OHkxeTF5eXgyMWxJOHJCOVQzdGQzNDhqNkxkQnM1T1pDUjdYakJQQVRWR21RU29aMWkwU1FnZjR2RGoxU1ItOGVxb1l4YmNtMC1Sb0pkZVNRQ3F1MXZnTXhHRExwUjlwRllDOFdxdUdoVUN5ZWVqeS1seWtHWGE4UzNQQ2xyeWUtd2xnS3A1V1pVMjlXb21tS1MxZDRIR09oTdIB0AFBVV95cUxOZllFZGNMaFZFUThDSEp2d0FnTTEyUUNxMmlhZlJiZ0V4S3FoTUI5WXdmNkxCMmdFNTllOGJHQmtaU2xHWWNKcDltdV90ekNWeF9WTWQyWWl3anBkZF9CcUswRExSYWFrQktzeWhQLVhjWC1JRUhmekx2dU9nSVhsUlhCbllOc2xwc19PT3VsR0hTYVN6ME9Kd2FYRjE4M2F1anpoVkxGWGRuemRpQkYyTzVVcjlESFRsN0JKcXlIQTRqZmdKU0NSQTFjNHVoS1lE?oc=5",
       "fecha": "2026-12-17T21:44:14.000Z"
     },
@@ -218,61 +273,6 @@
       "fuente": "Elonce.com",
       "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNQTE1YXNEODFMSzdySGdqSGdSakhOakIyMThFdjllaWtrb2w5UC05RFpCWEI3bVMzcFBPU19IYWdXcHMweXZlcGExc2cySUJjUmkzVk52cVJWbGVVamprLTF4MDJta2U1dkgyVkxyM3RCX3FpMVNmSTB4SE9ZdWVUTkU3M2FaNEVSdjZ2azJpWkpfeWh6TEdfQzE0RTQ1QWFYOElLZVkxSG9pb0t1U3VXNG5kYUowYnZ0MTQya0Q3LS1HeWtIbUZ6Z9IBwgFBVV95cUxQamhvaFI5b0RPOXhqcFE3WlB2c0RENEJVNHN2ZDQzbnQzT3J4SUpOZ0cxN2RUdlVUd2Fqb0UwbVVvZ0M4YmtyNXQ1MlJoNzlnUlNwamV4WVM0MGVTY3UzZC1faWEydzVDd1BMaVdER2RNY3E4RDlaN2hYTVBQTmhjUG5DT00tR1dFT3I0SGVhRWxYaVdEV1FvZTdvU0NqVVk4X0V0ZC1hckxzeHJTNlFEOWJuSk4yUnRPbV9qQVBtUTJKdw?oc=5",
       "fecha": "2026-12-17T16:24:02.000Z"
-    },
-    {
-      "id": "n-cXVpbmkgNiBkZS",
-      "titulo": "Quini 6 de Navidad: Este domingo, 3 millones de dólares salen sí o sí",
-      "resumen": "Novedad oficial publicada por Perfil sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "especiales",
-      "etiqueta": "Sorteo Especial",
-      "destacada": true,
-      "fuente": "Perfil",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOWnBrS1J4a0stS1NNX3lVSF9JRm1mVlRLQVFvOEYzeDNKdFRtRXliU0tqbnR5QXc3dEdOYUdBS0JZMi01a3pMUjFWel8wVmxDY3hORmRYZGdObHpOejd4VGpWRktWcVFOZ1pTY0tqMXFYTElsRkp3ek9VaUkxZ01tY2xJekF1TUhYeFh1Y0N1Qm9zZ3J6aHRQWjd3dWNRS3FaRTR1cUhXQVdtZFMwVU9HNTE2OA?oc=5",
-      "fecha": "2026-12-17T16:01:45.000Z"
-    },
-    {
-      "id": "n-cXVpbmllbGEgbm",
-      "titulo": "Quiniela Nacional: resultado del sorteo de la Primera de hoy, jueves 17 de diciembre",
-      "resumen": "Novedad oficial publicada por Clarín sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "quinielas",
-      "etiqueta": "Actualidad",
-      "destacada": false,
-      "fuente": "Clarín",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPYnJNYjE3TGlaaHlsVWY2MXpBbzdVVndzMlJHc19lNkJKeVctWUUzZzB5TmxURkRHaVJHTXBMUlJ6Wnh2R1dnNHdkTzhUcVVpNDV3cnR5OWhVV2d2SzJXOEhEMVpGNldlSDVuWUtKd1NkM0plWTJ1X1A1dTdMdXl0LUM1SWhsR21pb24zX3lJWHJVUmthM1BSVnVPbnMwVWFXdEpXYVUyemlwTnJCUi1EYmhZbHdwU3BZVDdDNVZtejJhdERVUTBr0gHMAUFVX3lxTE9yOWVwZW9HbERmZlFGYUkwZ3IwNXRvRlM0b3pER1loNkZleFdPdXB4eHdJUHZWN00zM2h5czhKUW81Q3NON2F0azlFUU9pd1NfQWQyQk5KM1haa0Q0Zk5qZHNzUEEyTUZxRi1iMnRPd1UxQ3YzNVpWbVVTVlBzMWdFS0hlcFVvd01WZ3dTdC1rd2J4UVNnY25wem9FT3ptUk5GaHdZakZtQ0JQWDVIazR6SF96UVFDRnVLNE12LTMtSDh4Z21JUFFqd2pLYg?oc=5",
-      "fecha": "2026-12-17T15:19:52.000Z"
-    },
-    {
-      "id": "n-YXBvc3RhZG9yIG",
-      "titulo": "Apostador de San Juan ganó más de $30 millones en el Quini 6",
-      "resumen": "Novedad oficial publicada por Diario de Cuyo sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "quini6",
-      "etiqueta": "Ganadores",
-      "destacada": false,
-      "fuente": "Diario de Cuyo",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQQy0waEMzR3h6M1VYNlhLZmdLQnFWMFZDa1VYMFlZTk9LdXNIV25LSnYzTEZ5NXAtWklJcnllbENST0o3UnVkeER5ZkozYmRVMDVMVVJiZzZudlI3RGtoTnVIcTBNN1FpSnF3eTBKMkh5X3U5V09RWkhYQ04tRjM3Uy1IOTJEUnlpOGVSQmN5bmdpSy1rSVg3dS0xNnk0Zlc5MFE?oc=5",
-      "fecha": "2026-12-17T14:07:41.000Z"
-    },
-    {
-      "id": "n-dW4gYXBvc3RhZG",
-      "titulo": "Un apostador sanjuanino ganó más de $30 millones en el Quini 6",
-      "resumen": "Novedad oficial publicada por DameNoticias sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "quini6",
-      "etiqueta": "Ganadores",
-      "destacada": false,
-      "fuente": "DameNoticias",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQd0lOVDdXRTU2d3BhQXIxc0hDNkYyckhOYUw5ODNJOWV5Q0FXakZHMjRqbUJuLWdOaGpNMWpGT1dkSFo3eHRiZUJNMVR1eGEwNHhDcFpWRC1oV2VfTnBUQ0lUeWdMeEtEWUlJUnZ3QzhjeXlhMWcwU0FJbG5OR0Q4RVpRWmp3Y1JTWDQzSVB1OGJtTGowSWhtU2swNzVmbHFtbmJCRQ?oc=5",
-      "fecha": "2026-12-17T13:31:30.000Z"
-    },
-    {
-      "id": "n-dW4gc2FuanVhbm",
-      "titulo": "Un sanjuanino ganó más de $30 millones en el Quini 6: dónde se vendió la boleta",
-      "resumen": "Novedad oficial publicada por Diario 13 San Juan sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "quini6",
-      "etiqueta": "Ganadores",
-      "destacada": false,
-      "fuente": "Diario 13 San Juan",
-      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPYTIycjBtRnZMYWp4SXZUZDl6NmVnZmYxb05ZZ0xacHR6OG9JaXduVmROVm5iYzBQOFFyamFKMFRBUWZ2MEItQ002emY1bW5pTUZVZWdIZ3gzVjFIcGNOX1lMVnVwN0gwLUxkRFUyTk1zQ24wUExlWmd6T3loSFlkNWZhRUp2dUhmdUhKLUI2TWRoanlEYjZSSEMzMHVtX1NWRnhxSEVIY2NYRFRvUGZJbkYzY0dfdE9SM3V5NlBjenYxTFpsVW9QcVdSME5mVEJFdlJMM056cjYyWi1hWEHSAewBQVVfeXFMTXlUVlpqZDJNb25LVWRKWHlrT3E1N2FMVVdzMnZyTFRyMmhmcU11YUlkYVZYS1FBZVoxc3hyMmhyWXozRU1zTEtfWmVNNUF1Rkl3YnVCWUhCbXBjU1B0aV9mUDdaS2JhZEQzeGg0Nm5hMkphamNBSDNpUEloeUNVQWZNbWtub2FudlBXOE9sRXgzZzh0cWUyQ1hCbjRPQUZBMkhLNHVlcmNaTGYzOEhid2hTRGJnYkw0dDlHZ2k1a2ctX3pYcTRseV9sUmF6enlqYjgtWk9BTHZReFNXZkN0NmVYRUxhNzhPZGdyR2I?oc=5",
-      "fecha": "2026-12-17T13:25:32.000Z"
     }
   ]
 }
