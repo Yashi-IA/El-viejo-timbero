@@ -515,7 +515,15 @@ export function triggerGpsAgencyLookup({ silent = false } = {}) {
       });
     },
     () => {
-      if (!silent) showToast('No pudimos acceder al GPS. Escribí tu barrio o dirección para ver las 3 agencias.');
+      if (!silent) {
+        showToast('No pudimos acceder al GPS. Escribí tu barrio o dirección para ver las 3 agencias.');
+        const panel = document.getElementById('agency-results-panel');
+        if (panel) {
+          panel.hidden = false;
+          panel.innerHTML = `<div class="result-box" style="margin-top:0;">No pudimos obtener tu ubicación automática (permiso denegado o tiempo agotado). Escribí tu <strong>calle, barrio o ciudad</strong> arriba y tocá <strong>Ver 3 agencias y ruta</strong>.</div>`;
+        }
+        document.getElementById('agencia-zona-input')?.focus();
+      }
     },
     { timeout: 7000, enableHighAccuracy: false, maximumAge: 180000 }
   );

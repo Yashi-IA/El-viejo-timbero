@@ -83,19 +83,36 @@ export function updateJackpotTicker(data) {
   const el = document.getElementById('ticker-text');
   if (!el || !data?.poceados) return;
 
-  const q6 = data.poceados.quini6;
-  const lp = data.poceados.lotoPlus;
-  const tk = data.poceados.telekino;
-  const parts = [];
+  const order = [
+    ['quini6', 'Quini 6'],
+    ['lotoPlus', 'Loto Plus'],
+    ['telekino', 'Telekino'],
+    ['brinco', 'Brinco'],
+    ['loto5', 'Loto 5 Plus'],
+    ['laPoceada', 'La Poceada'],
+    ['quinielaPlus', 'Quiniela Plus']
+  ];
 
-  if (q6?.pozoProximo) parts.push(`Quini 6: <strong>${formatPozo(q6.pozoProximo)}</strong>`);
-  if (lp?.pozoProximo) parts.push(`Loto Plus: <strong>${formatPozo(lp.pozoProximo)}</strong>`);
-  if (tk?.pozoProximo) parts.push(`Telekino: <strong>${formatPozo(tk.pozoProximo)}</strong>`);
+  const parts = [];
+  for (const [key, fallbackLabel] of order) {
+    const g = data.poceados[key];
+    if (!g) continue;
+    const label = g.nombre || fallbackLabel;
+    const pozo = g.pozoProximo ? formatPozo(g.pozoProximo) : '';
+    const fecha = g.ultimo?.fecha ? formatFechaAR(g.ultimo.fecha) : '';
+    const dateHtml = fecha ? `<span class="ticker-date">(${fecha})</span>` : '';
+    if (pozo) {
+      parts.push(`<span class="ticker-item">${label}: <strong>${pozo}</strong> ${dateHtml}</span>`);
+    } else if (fecha) {
+      parts.push(`<span class="ticker-item">${label}: <strong>Último ${fecha}</strong></span>`);
+    }
+  }
 
   if (parts.length > 0) {
-    const html = parts.join('<span class="ticker-sep">•</span>') + '<span class="ticker-sep">•</span>Resultados actualizados';
+    const groupHtml = parts.join('<span class="ticker-sep">•</span>') + '<span class="ticker-sep">•</span>';
+    const marqueeHtml = `<span class="ticker-marquee-track"><span class="ticker-group">${groupHtml}</span><span class="ticker-group" aria-hidden="true">${groupHtml}</span></span>`;
     el.textContent = '';
-    renderProtectedShadow(el, `<span class="ticker-inline">${html}</span>`, { inline: true });
+    renderProtectedShadow(el, marqueeHtml, { inline: true });
   }
 }
 

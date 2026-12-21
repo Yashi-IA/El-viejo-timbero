@@ -348,7 +348,7 @@ function updateStatsAndPreview() {
 
       stats.innerHTML = `
         <div class="sim-stats-badges">
-          <span class="badge badge-info">Suma: ${suma} <small>(teórico ~${math.sumCenter})</small></span>
+          <span class="badge badge-info">Suma: ${suma}&nbsp;<small class="sim-teorico-note">(teórico ~${math.sumCenter})</small></span>
           <span class="badge badge-ultimo">Pares ${pares} / Impares ${uniqueValid.length - pares}</span>
           <span class="badge badge-warn">Altos ${altos} / Bajos ${uniqueValid.length - altos}</span>
           <span class="badge badge-neutral">Premio mayor: ${escapeHtml(probMayor.oneIn)}</span>
@@ -801,6 +801,33 @@ function renderQuinielaVarianza() {
 // LECTOR DE PREMONICIONES Y SUEÑOS
 // ============================================================================
 
+function getSuenoSvg(numRaw) {
+  const num = pad2(Number(numRaw) || 0);
+  const st = 'stroke="#6b4423" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+  const fl = 'fill="#6b4423"';
+  const map = {
+    '01': `<path d="M24 10c0 0-9 10.5-9 17a9 9 0 0 0 18 0c0-6.5-9-17-9-17Z" ${st}/><path d="M20 27a4 4 0 0 0 4 4" ${st}/>`,
+    '05': `<path d="M15 24l-1-9 6 4h8l6-4-1 9a9 9 0 0 1-18 0Z" ${st}/><circle cx="20.5" cy="24.5" r="1.3" ${fl}/><circle cx="27.5" cy="24.5" r="1.3" ${fl}/><path d="M22.5 28h3l-1.5 1.8L22.5 28Z" ${fl}/>`,
+    '06': `<circle cx="16.5" cy="19.5" r="2.6" ${st}/><circle cx="21.5" cy="14.5" r="2.6" ${st}/><circle cx="26.5" cy="14.5" r="2.6" ${st}/><circle cx="31.5" cy="19.5" r="2.6" ${st}/><path d="M24 23c-4 0-7.5 3.6-7.5 7.4 0 2.5 1.8 4.1 4 4.1 1.4 0 2.3-.8 3.5-.8s2.1.8 3.5.8c2.2 0 4-1.6 4-4.1C31.5 26.6 28 23 24 23Z" ${st}/>`,
+    '14': `<path d="M16 12h16l-2 13a6 6 0 0 1-12 0l-2-13Z" ${st}/><path d="M24 31v7M19 38h10" ${st}/><path d="M17.5 19h13" ${st}/>`,
+    '15': `<circle cx="24" cy="17" r="5.5" ${st}/><path d="M14 36a10 10 0 0 1 20 0" ${st}/>`,
+    '16': `<circle cx="24" cy="28" r="8.5" ${st}/><path d="M24 11l4.5 5-4.5 3.5L19.5 16 24 11Z" ${st}/>`,
+    '21': `<circle cx="24" cy="16" r="5" ${st}/><path d="M15 36l9-12 9 12H15Z" ${st}/>`,
+    '24': `<path d="M24 11l9 7-3 14H18l-3-14 9-7Z" ${st}/><path d="M21 21h6M20 27h8" ${st}/>`,
+    '31': `<circle cx="24" cy="24" r="5.5" ${st}/><path d="M24 11v3M24 34v3M11 24h3M34 24h3M14.8 14.8l2.1 2.1M31.1 31.1l2.1 2.1M33.2 14.8l-2.1 2.1M16.9 31.1l-2.1 2.1" ${st}/>`,
+    '32': `<rect x="11" y="16" width="26" height="16" rx="2.5" ${st}/><circle cx="24" cy="24" r="3.5" ${st}/><circle cx="15.5" cy="20" r="1" ${fl}/><circle cx="32.5" cy="28" r="1" ${fl}/>`,
+    '45': `<path d="M16 12h16l-1.5 11.5a6.5 6.5 0 0 1-13 0L16 12Z" ${st}/><path d="M24 30v8M18.5 38h11" ${st}/>`,
+    '48': `<path d="M24 12a9 9 0 0 0-9 9c0 3 1.4 5.5 3.5 7.2V33h11v-4.8c2.1-1.7 3.5-4.2 3.5-7.2a9 9 0 0 0-9-9Z" ${st}/><circle cx="20.5" cy="21" r="1.6" ${fl}/><circle cx="27.5" cy="21" r="1.6" ${fl}/><path d="M22 33v3M26 33v3" ${st}/>`,
+    '50': `<path d="M12 28c0-7 5.5-11 12-11s12 4 12 11a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4Z" ${st}/><path d="M19 20l2 3M24 18l1 4M29 20l-1 3" ${st}/>`,
+    '79': `<rect x="12" y="19" width="24" height="10" rx="5" ${st}/><circle cx="19" cy="24" r="1.8" ${fl}/><circle cx="29" cy="24" r="1.8" ${fl}/>`,
+    '81': `<circle cx="24" cy="20" r="2.8" ${st}/><circle cx="24" cy="14" r="2.8" ${st}/><circle cx="18.8" cy="17.8" r="2.8" ${st}/><circle cx="29.2" cy="17.8" r="2.8" ${st}/><circle cx="20.8" cy="23.5" r="2.8" ${st}/><circle cx="27.2" cy="23.5" r="2.8" ${st}/><path d="M24 27v10" ${st}/>`,
+    '92': `<path d="M24 13v22M13 24h22" stroke="#7c2d3e" stroke-width="3.2" stroke-linecap="round"/>`,
+    '95': `<circle cx="17.5" cy="24.5" r="5" ${st}/><circle cx="30.5" cy="24.5" r="5" ${st}/><path d="M22.5 24.5h3M12.5 23l-1.5-3M35.5 23l1.5-3" ${st}/>`
+  };
+  const inner = map[num] || `<path d="M24 12l3.3 6.7 7.4 1.1-5.3 5.2 1.2 7.4L24 28.9l-6.6 3.5 1.2-7.4-5.3-5.2 7.4-1.1L24 12Z" ${st}/>`;
+  return `<span class="sim-sueno-medallion" aria-hidden="true"><svg class="sim-sueno-svg" viewBox="0 0 48 48" width="44" height="44">${inner}</svg></span>`;
+}
+
 function renderPremonicionResult(res) {
   lastPremResult = res;
   const box = document.getElementById('sim-prem-result');
@@ -818,7 +845,7 @@ function renderPremonicionResult(res) {
     })();
     actionsHtml = `
       <div class="sim-prem-actions">
-        <button type="button" class="btn btn-primary btn-sm" data-prem-action="q-term" data-num="${principal.num}">Cargar como terminación (${principal.num})</button>
+        <button type="button" class="btn btn-amber sim-prem-fix-full" data-prem-action="q-term" data-num="${principal.num}">Cargar terminación (${principal.num})</button>
         <button type="button" class="btn btn-outline btn-sm" data-prem-action="q-4" data-num="${principal.num}">Combinar en 4 cifras (${combo4})</button>
       </div>
     `;
@@ -827,7 +854,7 @@ function renderPremonicionResult(res) {
     if (numInt <= cfg.max) {
       actionsHtml = `
         <div class="sim-prem-actions">
-          <button type="button" class="btn btn-primary btn-sm" data-prem-action="poc-fix" data-num="${numInt}">Fijar ${principal.num} con candado en ${escapeHtml(cfg.label)}</button>
+          <button type="button" class="btn btn-amber sim-prem-fix-full" data-prem-action="poc-fix" data-num="${numInt}">Fijar ${principal.num} en mi boleta</button>
         </div>
       `;
     } else {
@@ -838,8 +865,8 @@ function renderPremonicionResult(res) {
           El <strong>${principal.num}</strong> supera el máximo de ${escapeHtml(cfg.label)} (${pad2(cfg.max)}).
         </div>
         <div class="sim-prem-actions">
-          <button type="button" class="btn btn-primary btn-sm" data-prem-action="poc-fix" data-num="${reduced}">Usar equivalente reducido (${reducedStr})</button>
-          <button type="button" class="btn btn-outline btn-sm" data-prem-action="go-quiniela" data-num="${principal.num}">Pasar a Quiniela con ${principal.num}</button>
+          <button type="button" class="btn btn-amber sim-prem-fix-full" data-prem-action="poc-fix" data-num="${reduced}">Fijar equivalente (${reducedStr})</button>
+          <button type="button" class="btn btn-outline btn-sm" data-prem-action="go-quiniela" data-num="${principal.num}">Pasar a Quiniela (${principal.num})</button>
         </div>
       `;
     }
@@ -847,12 +874,13 @@ function renderPremonicionResult(res) {
 
   const sugsHtml = (sugerencias || []).length > 0
     ? `
-      <div class="sim-prem-sugs">
-        <span class="sim-prem-sugs-title">Palabras parecidas o asociadas en la tabla</span>
-        <div class="sim-prem-sugs-list">
-          ${sugerencias.slice(0, 3).map((s) => `
-            <button type="button" class="sim-chip-btn" data-prem-sug="${escapeHtml(s.num)}" title="${escapeHtml(s.motivo || '')}">
-              <strong>${escapeHtml(s.num)}</strong> — ${escapeHtml(s.nombre)}
+      <div class="sim-prem-sugs-ref">
+        <span class="sim-prem-sugs-title">Significado de los sueños</span>
+        <div class="sim-prem-sugs-table">
+          ${sugerencias.slice(0, 4).map((s) => `
+            <button type="button" class="sim-prem-sugs-row" data-prem-sug="${escapeHtml(s.num)}" title="${escapeHtml(s.motivo || '')}">
+              <strong>${escapeHtml(s.num)}</strong>
+              <span>${escapeHtml(s.nombre)}</span>
             </button>
           `).join('')}
         </div>
@@ -861,20 +889,17 @@ function renderPremonicionResult(res) {
     : '';
 
   box.innerHTML = `
-    <div class="sim-prem-card-inner">
-      <div class="sim-prem-main-row">
-        <div class="sim-prem-big-num">${escapeHtml(principal.num)}</div>
-        <div class="sim-prem-meta">
-          <div class="sim-prem-name-row">
-            <strong>${escapeHtml(principal.nombre)}</strong>
-            <span class="badge ${tag.cls}">${escapeHtml(tag.label)}</span>
-          </div>
-          <p class="sim-prem-detail">${escapeHtml(principal.detalle)}</p>
+    <div class="sim-prem-card-ref">
+      <div class="sim-prem-ref-head">
+        <div>
+          <div class="sim-prem-ref-title">${escapeHtml(principal.num)} — ${escapeHtml(principal.nombre)}</div>
+          <span class="sim-prem-ref-sub">${escapeHtml(tag.label)}</span>
         </div>
+        ${getSuenoSvg(principal.num)}
       </div>
       ${actionsHtml}
-      ${sugsHtml}
     </div>
+    ${sugsHtml}
   `;
 }
 
@@ -1784,12 +1809,153 @@ function boot() {
   // Buscador de las 3 agencias más cercanas con mapa y ruta marcada
   initAgencyFinder();
 
+  // Horóscopo Timbero del Día (rincón místico)
+  initHoroscopoTimbero();
+
   // Inicialización con prefill o generación inicial
   const initialNums = paramNums ? paramNums.split(',').map((s) => s.trim()).filter(Boolean) : [];
   resetForGame(initialNums);
   if (activeGame !== 'quinielas' && initialNums.length === 0) {
     generate(true);
   }
+}
+
+/* ============================================================================
+   HORÓSCOPO TIMBERO DEL DÍA (determinístico por fecha local Argentina)
+   ============================================================================ */
+const SIGNOS_TIMBEROS = [
+  { id: 'aries', nombre: 'Aries', simbolo: '♈', fechas: '21/03 – 19/04' },
+  { id: 'tauro', nombre: 'Tauro', simbolo: '♉', fechas: '20/04 – 20/05' },
+  { id: 'geminis', nombre: 'Géminis', simbolo: '♊', fechas: '21/05 – 20/06' },
+  { id: 'cancer', nombre: 'Cáncer', simbolo: '♋', fechas: '21/06 – 22/07' },
+  { id: 'leo', nombre: 'Leo', simbolo: '♌', fechas: '23/07 – 22/08' },
+  { id: 'virgo', nombre: 'Virgo', simbolo: '♍', fechas: '23/08 – 22/09' },
+  { id: 'libra', nombre: 'Libra', simbolo: '♎', fechas: '23/09 – 22/10' },
+  { id: 'escorpio', nombre: 'Escorpio', simbolo: '♏', fechas: '23/10 – 21/11' },
+  { id: 'sagitario', nombre: 'Sagitario', simbolo: '♐', fechas: '22/11 – 21/12' },
+  { id: 'capricornio', nombre: 'Capricornio', simbolo: '♑', fechas: '22/12 – 19/01' },
+  { id: 'acuario', nombre: 'Acuario', simbolo: '♒', fechas: '20/01 – 18/02' },
+  { id: 'piscis', nombre: 'Piscis', simbolo: '♓', fechas: '19/02 – 20/03' }
+];
+
+const CABALAS_DIARIAS = [
+  'Buen día para escuchar esa corazonada que venís pateando.',
+  'Si te cruzás con una moneda o un boleto viejo, tomá nota.',
+  'Hoy rinde la constancia: mejor una boleta simple que volarse.',
+  'Ideal para combinar una fecha propia con un número alto.',
+  'Un café tranquilo antes de elegir siempre aclara la mente.',
+  'Prestá atención a los números que se repiten en la calle.',
+  'Jornada propicia para probar un perfil equilibrado y soltar.',
+  'Confiá en la calma: las mejores cábalas aparecen sin apuro.',
+  'Un número impensado puede darle color a tu jugada de hoy.',
+  'Si hoy te reís de una coincidencia, anotála en la libreta.',
+  'Día de balance: mitad cabeza fría, mitad chispa timbera.',
+  'Cerrá el ojo y elegí sin dudar; el resto es puro azar.'
+];
+
+function getDailySeedAR() {
+  const now = new Date();
+  const fmt = new Intl.DateTimeFormat('es-AR', {
+    timeZone: 'America/Argentina/Buenos_Aires',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).format(now);
+  const digits = fmt.replace(/\D/g, '');
+  return { seed: Number(digits) || 20261220, label: fmt };
+}
+
+function getLuckyForSign(seed, idx) {
+  const raw = (seed * 31 + (idx + 7) * 97 + idx * idx * 13) % 100;
+  const numStr = pad2(raw);
+  const sueno = SUENOS_MAP[numStr] || 'Cábala del día';
+  const cabala = CABALAS_DIARIAS[(seed + idx * 5) % CABALAS_DIARIAS.length];
+  return { num: raw, numStr, sueno, cabala };
+}
+
+function initHoroscopoTimbero() {
+  const signsWrap = document.getElementById('sim-horoscopo-signs');
+  const resultWrap = document.getElementById('sim-horoscopo-result');
+  const fechaEl = document.getElementById('sim-horoscopo-fecha');
+  if (!signsWrap || !resultWrap) return;
+
+  const { seed, label } = getDailySeedAR();
+  if (fechaEl) fechaEl.textContent = `Números y cábalas de hoy (${label}) · Uso recreativo.`;
+
+  let selectedIdx = 0;
+
+  const renderResult = () => {
+    const signo = SIGNOS_TIMBEROS[selectedIdx];
+    const lucky = getLuckyForSign(seed, selectedIdx);
+    const isQuiniela = activeGame === 'quinielas';
+    const cfg = CONFIGS[activeGame] || CONFIGS.quini6;
+    const fitsPoceado = !isQuiniela && lucky.num <= cfg.max;
+    const targetNum = fitsPoceado ? lucky.num : (lucky.num % (cfg.max + 1));
+
+    const btnLabel = isQuiniela
+      ? `Cargar ${lucky.numStr} en Quiniela`
+      : fitsPoceado
+        ? `Fijar ${lucky.numStr} con candado`
+        : `Fijar reducido (${pad2(targetNum)})`;
+
+    resultWrap.innerHTML = `
+      <div class="sim-prem-card-ref">
+        <div class="sim-prem-ref-head">
+          <div>
+            <div class="sim-prem-ref-title">${escapeHtml(lucky.numStr)} — ${escapeHtml(lucky.sueno)}</div>
+            <span class="sim-prem-ref-sub">${escapeHtml(signo.simbolo)} ${escapeHtml(signo.nombre)} · ${escapeHtml(lucky.cabala)}</span>
+          </div>
+          ${getSuenoSvg(lucky.numStr)}
+        </div>
+        <button type="button" class="btn btn-amber sim-prem-fix-full sim-horo-apply" data-horo-num="${lucky.num}" data-horo-target="${targetNum}">
+          ${escapeHtml(btnLabel)}
+        </button>
+      </div>
+    `;
+  };
+
+  signsWrap.innerHTML = SIGNOS_TIMBEROS.map((s, idx) => `
+    <button type="button" class="sim-sign-btn${idx === 0 ? ' active' : ''}" role="tab" aria-selected="${idx === 0 ? 'true' : 'false'}" data-sign-idx="${idx}">
+      <span class="sign-sym" aria-hidden="true">${s.simbolo}</span>
+      <span class="sign-name">${s.nombre}</span>
+    </button>
+  `).join('');
+
+  signsWrap.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-sign-idx]');
+    if (!btn) return;
+    selectedIdx = Number(btn.dataset.signIdx) || 0;
+    signsWrap.querySelectorAll('.sim-sign-btn').forEach((b, i) => {
+      const act = i === selectedIdx;
+      b.classList.toggle('active', act);
+      b.setAttribute('aria-selected', act ? 'true' : 'false');
+    });
+    renderResult();
+  });
+
+  resultWrap.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-horo-apply], .sim-horo-apply');
+    if (!btn) return;
+    const rawNum = Number(btn.dataset.horoNum);
+    const targetNum = Number(btn.dataset.horoTarget);
+    if (activeGame === 'quinielas') {
+      const term = pad2(rawNum);
+      qCifras = 2;
+      qNumero = term;
+      resetForGame([term]);
+      showToast(`Cargaste el ${term} de tu signo en Quiniela.`);
+    } else {
+      fixNumberInPoceados(targetNum);
+    }
+    document.getElementById('timbero-estadisticas')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  const gameSel = document.getElementById('sim-juego');
+  if (gameSel) {
+    gameSel.addEventListener('change', () => setTimeout(renderResult, 0));
+  }
+
+  renderResult();
 }
 
 boot();
