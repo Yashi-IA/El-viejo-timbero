@@ -1,5 +1,5 @@
 {
-  "actualizadoEl": "2026-12-20T22:30:00-03:00",
+  "actualizadoEl": "2026-12-20T23:47:22-03:00",
   "poceados": {
     "quini6": {
       "nombre": "Quini 6",
@@ -2340,55 +2340,55 @@
       "fuente": "Lotería de Santa Fe",
       "fuenteUrl": "https://www.loteriasantafe.gov.ar/brinco-3/",
       "estadoFuente": "ok",
-      "pozoProximo": "$ 1.000.000.000",
+      "pozoProximo": "$ 1.050.000.000",
       "rango": [
         0,
         39
       ],
       "cantidadBolillas": 6,
       "ultimo": {
-        "sorteo": 1384,
-        "fecha": "2026-12-13",
+        "sorteo": 1385,
+        "fecha": "2026-12-20",
         "modalidades": [
           {
             "nombre": "Brinco Tradicional",
             "bolillas": [
               6,
-              19,
-              21,
-              23,
+              9,
+              13,
               28,
-              31
+              31,
+              36
             ],
             "premios": [
               {
                 "aciertos": "6 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 894.227.242,25",
+                "pozo": "$ 942.768.494,23",
                 "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "5 aciertos",
-                "ganadores": 6,
-                "pozo": "$ 1.133.709,92",
-                "premioIndividual": "$ 1.133.709,92"
+                "ganadores": 13,
+                "pozo": "$ 550.184,07",
+                "premioIndividual": "$ 550.184,07"
               },
               {
                 "aciertos": "4 aciertos",
-                "ganadores": 338,
-                "pozo": "$ 6.641,26",
-                "premioIndividual": "$ 6.641,26"
+                "ganadores": 374,
+                "pozo": "$ 6.310,93",
+                "premioIndividual": "$ 6.310,93"
               },
               {
                 "aciertos": "3 aciertos",
-                "ganadores": 4799,
+                "ganadores": 5242,
                 "pozo": "$ 2.080,44",
                 "premioIndividual": "$ 2.080,44"
               },
               {
                 "aciertos": "Estímulo Agenciero",
                 "ganadores": "Vacante",
-                "pozo": "$ 9.879.172,76",
+                "pozo": "$ 10.415.602,23",
                 "premioIndividual": "Vacante"
               }
             ]
@@ -2396,25 +2396,93 @@
           {
             "nombre": "Brinco Junior Siempre Sale",
             "bolillas": [
-              3,
-              12,
+              10,
               14,
+              19,
+              20,
               22,
-              26,
-              31
+              39
             ],
             "premios": [
               {
-                "aciertos": "5 aciertos",
-                "ganadores": 10,
-                "pozo": "$ 34.000.625,61",
-                "premioIndividual": "$ 3.400.062,56"
+                "aciertos": "6 aciertos",
+                "ganadores": "A confirmar",
+                "pozo": "$ 35.750.743,20",
+                "premioIndividual": "A confirmar"
               }
             ]
           }
         ]
       },
       "historico": [
+        {
+          "sorteo": 1384,
+          "fecha": "2026-12-13",
+          "modalidades": [
+            {
+              "nombre": "Brinco Tradicional",
+              "bolillas": [
+                6,
+                19,
+                21,
+                23,
+                28,
+                31
+              ],
+              "premios": [
+                {
+                  "aciertos": "6 aciertos",
+                  "ganadores": "Vacante",
+                  "pozo": "$ 894.227.242,25",
+                  "premioIndividual": "Vacante"
+                },
+                {
+                  "aciertos": "5 aciertos",
+                  "ganadores": 6,
+                  "pozo": "$ 1.133.709,92",
+                  "premioIndividual": "$ 1.133.709,92"
+                },
+                {
+                  "aciertos": "4 aciertos",
+                  "ganadores": 338,
+                  "pozo": "$ 6.641,26",
+                  "premioIndividual": "$ 6.641,26"
+                },
+                {
+                  "aciertos": "3 aciertos",
+                  "ganadores": 4799,
+                  "pozo": "$ 2.080,44",
+                  "premioIndividual": "$ 2.080,44"
+                },
+                {
+                  "aciertos": "Estímulo Agenciero",
+                  "ganadores": "Vacante",
+                  "pozo": "$ 9.879.172,76",
+                  "premioIndividual": "Vacante"
+                }
+              ]
+            },
+            {
+              "nombre": "Brinco Junior Siempre Sale",
+              "bolillas": [
+                3,
+                12,
+                14,
+                22,
+                26,
+                31
+              ],
+              "premios": [
+                {
+                  "aciertos": "5 aciertos",
+                  "ganadores": 10,
+                  "pozo": "$ 34.000.625,61",
+                  "premioIndividual": "$ 3.400.062,56"
+                }
+              ]
+            }
+          ]
+        },
         {
           "sorteo": 1383,
           "fecha": "2026-12-06",
