@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=20261216a">
+  <link rel="stylesheet" href="/styles.css?v=20261221c">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -98,7 +98,7 @@
 
       <nav class="main-nav" aria-label="Navegación principal">
         <a class="nav-pill" href="/index.html">Sorteos</a>
-        <a class="nav-pill active nav-pill-featured" href="/simulador.html">Simulador</a>
+        <a class="nav-pill active" href="/simulador.html">Simulador</a>
         <a class="nav-pill" href="/quinielas.html">Quinielas <span class="live-badge"><span class="live-dot"></span>EN VIVO</span></a>
         <a class="nav-pill" href="/noticias.html">Noticias</a>
         <a class="nav-pill" href="/reglas.html">Reglas</a>
@@ -111,7 +111,7 @@
             <circle cx="11" cy="11" r="7"></circle>
             <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
           </svg>
-          <input id="header-search" class="header-search-input" type="search" placeholder="Buscar sorteo, regla o sueño..." aria-label="Buscar sorteo, regla o sueño" autocomplete="off">
+          <input id="header-search" class="header-search-input" type="search" placeholder="Buscar sorteo o sueño..." aria-label="Buscar sorteo, regla o sueño" autocomplete="off">
           <div id="header-search-dropdown" class="search-dropdown" role="listbox" aria-label="Resultados de búsqueda"></div>
         </div>
         <a class="btn btn-primary btn-sm header-cta-desktop" href="/controlar-boleta.html">Controlar Boleta</a>
@@ -131,7 +131,7 @@
       </div>
       <nav class="mobile-drawer-links" aria-label="Navegación móvil">
         <a class="nav-pill" href="/index.html">Sorteos</a>
-        <a class="nav-pill active nav-pill-featured" href="/simulador.html">Simulador</a>
+        <a class="nav-pill active" href="/simulador.html">Simulador</a>
         <a class="nav-pill" href="/quinielas.html">Quinielas <span class="live-badge">EN VIVO</span></a>
         <a class="nav-pill" href="/controlar-boleta.html">Controlar Boleta</a>
         <a class="nav-pill" href="/noticias.html">Noticias</a>
@@ -144,23 +144,36 @@
 
   <main class="container">
     <!-- Cabecera Protagonista del Simulador -->
-    <section class="sim-hero-banner">
-      <div>
+    <section class="sim-hero-banner sim-hero-cafe">
+      <div class="sim-hero-copy">
         <span class="badge badge-ultimo" style="margin-bottom:8px;">Patio de Juego · Herramienta Recreativa (+18)</span>
         <h1>Simulador Interactivo de Boletas y Quiniela</h1>
-        <p>Armá combinaciones de poceados o jugadas de Quiniela Tradicional con candados, lector de sueños y premoniciones, radar histórico en vivo, simulación Monte Carlo y armado de packs. Ninguna herramienta predice el azar: la matemática sirve para entender probabilidades reales y evitar sesgos frecuentes.</p>
+        <p>Elegí tu estilo: arriba la <strong>mesa de paño verde y estadísticas</strong> pegadas a tus números; más abajo el <strong>rincón místico</strong> con el Lector de Sueños y tu Horóscopo Timbero del Día.</p>
+      </div>
+      <div class="sim-hero-jumps">
+        <a class="sim-jump-pill is-stats" href="#timbero-estadisticas">Timbero de Estadísticas</a>
+        <a class="sim-jump-pill is-mistico" href="#timbero-mistico">Timbero Místico ↓</a>
       </div>
     </section>
 
-    <!-- ZONA PRINCIPAL: Mesa Principal + Lector de Premoniciones y Sueños -->
-    <section class="sim-playground-grid" aria-label="Mesa principal del simulador y lector de premoniciones">
-      <!-- MESA PRINCIPAL -->
-      <div class="card sim-main-desk">
+    <!-- ================================================================
+         BLOQUE 1: EL TIMBERO DE ESTADÍSTICAS (Mesa + Laboratorio juntos)
+         ================================================================ -->
+    <div id="timbero-estadisticas" class="sim-section-divider">
+      <span class="sim-section-badge is-stats">El Timbero de Estadísticas</span>
+      <span class="sim-section-note">Probabilidad, filtros, Índice de Exclusividad y pruebas históricas al lado de tus números</span>
+    </div>
+
+    <section class="sim-stats-duo" aria-label="Mesa principal del simulador y laboratorio estadístico">
+      <!-- IZQUIERDA: MESA DE PAÑO VERDE Y CAFÉ -->
+      <div class="card sim-main-desk sim-felt-table">
+        <div class="sim-felt-corners" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
         <div class="sim-desk-header">
           <div class="sim-desk-field">
             <label for="sim-juego" class="sim-field-label">Juego de destino</label>
             <div class="sim-juego-row">
-              <img id="sim-game-logo" class="qg-logo-img" src="/assets/logos/quini6.svg" alt="Quini 6" width="36" height="36" decoding="async">
+              <img id="sim-game-logo" class="qg-logo-img sim-logo-clean" src="/assets/logos/quini6.svg" alt="Quini 6" width="36" height="36" decoding="async">
               <select id="sim-juego" class="select-control">
                 <option value="quini6">Quini 6 (6 números / 00-45)</option>
                 <option value="lotoPlus">Loto Plus (6 números / 00-45)</option>
@@ -174,288 +187,323 @@
           </div>
           <div class="sim-desk-field">
             <label for="sim-nombre" class="sim-field-label">Nombre de tu estrategia</label>
-            <input id="sim-nombre" type="text" class="input-control" style="width:100%;" placeholder="Ej: Mi jugada fija del domingo">
+            <input id="sim-nombre" type="text" class="input-control" style="width:100%;" placeholder="Ej: Jugada del domingo">
           </div>
         </div>
 
-        <!-- MODO POCEADOS -->
+        <!-- BOLETA RECREATIVA (MODO POCEADOS) -->
         <div id="sim-mode-poceados">
-          <div id="sim-visual-ticket" class="sim-ticket-preview" aria-live="polite"></div>
-          <div id="sim-slots" class="num-inputs-row"></div>
+          <div class="sim-boleta-slip">
+            <div class="sim-boleta-banner">
+              <span>BOLETA RECREATIVA • SIMULADOR</span>
+            </div>
+            <div id="sim-visual-ticket" class="sim-ticket-preview" hidden aria-live="polite"></div>
+            <div id="sim-slots" class="num-inputs-row"></div>
+            <p class="sim-boleta-hint">Tocá un número para editarlo o usá el candado para dejarlo <strong>Fijo</strong>.</p>
+          </div>
 
-          <div class="sim-actions-bar">
-            <button id="btn-sim-filtros" type="button" class="btn btn-primary">
-              <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
-              Armar con filtros
+          <div class="sim-actions-bar sim-felt-actions">
+            <button id="btn-sim-filtros" type="button" class="btn btn-amber">
+              <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+              <span>Armar</span>
             </button>
-            <button id="btn-sim-azar" type="button" class="btn btn-outline">
-              <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
-              Azar puro
+            <button id="btn-sim-azar" type="button" class="btn sim-felt-btn-ghost">
+              <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+              <span>Azar puro</span>
             </button>
-            <button id="btn-sim-guardar" type="button" class="btn btn-amber">
-              <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-              Guardar en Mis Jugadas
+            <button id="btn-sim-guardar" type="button" class="btn sim-felt-btn-ghost">
+              <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              <span>Guardar</span>
             </button>
-            <button id="btn-sim-copiar" type="button" class="btn btn-outline">
-              <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              Copiar números
+            <button id="btn-sim-copiar" type="button" class="btn sim-felt-btn-ghost">
+              <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copiar</span>
             </button>
           </div>
 
-          <div id="sim-stats" class="sim-stats-block" aria-live="polite"></div>
+          <div id="sim-stats" class="sim-stats-block sim-felt-stats" aria-live="polite"></div>
         </div>
 
         <!-- MODO QUINIELA TRADICIONAL -->
         <div id="sim-mode-quiniela" hidden>
-          <div class="sim-q-controls">
-            <div class="sim-q-control-group">
-              <span class="sim-field-label">Cantidad de cifras</span>
-              <div class="sim-seg-group" id="sim-q-cifras-group" role="group" aria-label="Cantidad de cifras">
-                <button type="button" class="sim-seg-btn" data-cifras="1">1 cifra</button>
-                <button type="button" class="sim-seg-btn" data-cifras="2">2 cifras</button>
-                <button type="button" class="sim-seg-btn" data-cifras="3">3 cifras</button>
-                <button type="button" class="sim-seg-btn active" data-cifras="4">4 cifras</button>
+          <div class="sim-boleta-slip">
+            <div class="sim-boleta-banner">
+              <span>BOLETA RECREATIVA • QUINIELA TRADICIONAL</span>
+            </div>
+            <div class="sim-q-controls">
+              <div class="sim-q-control-group">
+                <span class="sim-field-label">Cantidad de cifras</span>
+                <div class="sim-seg-group" id="sim-q-cifras-group" role="group" aria-label="Cantidad de cifras">
+                  <button type="button" class="sim-seg-btn" data-cifras="1">1 cifra</button>
+                  <button type="button" class="sim-seg-btn" data-cifras="2">2 cifras</button>
+                  <button type="button" class="sim-seg-btn" data-cifras="3">3 cifras</button>
+                  <button type="button" class="sim-seg-btn active" data-cifras="4">4 cifras</button>
+                </div>
+              </div>
+              <div class="sim-q-control-group">
+                <label for="sim-q-alcance" class="sim-field-label">Alcance del extracto</label>
+                <select id="sim-q-alcance" class="select-control" style="width:100%;">
+                  <option value="1">A la cabeza (1º)</option>
+                  <option value="5">A los 5</option>
+                  <option value="10">A los 10</option>
+                  <option value="20">A los 20</option>
+                </select>
               </div>
             </div>
-            <div class="sim-q-control-group">
-              <label for="sim-q-alcance" class="sim-field-label">Alcance del extracto</label>
-              <select id="sim-q-alcance" class="select-control" style="width:100%;">
-                <option value="1">A la cabeza (1º)</option>
-                <option value="5">A los 5</option>
-                <option value="10">A los 10</option>
-                <option value="20">A los 20</option>
-              </select>
+
+            <div class="sim-q-stage">
+              <div class="sim-q-display-wrap">
+                <span class="sim-ticket-label">Tu número de Quiniela</span>
+                <div id="sim-q-display" class="sim-q-display" aria-live="polite">0000</div>
+              </div>
+              <div class="sim-q-input-wrap">
+                <label for="sim-q-input" class="sim-field-label">Editá tu número</label>
+                <input id="sim-q-input" type="text" inputmode="numeric" maxlength="4" class="input-control sim-q-input" placeholder="Ej: 4825" aria-label="Número de Quiniela de 1 a 4 cifras">
+              </div>
             </div>
           </div>
 
-          <div class="sim-q-stage">
-            <div class="sim-q-display-wrap">
-              <span class="sim-ticket-label">Tu número de Quiniela</span>
-              <div id="sim-q-display" class="sim-q-display" aria-live="polite">0000</div>
-            </div>
-            <div class="sim-q-input-wrap">
-              <label for="sim-q-input" class="sim-field-label">Editá tu número</label>
-              <input id="sim-q-input" type="text" inputmode="numeric" maxlength="4" class="input-control sim-q-input" placeholder="Ej: 4825" aria-label="Número de Quiniela de 1 a 4 cifras">
-            </div>
-          </div>
-
-          <div class="sim-actions-bar">
-            <button id="btn-q-azar" type="button" class="btn btn-primary">
-              <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
-              Generar al azar
+          <div class="sim-actions-bar sim-felt-actions">
+            <button id="btn-q-azar" type="button" class="btn btn-amber">
+              <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+              <span>Azar</span>
             </button>
-            <button id="btn-q-invertir" type="button" class="btn btn-outline">
-              <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-              Invertir / Redoblona
+            <button id="btn-q-invertir" type="button" class="btn sim-felt-btn-ghost">
+              <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+              <span>Invertir</span>
             </button>
-            <button id="btn-q-guardar" type="button" class="btn btn-amber">
-              <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-              Guardar en Mis Jugadas
+            <button id="btn-q-guardar" type="button" class="btn sim-felt-btn-ghost">
+              <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              <span>Guardar</span>
             </button>
-            <button id="btn-q-copiar" type="button" class="btn btn-outline">
-              <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              Copiar número
+            <button id="btn-q-copiar" type="button" class="btn sim-felt-btn-ghost">
+              <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copiar</span>
             </button>
           </div>
 
-          <div id="sim-quiniela-stats" class="sim-q-summary" aria-live="polite"></div>
+          <div id="sim-quiniela-stats" class="sim-q-summary sim-felt-stats" aria-live="polite"></div>
         </div>
       </div>
 
-      <!-- CUADRO PROTAGONISTA: LECTOR DE PREMONICIONES Y SUEÑOS -->
-      <aside id="sim-premonicion-card" class="card sim-prem-card" aria-label="Lector de Premoniciones y Sueños">
-        <div class="sim-prem-head">
-          <div class="sim-prem-title-row">
-            <span class="sim-prem-icon-wrap" aria-hidden="true">
-              <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-            </span>
-            <div>
-              <h2>Lector de Premoniciones y Sueños</h2>
-              <p class="sim-prem-sub">Tabla tradicional argentina (00–99) + asociaciones populares. Uso recreativo.</p>
+      <!-- DERECHA: BANCO DE PRUEBAS / LABORATORIO AL LADO DE TUS NÚMEROS -->
+      <aside id="sim-workbench" class="card sim-workbench sim-folder-card" aria-label="Banco de pruebas y laboratorio estadístico">
+        <div class="sim-tablist sim-folder-tabs" role="tablist" aria-label="Herramientas del simulador">
+          <button id="sim-tab-btn-estrategia" class="sim-tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="sim-panel-estrategia" data-tab="estrategia">
+            <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>
+            <span id="sim-tab-label-estrategia">Estrategias</span>
+          </button>
+          <button id="sim-tab-btn-radar" class="sim-tab-btn" type="button" role="tab" aria-selected="false" aria-controls="sim-panel-radar" data-tab="radar">
+            <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>Radar</span>
+          </button>
+          <button id="sim-tab-btn-lab" class="sim-tab-btn" type="button" role="tab" aria-selected="false" aria-controls="sim-panel-lab" data-tab="lab">
+            <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span>Laboratorio</span>
+          </button>
+          <button id="sim-tab-btn-wheeling" class="sim-tab-btn" type="button" role="tab" aria-selected="false" aria-controls="sim-panel-wheeling" data-tab="wheeling">
+            <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span>Multi-Boleta</span>
+          </button>
+        </div>
+
+        <!-- PESTAÑA 1: Estrategias y Filtros (Poceados) / Riesgo y Varianza (Quiniela) -->
+        <div id="sim-panel-estrategia" class="sim-tabpanel" role="tabpanel" aria-labelledby="sim-tab-btn-estrategia">
+          <div id="sim-estrategia-poceados">
+            <div class="sim-profiles-head">
+              <h3>Perfiles en 1 clic</h3>
+              <span class="sim-muted-note">Respetan tus candados y exclusiones.</span>
+            </div>
+            <div class="sim-profiles-grid sim-profiles-2col">
+              <button type="button" class="sim-profile-btn" data-profile="antisesgos">
+                <strong>Anti-Sesgos</strong>
+                <span>Evita solo fechas (01-31), escaleras y decenas juntas.</span>
+              </button>
+              <button type="button" class="sim-profile-btn" data-profile="mix">
+                <strong>Mix Calientes + Fríos</strong>
+                <span>Combina alta y baja frecuencia del historial real.</span>
+              </button>
+              <button type="button" class="sim-profile-btn" data-profile="equilibrio">
+                <strong>Equilibrio Histórico</strong>
+                <span>Balancea paridad, rango y suma cercana al promedio.</span>
+              </button>
+              <button type="button" class="sim-profile-btn" data-profile="azar">
+                <strong>Azar Puro</strong>
+                <span>Aleatoriedad uniforme sin filtros (Fisher-Yates).</span>
+              </button>
+            </div>
+
+            <div class="sim-filters-grid sim-filters-2col">
+              <div>
+                <label for="sim-paridad" class="sim-field-label">Pares / Impares</label>
+                <select id="sim-paridad" class="select-control" style="width:100%;">
+                  <option value="any">Indistinto</option>
+                  <option value="equilibrado">Equilibrado (mitad y mitad)</option>
+                  <option value="mas_pares">Mayoría pares</option>
+                  <option value="mas_impares">Mayoría impares</option>
+                </select>
+              </div>
+              <div>
+                <label for="sim-rango" class="sim-field-label">Altos / Bajos</label>
+                <select id="sim-rango" class="select-control" style="width:100%;">
+                  <option value="any">Indistinto</option>
+                  <option value="equilibrado">Equilibrado</option>
+                  <option value="altos">Mayoría altos</option>
+                  <option value="bajos">Mayoría bajos</option>
+                </select>
+              </div>
+              <div>
+                <label for="sim-suma" class="sim-field-label">Suma objetivo: <strong id="sim-suma-val">Sin límite</strong></label>
+                <input id="sim-suma" type="range" min="0" max="255" step="5" value="0" class="sim-range-input">
+                <div id="sim-suma-hint" class="sim-suma-hint"></div>
+              </div>
+              <div>
+                <label for="sim-excluir" class="sim-field-label">Excluir números</label>
+                <input id="sim-excluir" type="text" class="input-control" style="width:100%;" placeholder="Ej: 0, 13, 45">
+              </div>
+            </div>
+          </div>
+
+          <div id="sim-estrategia-quiniela" hidden>
+            <div id="sim-q-varianza-content"></div>
+          </div>
+        </div>
+
+        <!-- PESTAÑA 2: Radar Histórico -->
+        <div id="sim-panel-radar" class="sim-tabpanel" role="tabpanel" aria-labelledby="sim-tab-btn-radar" hidden>
+          <div id="sim-radar-q-bar" class="sim-radar-q-bar" hidden>
+            <label for="sim-radar-prov" class="sim-field-label" style="margin:0;">Jurisdicción:</label>
+            <select id="sim-radar-prov" class="select-control">
+              <option value="todas">Todas las jurisdicciones</option>
+              <option value="ciudad">Ciudad (CABA)</option>
+              <option value="provincia">Provincia de Buenos Aires</option>
+              <option value="santafe">Santa Fe</option>
+              <option value="cordoba">Córdoba</option>
+              <option value="entrerios">Entre Ríos</option>
+              <option value="mendoza">Mendoza</option>
+              <option value="corrientes">Corrientes</option>
+            </select>
+          </div>
+          <div id="sim-radar-content" aria-live="polite">
+            <div class="sim-loading-note">Cargando radar histórico desde los últimos extractos...</div>
+          </div>
+        </div>
+
+        <!-- PESTAÑA 3: Laboratorio (Historial + Monte Carlo) -->
+        <div id="sim-panel-lab" class="sim-tabpanel" role="tabpanel" aria-labelledby="sim-tab-btn-lab" hidden>
+          <div class="sim-lab-grid sim-lab-stack">
+            <div class="sim-lab-block">
+              <div class="sim-lab-block-head">
+                <div>
+                  <h3>Prueba Histórica Completa</h3>
+                  <p id="sim-lab-hist-desc" class="sim-muted-note">Evaluá tu jugada actual contra todos los sorteos cargados.</p>
+                </div>
+                <button id="btn-sim-probar" type="button" class="btn btn-primary btn-sm">Probar historial</button>
+              </div>
+              <div id="sim-history-result" aria-live="polite"></div>
+            </div>
+
+            <div class="sim-lab-block">
+              <div class="sim-lab-block-head">
+                <div>
+                  <h3>Monte Carlo (1.000 sorteos)</h3>
+                  <p class="sim-muted-note">Compará el azar simulado contra la matemática exacta.</p>
+                </div>
+                <button id="btn-sim-mc" type="button" class="btn btn-outline btn-sm">Simular 1.000</button>
+              </div>
+              <div id="sim-mc-result" aria-live="polite"></div>
             </div>
           </div>
         </div>
 
-        <form id="sim-prem-form" class="sim-prem-form" novalidate>
-          <input id="sim-prem-input" type="text" class="input-control sim-prem-input" placeholder="Escribí un nombre, objeto, animal o sueño... ej: cachorro, lluvia, abuelo, llaves" aria-label="Ingresar palabra o sueño para interpretar" autocomplete="off">
-          <button id="btn-prem-interpretar" type="submit" class="btn btn-primary btn-sm">Interpretar</button>
-        </form>
-
-        <div class="sim-prem-examples" aria-label="Ejemplos rápidos">
-          <span class="sim-prem-examples-label">Probá con:</span>
-          <button type="button" class="sim-chip-btn" data-prem-example="cachorro">cachorro</button>
-          <button type="button" class="sim-chip-btn" data-prem-example="lluvia">lluvia</button>
-          <button type="button" class="sim-chip-btn" data-prem-example="plata">plata</button>
-          <button type="button" class="sim-chip-btn" data-prem-example="mi abuela">mi abuela</button>
-          <button type="button" class="sim-chip-btn" data-prem-example="llaves">llaves</button>
-        </div>
-
-        <div id="sim-prem-result" class="sim-prem-result" aria-live="polite">
-          <div class="sim-prem-empty">
-            Escribí cualquier palabra, sueño o nombre para encontrar su número en la tabla tradicional y sumarlo directo a tu jugada.
+        <!-- PESTAÑA 4: Pack Multi-Boleta (Wheeling) -->
+        <div id="sim-panel-wheeling" class="sim-tabpanel" role="tabpanel" aria-labelledby="sim-tab-btn-wheeling" hidden>
+          <div class="sim-wheel-head">
+            <div>
+              <h3>Pack Multi-Boleta (Wheeling)</h3>
+              <p class="sim-muted-note">Elegí tus favoritos para cubrir más combinaciones con poca superposición.</p>
+            </div>
+            <div class="sim-wheel-controls">
+              <label for="sim-wheel-count" class="sim-field-label" style="margin:0;">Boletas:</label>
+              <select id="sim-wheel-count" class="select-control">
+                <option value="3">3 boletas</option>
+                <option value="4">4 boletas</option>
+                <option value="5">5 boletas</option>
+              </select>
+              <button id="btn-wheel-sugerir" type="button" class="btn btn-outline btn-sm">Sugerir</button>
+              <button id="btn-wheel-limpiar" type="button" class="btn btn-outline btn-sm">Limpiar</button>
+              <button id="btn-wheel-generar" type="button" class="btn btn-primary btn-sm">Generar</button>
+            </div>
           </div>
+
+          <div id="sim-wheel-counter" class="sim-wheel-counter"></div>
+          <div id="sim-wheel-grid" class="sim-wheel-grid" role="group" aria-label="Selector de números favoritos"></div>
+          <div id="sim-wheel-result" aria-live="polite"></div>
         </div>
       </aside>
     </section>
 
-    <!-- BANCO DE PRUEBAS INTERACTIVO (SUB-PESTAÑAS) -->
-    <section id="sim-workbench" class="card sim-workbench" aria-label="Banco de pruebas interactivo">
-      <div class="sim-tablist" role="tablist" aria-label="Herramientas del simulador">
-        <button id="sim-tab-btn-estrategia" class="sim-tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="sim-panel-estrategia" data-tab="estrategia">
-          <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
-          <span id="sim-tab-label-estrategia">Estrategias y Filtros</span>
-        </button>
-        <button id="sim-tab-btn-radar" class="sim-tab-btn" type="button" role="tab" aria-selected="false" aria-controls="sim-panel-radar" data-tab="radar">
-          <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-          <span>Radar Histórico</span>
-        </button>
-        <button id="sim-tab-btn-lab" class="sim-tab-btn" type="button" role="tab" aria-selected="false" aria-controls="sim-panel-lab" data-tab="lab">
-          <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-          <span>Laboratorio (Historial + Monte Carlo)</span>
-        </button>
-        <button id="sim-tab-btn-wheeling" class="sim-tab-btn" type="button" role="tab" aria-selected="false" aria-controls="sim-panel-wheeling" data-tab="wheeling">
-          <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-          <span>Pack Multi-Boleta (Wheeling)</span>
-        </button>
-      </div>
+    <!-- ================================================================
+         BLOQUE 2: EL TIMBERO MÍSTICO (Premoniciones + Horóscopo Diario)
+         ================================================================ -->
+    <div id="timbero-mistico" class="sim-section-divider is-mistico-div">
+      <span class="sim-section-badge is-mistico">El Timbero Místico</span>
+      <span class="sim-section-note">Cábalas populares, sueños del 00 al 99 y tu horóscopo timbero diario (100% recreativo)</span>
+    </div>
 
-      <!-- PESTAÑA 1: Estrategias y Filtros (Poceados) / Riesgo y Varianza (Quiniela) -->
-      <div id="sim-panel-estrategia" class="sim-tabpanel" role="tabpanel" aria-labelledby="sim-tab-btn-estrategia">
-        <div id="sim-estrategia-poceados">
-          <div class="sim-profiles-head">
-            <h3>Perfiles en 1 clic</h3>
-            <span class="sim-muted-note">Respetan tus bolillas fijadas con candado y números excluidos.</span>
-          </div>
-          <div class="sim-profiles-grid">
-            <button type="button" class="sim-profile-btn" data-profile="antisesgos">
-              <strong>Anti-Sesgos</strong>
-              <span>Evita solo fechas (01-31), escaleras y decenas concentradas para reducir pozos compartidos.</span>
-            </button>
-            <button type="button" class="sim-profile-btn" data-profile="mix">
-              <strong>Mix Calientes + Fríos</strong>
-              <span>Combina números con mayor y menor frecuencia reciente del historial cargado.</span>
-            </button>
-            <button type="button" class="sim-profile-btn" data-profile="equilibrio">
-              <strong>Equilibrio Histórico</strong>
-              <span>Balancea pares/impares, altos/bajos y suma cercana al centro teórico.</span>
-            </button>
-            <button type="button" class="sim-profile-btn" data-profile="azar">
-              <strong>Azar Puro</strong>
-              <span>Limpia filtros y sortea con aleatoriedad criptográfica uniforme (Fisher-Yates).</span>
-            </button>
-          </div>
-
-          <div class="sim-filters-grid">
-            <div>
-              <label for="sim-paridad" class="sim-field-label">Pares / Impares</label>
-              <select id="sim-paridad" class="select-control" style="width:100%;">
-                <option value="any">Indistinto</option>
-                <option value="equilibrado">Equilibrado (mitad y mitad)</option>
-                <option value="mas_pares">Mayoría pares</option>
-                <option value="mas_impares">Mayoría impares</option>
-              </select>
-            </div>
-            <div>
-              <label for="sim-rango" class="sim-field-label">Altos / Bajos</label>
-              <select id="sim-rango" class="select-control" style="width:100%;">
-                <option value="any">Indistinto</option>
-                <option value="equilibrado">Equilibrado</option>
-                <option value="altos">Mayoría altos</option>
-                <option value="bajos">Mayoría bajos</option>
-              </select>
-            </div>
-            <div>
-              <label for="sim-suma" class="sim-field-label">Suma objetivo: <strong id="sim-suma-val">Sin límite</strong></label>
-              <input id="sim-suma" type="range" min="0" max="255" step="5" value="0" class="sim-range-input">
-              <div id="sim-suma-hint" class="sim-suma-hint"></div>
-            </div>
-            <div>
-              <label for="sim-excluir" class="sim-field-label">Excluir números (separados por coma)</label>
-              <input id="sim-excluir" type="text" class="input-control" style="width:100%;" placeholder="Ej: 0, 13, 45">
-            </div>
+    <section class="sim-mistico-duo" aria-label="Rincón místico de sueños y horóscopo timbero">
+      <!-- IZQUIERDA: PIZARRA DE CAFÉ PORTEÑO — LECTOR DE PREMONICIONES Y SUEÑOS -->
+      <article id="sim-premonicion-card" class="card sim-prem-card sim-cafe-notepad" aria-label="Lector de Premoniciones y Sueños">
+        <div class="sim-chalkboard-head sim-chalk-ornate">
+          <div class="sim-chalkboard-title">
+            <h2>Lector de Premoniciones y Sueños</h2>
+            <p>Tabla tradicional argentina (00–99) · Uso recreativo</p>
           </div>
         </div>
 
-        <div id="sim-estrategia-quiniela" hidden>
-          <div id="sim-q-varianza-content"></div>
-        </div>
-      </div>
+        <div class="sim-notepad-body">
+          <span class="sim-stamp-overlay" aria-hidden="true">CÁBALAS<br>00–99</span>
+          <form id="sim-prem-form" class="sim-prem-form sim-prem-form-ref" novalidate>
+            <input id="sim-prem-input" type="text" class="input-control sim-prem-input" placeholder="Escribí un sueño o palabra... ej: lluvia" aria-label="Ingresar palabra o sueño para interpretar" autocomplete="off">
+            <button id="btn-prem-interpretar" type="submit" class="btn btn-primary btn-sm">Interpretar</button>
+          </form>
 
-      <!-- PESTAÑA 2: Radar Histórico -->
-      <div id="sim-panel-radar" class="sim-tabpanel" role="tabpanel" aria-labelledby="sim-tab-btn-radar" hidden>
-        <div id="sim-radar-q-bar" class="sim-radar-q-bar" hidden>
-          <label for="sim-radar-prov" class="sim-field-label" style="margin:0;">Jurisdicción de Quiniela:</label>
-          <select id="sim-radar-prov" class="select-control">
-            <option value="todas">Todas las jurisdicciones</option>
-            <option value="ciudad">Ciudad (CABA)</option>
-            <option value="provincia">Provincia de Buenos Aires</option>
-            <option value="santafe">Santa Fe</option>
-            <option value="cordoba">Córdoba</option>
-            <option value="entrerios">Entre Ríos</option>
-            <option value="mendoza">Mendoza</option>
-            <option value="corrientes">Corrientes</option>
-          </select>
-        </div>
-        <div id="sim-radar-content" aria-live="polite">
-          <div class="sim-loading-note">Cargando radar histórico desde los últimos extractos...</div>
-        </div>
-      </div>
+          <div class="sim-prem-examples" aria-label="Ejemplos rápidos">
+            <button type="button" class="sim-chip-btn" data-prem-example="cachorro">cachorro</button>
+            <button type="button" class="sim-chip-btn" data-prem-example="lluvia">lluvia</button>
+            <button type="button" class="sim-chip-btn" data-prem-example="plata">plata</button>
+            <button type="button" class="sim-chip-btn" data-prem-example="mi abuela">abuela</button>
+            <button type="button" class="sim-chip-btn" data-prem-example="llaves">llaves</button>
+          </div>
 
-      <!-- PESTAÑA 3: Laboratorio (Historial + Monte Carlo) -->
-      <div id="sim-panel-lab" class="sim-tabpanel" role="tabpanel" aria-labelledby="sim-tab-btn-lab" hidden>
-        <div class="sim-lab-grid">
-          <div class="sim-lab-block">
-            <div class="sim-lab-block-head">
-              <div>
-                <h3>Prueba Histórica Completa</h3>
-                <p id="sim-lab-hist-desc" class="sim-muted-note">Evaluá tu jugada actual contra todos los sorteos disponibles en el historial cargado.</p>
-              </div>
-              <button id="btn-sim-probar" type="button" class="btn btn-primary btn-sm">Probar contra el historial</button>
+          <div id="sim-prem-result" class="sim-prem-result" aria-live="polite">
+            <div class="sim-prem-empty">
+              Escribí cualquier palabra, sueño o nombre para encontrar su número en la tabla tradicional y sumarlo directo a tu jugada.
             </div>
-            <div id="sim-history-result" aria-live="polite"></div>
-          </div>
-
-          <div class="sim-lab-block">
-            <div class="sim-lab-block-head">
-              <div>
-                <h3>Simulador de Monte Carlo (1.000 sorteos)</h3>
-                <p class="sim-muted-note">Ejecutá 1.000 sorteos independientes en tu navegador para comparar el azar simulado contra la matemática exacta.</p>
-              </div>
-              <button id="btn-sim-mc" type="button" class="btn btn-outline btn-sm">Simular 1.000 sorteos</button>
-            </div>
-            <div id="sim-mc-result" aria-live="polite"></div>
           </div>
         </div>
-      </div>
+      </article>
 
-      <!-- PESTAÑA 4: Pack Multi-Boleta (Wheeling) -->
-      <div id="sim-panel-wheeling" class="sim-tabpanel" role="tabpanel" aria-labelledby="sim-tab-btn-wheeling" hidden>
-        <div class="sim-wheel-head">
-          <div>
-            <h3>Armador de Pack Multi-Boleta (Wheeling)</h3>
-            <p class="sim-muted-note">Elegí un universo de números favoritos para generar varias boletas con máxima cobertura y mínima superposición de pares.</p>
-          </div>
-          <div class="sim-wheel-controls">
-            <label for="sim-wheel-count" class="sim-field-label" style="margin:0;">Boletas:</label>
-            <select id="sim-wheel-count" class="select-control">
-              <option value="3">3 boletas</option>
-              <option value="4">4 boletas</option>
-              <option value="5">5 boletas</option>
-            </select>
-            <button id="btn-wheel-sugerir" type="button" class="btn btn-outline btn-sm">Sugerir universo</button>
-            <button id="btn-wheel-limpiar" type="button" class="btn btn-outline btn-sm">Limpiar</button>
-            <button id="btn-wheel-generar" type="button" class="btn btn-primary btn-sm">Generar pack</button>
+      <!-- DERECHA: HORÓSCOPO TIMBERO DEL DÍA -->
+      <article id="sim-horoscopo-card" class="card sim-horoscopo-card" aria-label="Horóscopo Timbero del Día">
+        <div class="sim-chalkboard-head sim-chalk-ornate is-gold">
+          <div class="sim-chalkboard-title">
+            <h2>Horóscopo Timbero del Día</h2>
+            <p id="sim-horoscopo-fecha">Elegí tu signo para ver tu número y cábala de hoy.</p>
           </div>
         </div>
 
-        <div id="sim-wheel-counter" class="sim-wheel-counter"></div>
-        <div id="sim-wheel-grid" class="sim-wheel-grid" role="group" aria-label="Selector de números favoritos"></div>
-        <div id="sim-wheel-result" aria-live="polite"></div>
-      </div>
+        <div class="sim-horoscopo-body">
+          <span class="sim-stamp-overlay is-gold" aria-hidden="true">SUERTE<br>DIARIA</span>
+          <div id="sim-horoscopo-signs" class="sim-signs-grid" role="tablist" aria-label="Elegir signo del zodíaco"></div>
+          <div id="sim-horoscopo-result" class="sim-horoscopo-result" aria-live="polite"></div>
+          <p class="sim-horo-footnote">Se renueva solo cada día según la fecha de Argentina. Recordá que el azar es independiente.</p>
+        </div>
+      </article>
     </section>
 
     <!-- Indicación directa para ir a jugar la boleta a las 3 agencias más cercanas -->
-    <div class="sim-agency-nudge" id="sim-agency-nudge" style="margin-top:16px;">
+    <div class="sim-agency-nudge" id="sim-agency-nudge" style="margin-top:24px;">
       <div class="sim-agency-nudge-text">
         <svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
         <div>
@@ -473,7 +521,7 @@
         <h2>¿Te gustó tu boleta? Llegá directo a las 3 agencias más cercanas</h2>
         <p>El Viejo Timbero no vende boletos online. Ingresá tu barrio o activá tu ubicación para ver las <strong>3 agencias oficiales más cercanas</strong>, a cuánta distancia está cada una y el <strong>camino marcado en el mapa paso a paso</strong>.</p>
         <div class="agency-search-row">
-          <input id="agencia-zona-input" type="text" class="input-control" placeholder="Tu calle, barrio o ciudad (ej: Palermo, Rosario, Córdoba)..." aria-label="Ingresar calle, barrio o ciudad">
+          <input id="agencia-zona-input" type="text" class="input-control" placeholder="Calle, barrio o ciudad..." aria-label="Ingresar calle, barrio o ciudad">
           <button id="btn-buscar-zona" type="button" class="btn btn-primary">Ver 3 agencias y ruta</button>
           <button id="btn-buscar-gps" type="button" class="btn btn-outline">Usar mi ubicación (GPS)</button>
         </div>
@@ -481,10 +529,10 @@
       </article>
 
       <article class="card agency-partner-card">
-        <span class="badge badge-warn" style="margin-bottom:8px;">Red de Agencias Oficiales</span>
+        <span class="badge badge-warn" style="margin-bottom:8px;">Difusión voluntaria y gratuita</span>
         <h2>¿Sos agenciero oficial?</h2>
-        <p>Sumá tu agencia al directorio geolocalizado para que los vecinos que arman su boleta en el simulador vean tu local primero, con dirección, horarios y ruta marcada en el mapa.</p>
-        <a class="btn btn-amber" href="/contacto.html?motivo=agencia">Sumar mi agencia al directorio →</a>
+        <p>Sumá tu agencia al directorio de forma <strong>voluntaria, gratuita y sin dinero ni comisiones de por medio</strong>, para ayudar a los vecinos a encontrar agencias oficiales cercanas con dirección, horarios y ruta en el mapa.</p>
+        <a class="btn btn-amber" href="/contacto.html?motivo=agencia">Sumar mi agencia gratis →</a>
       </article>
     </section>
 
@@ -527,7 +575,7 @@
       </div>
       <div class="footer-legal-box">
         <p class="footer-legal">
-          <strong>Aviso Legal y Juego Responsable (+18):</strong> El Viejo Timbero es un portal informativo e independiente de consulta recreativa destinado exclusivamente a mayores de 18 años. No somos una entidad oficial de lotería, no vendemos boletos ni recibimos apuestas online. Ante cualquier discrepancia, siempre tiene validez exclusiva el extracto oficial publicado por cada lotería reguladora.
+          <strong>Aviso Legal y Juego Responsable (+18):</strong> El Viejo Timbero es un portal informativo e independiente de consulta recreativa destinado exclusivamente a mayores de 18 años. No somos una entidad oficial de lotería, no vendemos boletos, no recibimos apuestas online ni intermediamos cobros. La mención o visibilidad de agencias oficiales es <strong>voluntaria, sin pagos ni comisiones</strong>. Ante cualquier discrepancia, siempre tiene validez exclusiva el extracto oficial publicado por cada lotería reguladora.
         </p>
       </div>
       <p class="footer-copy">
@@ -537,6 +585,6 @@
     </div>
   </footer>
 
-  <script type="module" src="/simulador.js"></script>
+  <script type="module" src="/simulador.js?v=20261221b"></script>
 </body>
 </html>

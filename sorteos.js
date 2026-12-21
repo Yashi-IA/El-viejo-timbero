@@ -108,10 +108,10 @@ function selectGameAndScroll(gameKey) {
   renderGame();
   const target = document.getElementById('detalle-sorteos');
   if (target) {
-    const rect = target.getBoundingClientRect();
-    if (rect.top > window.innerHeight * 0.72 || rect.top < -80) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    const header = document.querySelector('.site-header');
+    const headerHeight = header ? header.getBoundingClientRect().height : 72;
+    const desiredTop = Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerHeight - 16);
+    window.scrollTo({ top: desiredTop, behavior: 'smooth' });
   }
 }
 
@@ -380,7 +380,6 @@ function renderGame() {
           <span>•</span>
           <span>${formatFechaAR(draw.fecha)}</span>
           ${isLatest ? '<span class="badge badge-ultimo">Último</span>' : '<span class="badge badge-info">Histórico</span>'}
-          <span>• Fuente: <a href="${game.fuenteUrl}" target="_blank" rel="noopener noreferrer nofollow">${game.fuente}</a></span>
         </div>
       </div>
       <div class="banner-right">

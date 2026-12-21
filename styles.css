@@ -185,11 +185,12 @@ a:hover {
 .top-ticker-inner {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
+  justify-content: flex-start;
+  gap: 12px;
   padding: 7px 0;
-  text-align: center;
-  flex-wrap: wrap;
+  text-align: left;
+  flex-wrap: nowrap;
+  overflow: hidden;
 }
 
 .ticker-tag {
@@ -198,22 +199,35 @@ a:hover {
   gap: 5px;
   background: #0F172A;
   color: #FEF3C7;
-  padding: 2px 8px;
+  padding: 3px 10px;
   border-radius: 999px;
   font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  flex-shrink: 0;
+  z-index: 2;
 }
 
 .ticker-text {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
   color: #0F172A;
   font-weight: 700;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
 }
 
 .ticker-sep {
   opacity: 0.45;
-  margin: 0 4px;
+  margin: 0 6px;
+}
+
+#detalle-sorteos {
+  scroll-margin-top: 88px;
 }
 
 /* ==========================================================================
@@ -2310,15 +2324,28 @@ textarea.input-control:focus {
 }
 
 .agency-finder-card {
-  border-top: 4px solid var(--forest);
+  border-top: 4px solid #0c5246;
+  border-color: rgba(12, 82, 70, 0.24);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fffdf6 0%, #f8f0da 100%);
+  box-shadow: none;
 }
 
 .agency-partner-card {
-  border-top: 4px solid var(--amber);
-  background: linear-gradient(135deg, var(--surface) 0%, var(--surface-amber) 100%);
+  border-top: 4px solid #d9a441;
+  border-color: rgba(191, 144, 52, 0.36);
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fffaf0 0%, #f6e7c1 100%);
+  box-shadow: none;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+}
+
+[data-theme="dark"] .agency-finder-card,
+[data-theme="dark"] .agency-partner-card {
+  background: var(--surface);
+  border-color: rgba(217, 164, 65, 0.35);
 }
 
 .agency-finder-card h2,
@@ -3603,15 +3630,31 @@ textarea.input-control:focus {
    ========================================================================== */
 .sim-agency-nudge {
   margin-top: 16px;
-  padding: 14px 16px;
-  border-radius: var(--radius-sm);
-  background: var(--surface-mint);
-  border: 1px solid rgba(15, 118, 110, 0.28);
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fffdf4 0%, #f6edd4 100%);
+  border: 1px solid rgba(191, 144, 52, 0.4);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+}
+
+[data-theme="dark"] .sim-agency-nudge {
+  background: var(--surface);
+  border-color: rgba(217, 164, 65, 0.35);
+}
+
+.agency-maps-alert {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(185, 28, 28, 0.32);
+  background: #fef2f2;
+  color: #7f1d1d;
+  font-size: 0.85rem;
+  line-height: 1.45;
 }
 
 .sim-agency-nudge-text {
@@ -5734,6 +5777,1361 @@ textarea.input-control:focus {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ==========================================================================
+   SIMULADOR — "LA MESA DE PAÑO VERDE Y CAFÉ"
+   Bloque 1: El Timbero de Estadísticas (Mesa + Laboratorio lado a lado)
+   Bloque 2: El Timbero Místico (Premoniciones + Horóscopo Diario)
+   ========================================================================== */
+.sim-hero-cafe {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, #fffdf7 0%, #f9f3e3 100%);
+  border: 1.5px solid #dfd0ad;
+  border-left: 5px solid #d9a441;
+  border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow: none;
+  color: #1e293b;
+}
+
+.sim-hero-cafe h1 {
+  color: #0b4a3f;
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 2.3vw, 1.9rem);
+  margin: 0 0 6px;
+  line-height: 1.15;
+}
+
+.sim-hero-cafe p {
+  color: #475569;
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.48;
+}
+
+[data-theme="dark"] .sim-hero-cafe {
+  background: linear-gradient(135deg, #16202e 0%, #111824 100%);
+  border-color: rgba(217, 164, 65, 0.35);
+  border-left-color: #d9a441;
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .sim-hero-cafe h1 {
+  color: #fde68a;
+}
+
+[data-theme="dark"] .sim-hero-cafe p {
+  color: #cbd5e1;
+}
+
+.sim-hero-copy {
+  flex: 1 1 480px;
+  min-width: 0;
+}
+
+.sim-hero-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sim-jump-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-decoration: none !important;
+  border: 1.5px solid transparent;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.sim-jump-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.sim-jump-pill.is-stats {
+  background: #0b4a3f;
+  color: #fef3c7;
+  border-color: #d9a441;
+}
+
+.sim-jump-pill.is-mistico {
+  background: #2b2623;
+  color: #fde68a;
+  border-color: #b45309;
+}
+
+.sim-section-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 22px 0 12px;
+  scroll-margin-top: 86px;
+}
+
+.sim-section-divider.is-mistico-div {
+  margin-top: 32px;
+}
+
+.sim-section-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.sim-section-badge.is-stats {
+  background: #0b4a3f;
+  color: #fef3c7;
+  border: 1.5px solid #d9a441;
+}
+
+.sim-section-badge.is-mistico {
+  background: #3b2314;
+  color: #fde68a;
+  border: 1.5px solid #d9a441;
+}
+
+.sim-section-note {
+  font-size: 0.84rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* ---------- BLOQUE 1: MESA + LABORATORIO LADO A LADO ---------- */
+.sim-stats-duo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* Mesa de paño verde oscuro con marco de bronce/madera */
+.card.sim-felt-table {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(253, 230, 138, 0.12), transparent 46%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 2px, transparent 2px, transparent 6px),
+    linear-gradient(155deg, #0c5246 0%, #083830 62%, #062822 100%);
+  border: 3px solid #d9a441;
+  box-shadow:
+    inset 0 0 0 3px rgba(0, 0, 0, 0.24),
+    inset 0 2px 0 rgba(254, 243, 199, 0.28),
+    0 12px 26px rgba(6, 40, 34, 0.26);
+  color: #f8fafc;
+}
+
+.sim-felt-table::before {
+  display: none !important;
+}
+
+.sim-felt-corners span {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  background: linear-gradient(135deg, #6b3b24 0%, #3d2013 100%);
+  border: 1.5px solid #d9a441;
+  pointer-events: none;
+  z-index: 1;
+}
+.sim-felt-corners span:nth-child(1) { top: -2px; left: -2px; border-radius: 16px 0 10px 0; }
+.sim-felt-corners span:nth-child(2) { top: -2px; right: -2px; border-radius: 0 16px 0 10px; }
+.sim-felt-corners span:nth-child(3) { bottom: -2px; left: -2px; border-radius: 0 10px 0 16px; }
+.sim-felt-corners span:nth-child(4) { bottom: -2px; right: -2px; border-radius: 10px 0 16px 0; }
+
+/* Fix definitivo de solapamiento entre Juego de destino y Nombre de estrategia */
+.sim-felt-table .sim-desk-header {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.88fr);
+  gap: 14px;
+  margin-bottom: 16px;
+  background: linear-gradient(180deg, #fffdf4 0%, #f5ebd1 100%);
+  border: 1.5px solid #cfa552;
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+[data-theme="dark"] .sim-felt-table .sim-desk-header {
+  background: rgba(15, 23, 42, 0.92);
+  border-color: rgba(217, 164, 65, 0.55);
+}
+
+.sim-felt-table .sim-desk-field {
+  min-width: 0;
+  width: 100%;
+}
+
+.sim-felt-table .sim-desk-field .sim-field-label {
+  color: #451a03;
+  font-weight: 800;
+  font-size: 0.78rem;
+}
+
+[data-theme="dark"] .sim-felt-table .sim-desk-field .sim-field-label {
+  color: #fde68a;
+}
+
+.sim-felt-table .sim-desk-field .select-control,
+.sim-felt-table .sim-desk-field .input-control {
+  background: #ffffff;
+  border: 1.5px solid #c9a252;
+  color: #1e293b;
+}
+
+[data-theme="dark"] .sim-felt-table .sim-desk-field .select-control,
+[data-theme="dark"] .sim-felt-table .sim-desk-field .input-control {
+  background: #0f172a;
+  border-color: rgba(217, 164, 65, 0.5);
+  color: #f1f5f9;
+}
+
+.sim-felt-table .sim-juego-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+}
+
+.sim-felt-table .sim-juego-row .select-control {
+  flex: 1 1 0;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+}
+
+.qg-logo-img.sim-logo-clean {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 9px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* Boleta recreativa de papel crema con borde serrado/perforado real estilo talón de agencia */
+.sim-boleta-slip {
+  position: relative;
+  z-index: 2;
+  background:
+    radial-gradient(circle at 0 8px, #083830 5px, transparent 5.6px) left center / 10px 16px repeat-y,
+    radial-gradient(circle at 100% 8px, #083830 5px, transparent 5.6px) right center / 10px 16px repeat-y,
+    linear-gradient(180deg, #fffdf4 0%, #f4e8c9 100%);
+  color: #1e293b;
+  border-top: 2px solid #cfa552;
+  border-bottom: 2px solid #cfa552;
+  border-left: none;
+  border-right: none;
+  border-radius: 4px;
+  padding: 16px 26px 14px;
+  box-shadow:
+    inset 0 0 0 1px rgba(180, 138, 62, 0.25),
+    0 10px 22px rgba(0, 0, 0, 0.26);
+}
+
+.sim-boleta-slip::before,
+.sim-boleta-slip::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  width: 1px;
+  border-left: 1.5px dashed rgba(180, 138, 62, 0.55);
+  pointer-events: none;
+}
+.sim-boleta-slip::before { left: 13px; }
+.sim-boleta-slip::after { right: 13px; }
+
+[data-theme="dark"] .sim-boleta-slip {
+  background:
+    radial-gradient(circle at 0 8px, #083830 5px, transparent 5.6px) left center / 10px 16px repeat-y,
+    radial-gradient(circle at 100% 8px, #083830 5px, transparent 5.6px) right center / 10px 16px repeat-y,
+    linear-gradient(180deg, #1b2434 0%, #121a28 100%);
+  color: #f1f5f9;
+  border-top-color: rgba(217, 164, 65, 0.65);
+  border-bottom-color: rgba(217, 164, 65, 0.65);
+}
+
+.sim-boleta-banner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #78350f;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1.5px double rgba(180, 138, 62, 0.6);
+}
+
+.sim-boleta-banner::before,
+.sim-boleta-banner::after {
+  content: '';
+  flex: 1 1 20px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(180, 138, 62, 0.65), transparent);
+}
+
+[data-theme="dark"] .sim-boleta-banner {
+  color: #fde68a;
+}
+
+.sim-boleta-slip #sim-visual-ticket {
+  display: none !important;
+}
+
+.sim-boleta-slip .num-inputs-row {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 0;
+  margin: 4px 0 14px;
+}
+
+.sim-boleta-slip .lock-slot {
+  flex: 1 1 0;
+  max-width: 86px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0 7px;
+  border-right: 1px dashed rgba(180, 138, 62, 0.45);
+}
+
+.sim-boleta-slip .lock-slot:last-child {
+  border-right: none;
+}
+
+/* Casilleros altos estilo boleta impresa (serif/mono oscuro sobre papel marfil) */
+.sim-boleta-slip .num-box {
+  width: 100%;
+  height: 70px;
+  border-radius: 9px;
+  border: 1.5px solid #c9a252;
+  background: linear-gradient(180deg, #ffffff 0%, #fcf6e5 100%);
+  color: #0b4a3f;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 1.78rem;
+  font-weight: 900;
+  text-align: center;
+  box-shadow:
+    inset 0 2px 4px rgba(120, 53, 15, 0.08),
+    0 2px 0 rgba(180, 138, 62, 0.25);
+  transition: border-color 0.14s ease, box-shadow 0.14s ease, transform 0.12s ease;
+  -moz-appearance: textfield;
+}
+
+.sim-boleta-slip .num-box::-webkit-outer-spin-button,
+.sim-boleta-slip .num-box::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.sim-boleta-slip .num-box:focus {
+  outline: none;
+  border-color: #0b4a3f;
+  box-shadow: 0 0 0 3px rgba(11, 74, 63, 0.2);
+  transform: translateY(-1px);
+}
+
+[data-theme="dark"] .sim-boleta-slip .num-box {
+  background: #0f172a;
+  color: #fde68a;
+  border-color: rgba(217, 164, 65, 0.55);
+}
+
+/* Candados estilo ficha dorada / pergamino */
+.sim-boleta-slip .lock-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 26px;
+  padding: 0 4px;
+  border-radius: 6px;
+  border: 1px solid #cbb58a;
+  background: #efe5cc;
+  color: #57452e;
+  font-size: 0.69rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.sim-boleta-slip .lock-btn:hover {
+  border-color: #b45309;
+  color: #451a03;
+  background: #f5e6bd;
+}
+
+.sim-boleta-slip .lock-btn.locked {
+  background: linear-gradient(180deg, #fde68a 0%, #eab308 100%);
+  border-color: #a16207;
+  color: #451a03;
+  box-shadow: 0 2px 5px rgba(180, 83, 9, 0.3);
+}
+
+[data-theme="dark"] .sim-boleta-slip .lock-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #cbd5e1;
+}
+
+.sim-boleta-hint {
+  margin: 0;
+  padding-top: 9px;
+  border-top: 1px double rgba(180, 138, 62, 0.45);
+  text-align: center;
+  font-size: 0.75rem;
+  color: #6b4c23;
+}
+
+[data-theme="dark"] .sim-boleta-hint {
+  color: #e2e8f0;
+  opacity: 0.85;
+}
+
+/* Barra de 4 botones simétricos sobre el paño verde */
+.sim-felt-table .sim-actions-bar.sim-felt-actions {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.sim-felt-table .sim-actions-bar.sim-felt-actions .btn {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 8px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.btn.sim-felt-btn-ghost {
+  background: rgba(255, 251, 235, 0.09);
+  border: 1.5px solid rgba(253, 230, 138, 0.48);
+  color: #fef3c7;
+}
+
+.btn.sim-felt-btn-ghost:hover {
+  background: rgba(255, 251, 235, 0.18);
+  border-color: #fde68a;
+  color: #ffffff;
+}
+
+/* Resumen estadístico e Índice de Exclusividad en tarjeta crema limpia debajo */
+.sim-felt-stats {
+  position: relative;
+  z-index: 2;
+  margin-top: 16px;
+  background: linear-gradient(180deg, #fffdf4 0%, #f5ebd1 100%);
+  color: #1e293b;
+  border: 1.5px solid #cfa552;
+  border-radius: 12px;
+  padding: 13px 15px;
+}
+
+[data-theme="dark"] .sim-felt-stats {
+  background: rgba(15, 23, 42, 0.92);
+  color: #f1f5f9;
+  border-color: rgba(217, 164, 65, 0.45);
+}
+
+.sim-felt-stats .sim-stats-badges {
+  margin-top: 0;
+}
+
+.sim-felt-stats .sim-excl-box {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(180, 138, 62, 0.35);
+}
+
+[data-theme="dark"] .sim-felt-stats .sim-excl-box {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(217, 164, 65, 0.3);
+}
+
+.sim-teorico-note {
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   PANEL DERECHO (#sim-workbench) — HOMOGÉNEO CON LA MESA DE PAÑO Y BRONCE
+   ========================================================================== */
+.card.sim-folder-card {
+  margin-top: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 3px solid #d9a441;
+  background: linear-gradient(180deg, #fffdf4 0%, #f6edd4 100%);
+  box-shadow:
+    inset 0 0 0 2px rgba(180, 138, 62, 0.14),
+    0 12px 26px rgba(6, 40, 34, 0.18);
+  display: flex;
+  flex-direction: column;
+}
+
+[data-theme="dark"] .card.sim-folder-card {
+  background: linear-gradient(180deg, #16202e 0%, #111824 100%);
+  border-color: #c8922f;
+}
+
+/* Cabecera de pestañas en verde mesa oscuro con pestaña activa en pergamino crema */
+.sim-folder-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  padding: 12px 10px 0;
+  background: linear-gradient(155deg, #0c5246 0%, #083830 100%);
+  border-bottom: 2px solid #cfa552;
+  overflow-x: auto;
+}
+
+[data-theme="dark"] .sim-folder-tabs {
+  background: linear-gradient(155deg, #0f2f2b 0%, #081e1b 100%);
+  border-bottom-color: rgba(217, 164, 65, 0.6);
+}
+
+.sim-folder-tabs .sim-tab-btn {
+  flex: 1 0 auto;
+  justify-content: center;
+  border-radius: 10px 10px 0 0;
+  border: 1.5px solid rgba(253, 230, 138, 0.25);
+  border-bottom: none;
+  background: rgba(255, 251, 235, 0.12);
+  color: #fef3c7;
+  padding: 8px 8px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  gap: 5px;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.sim-folder-tabs .sim-tab-btn:hover {
+  background: rgba(255, 251, 235, 0.22);
+  color: #ffffff;
+}
+
+.sim-folder-tabs .sim-tab-btn.active {
+  background: #fffdf4;
+  border-color: #cfa552;
+  color: #0b4a3f;
+  margin-bottom: -2px;
+  padding-bottom: 11px;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="dark"] .sim-folder-tabs .sim-tab-btn.active {
+  background: #16202e;
+  border-color: rgba(217, 164, 65, 0.65);
+  color: #fde68a;
+}
+
+.sim-folder-card .sim-tabpanel {
+  padding: 18px 18px 20px;
+  flex: 1 1 auto;
+}
+
+.sim-folder-card .sim-profiles-head h3 {
+  color: #0b4a3f;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+}
+
+[data-theme="dark"] .sim-folder-card .sim-profiles-head h3 {
+  color: #fde68a;
+}
+
+.sim-folder-card .sim-muted-note {
+  color: #6b4c23;
+}
+
+[data-theme="dark"] .sim-folder-card .sim-muted-note {
+  color: #cbd5e1;
+}
+
+/* Tarjetas de Perfiles en 1 clic — pergamino crema + borde dorado */
+.sim-profiles-grid.sim-profiles-2col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sim-folder-card .sim-profile-btn {
+  background: linear-gradient(180deg, #ffffff 0%, #fcf4df 100%);
+  border: 1.5px solid #d5b470;
+  border-radius: 12px;
+  padding: 11px 12px;
+  text-align: left;
+  box-shadow: 0 2px 0 rgba(180, 138, 62, 0.22);
+  transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.sim-folder-card .sim-profile-btn:hover {
+  transform: translateY(-2px);
+  border-color: #0b4a3f;
+  background: linear-gradient(180deg, #ffffff 0%, #fef0c7 100%);
+  box-shadow: 0 5px 12px rgba(11, 74, 63, 0.14);
+}
+
+.sim-folder-card .sim-profile-btn strong {
+  color: #0b4a3f;
+  font-size: 0.88rem;
+}
+
+.sim-folder-card .sim-profile-btn span {
+  color: #57452e;
+  font-size: 0.77rem;
+  line-height: 1.35;
+}
+
+[data-theme="dark"] .sim-folder-card .sim-profile-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(217, 164, 65, 0.35);
+  box-shadow: none;
+}
+
+[data-theme="dark"] .sim-folder-card .sim-profile-btn strong {
+  color: #fde68a;
+}
+
+[data-theme="dark"] .sim-folder-card .sim-profile-btn span {
+  color: #cbd5e1;
+}
+
+/* Filtros inferiores homogéneos */
+.sim-folder-card .sim-filters-grid.sim-filters-2col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+  padding: 14px;
+  background: linear-gradient(180deg, #ffffff 0%, #fcf4df 100%);
+  border: 1.5px solid #d5b470;
+  border-radius: 12px;
+  align-items: start;
+}
+
+[data-theme="dark"] .sim-folder-card .sim-filters-grid.sim-filters-2col {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(217, 164, 65, 0.35);
+}
+
+.sim-folder-card .sim-field-label {
+  color: #451a03;
+  font-weight: 800;
+  font-size: 0.78rem;
+}
+
+[data-theme="dark"] .sim-folder-card .sim-field-label {
+  color: #fde68a;
+}
+
+.sim-folder-card .select-control,
+.sim-folder-card .input-control {
+  background: #ffffff;
+  border: 1.5px solid #c9a252;
+  color: #1e293b;
+}
+
+.sim-folder-card .select-control:focus,
+.sim-folder-card .input-control:focus {
+  border-color: #0b4a3f;
+  box-shadow: 0 0 0 3px rgba(11, 74, 63, 0.16);
+}
+
+[data-theme="dark"] .sim-folder-card .select-control,
+[data-theme="dark"] .sim-folder-card .input-control {
+  background: #0f172a;
+  border-color: rgba(217, 164, 65, 0.45);
+  color: #f1f5f9;
+}
+
+.sim-folder-card .sim-range-input {
+  accent-color: #0b4a3f;
+}
+
+.sim-folder-card .sim-suma-hint {
+  color: #6b4c23;
+}
+
+[data-theme="dark"] .sim-folder-card .sim-suma-hint {
+  color: #cbd5e1;
+}
+
+.sim-folder-card .sim-lab-block {
+  background: rgba(255, 255, 255, 0.75);
+  border: 1.5px solid #d5b470;
+  border-radius: 12px;
+}
+
+[data-theme="dark"] .sim-folder-card .sim-lab-block {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(217, 164, 65, 0.35);
+}
+
+.sim-lab-grid.sim-lab-stack {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.sim-folder-card .sim-wheel-head {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+/* ---------- BLOQUE 2: EL TIMBERO MÍSTICO ---------- */
+.sim-mistico-duo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.card.sim-cafe-notepad,
+.card.sim-horoscopo-card {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 2px solid #c9b592;
+  background: #fdf9ec;
+  box-shadow: 0 8px 20px rgba(62, 42, 22, 0.12);
+  display: flex;
+  flex-direction: column;
+}
+
+.sim-cafe-notepad::before,
+.sim-horoscopo-card::before {
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.agency-finder-card::before,
+.agency-partner-card::before {
+  display: none;
+}
+
+.agency-finder-card,
+.agency-partner-card {
+  overflow: hidden;
+}
+
+[data-theme="dark"] .card.sim-cafe-notepad,
+[data-theme="dark"] .card.sim-horoscopo-card {
+  background: var(--surface);
+  border-color: rgba(217, 164, 65, 0.35);
+}
+
+/* Cabecera estilo pizarrón de café porteño con marco de madera y filete dorado */
+.sim-chalkboard-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 24px;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.05), transparent 65%),
+    linear-gradient(155deg, #2b2926 0%, #1d1b19 100%);
+  border: 6px solid #5a3821;
+  border-bottom-width: 7px;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(217, 164, 65, 0.55),
+    inset 0 0 0 4px rgba(0, 0, 0, 0.25),
+    0 2px 6px rgba(0, 0, 0, 0.18);
+  color: #fffbeb;
+}
+
+.sim-chalkboard-head::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(217, 164, 65, 0.42);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.sim-chalkboard-head.is-gold {
+  background:
+    radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.09), transparent 65%),
+    linear-gradient(155deg, #32241a 0%, #1d1815 100%);
+  border-color: #6b4226;
+}
+
+.sim-chalkboard-title {
+  position: relative;
+  z-index: 1;
+}
+
+.sim-chalkboard-title h2 {
+  margin: 0 0 3px;
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: #fef3c7;
+  letter-spacing: -0.01em;
+}
+
+.sim-chalkboard-title p {
+  margin: 0;
+  font-size: 0.79rem;
+  color: #e7e5e4;
+  opacity: 0.88;
+}
+
+/* Sello circular vintage color borgoña con doble aro */
+.sim-stamp-badge {
+  position: relative;
+  z-index: 2;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid #9b3d52;
+  box-shadow:
+    inset 0 0 0 3px rgba(254, 243, 199, 0.12),
+    inset 0 0 0 4.5px rgba(155, 61, 82, 0.65);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.56rem;
+  font-weight: 900;
+  line-height: 1.2;
+  color: #f8d4dc;
+  transform: rotate(-11deg);
+  flex-shrink: 0;
+  background: rgba(124, 45, 62, 0.24);
+}
+
+.sim-stamp-badge.is-gold {
+  border-color: #d9a441;
+  box-shadow:
+    inset 0 0 0 3px rgba(254, 243, 199, 0.12),
+    inset 0 0 0 4.5px rgba(217, 164, 65, 0.65);
+  color: #fef08a;
+  background: rgba(180, 83, 9, 0.22);
+  transform: rotate(9deg);
+}
+
+/* Cuerpo de cuaderno rayado con margen rojo vertical a la izquierda */
+.sim-notepad-body,
+.sim-horoscopo-body {
+  position: relative;
+  padding: 20px 22px 20px 38px;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background:
+    linear-gradient(90deg, transparent 22px, rgba(190, 75, 86, 0.34) 22px, rgba(190, 75, 86, 0.34) 23.5px, transparent 23.5px, transparent 26px, rgba(190, 75, 86, 0.18) 26px, rgba(190, 75, 86, 0.18) 27px, transparent 27px),
+    repeating-linear-gradient(180deg, transparent 0px, transparent 27px, rgba(148, 128, 92, 0.16) 27px, rgba(148, 128, 92, 0.16) 28px),
+    #fdf9ec;
+}
+
+[data-theme="dark"] .sim-notepad-body,
+[data-theme="dark"] .sim-horoscopo-body {
+  background:
+    linear-gradient(90deg, transparent 22px, rgba(244, 114, 132, 0.22) 22px, rgba(244, 114, 132, 0.22) 23.5px, transparent 23.5px),
+    repeating-linear-gradient(180deg, transparent 0px, transparent 27px, rgba(217, 164, 65, 0.08) 27px, rgba(217, 164, 65, 0.08) 28px),
+    var(--surface);
+}
+
+.sim-cafe-notepad .sim-prem-input {
+  background: #ffffff;
+  border: 1.5px solid #c9a252;
+  color: #1e293b;
+  box-shadow: 0 2px 6px rgba(62, 42, 22, 0.06);
+}
+
+.sim-cafe-notepad .sim-prem-input:focus {
+  border-color: #7c2d3e;
+  box-shadow: 0 0 0 3px rgba(124, 45, 62, 0.14);
+}
+
+.sim-cafe-notepad .sim-chip-btn {
+  background: #efe6cf;
+  border: 1px solid #d1be96;
+  color: #54422a;
+  font-weight: 700;
+}
+
+.sim-cafe-notepad .sim-chip-btn:hover {
+  background: #fde68a;
+  border-color: #b45309;
+  color: #451a03;
+}
+
+/* Fuerza tono ámbar crema en TODO el resultado de Premoniciones (igual a la referencia) */
+.sim-cafe-notepad .sim-prem-result-card,
+.sim-cafe-notepad .sim-prem-result .sim-prem-card-inner,
+.sim-cafe-notepad .sim-prem-empty,
+.sim-cafe-notepad #sim-prem-result > div {
+  background: linear-gradient(180deg, #fef3c7 0%, #f8e3a3 100%) !important;
+  border: 1.5px solid #d8b25a !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 3px 8px rgba(120, 53, 15, 0.08);
+}
+
+.sim-cafe-notepad .sim-prem-sug-chip {
+  background: rgba(255, 253, 245, 0.9);
+  border: 1px solid #cfa959;
+  color: #4a3519;
+}
+
+.sim-cafe-notepad .sim-prem-sug-chip:hover {
+  border-color: #7c2d3e;
+  color: #7c2d3e;
+}
+
+.sim-cafe-notepad .sim-prem-big-num {
+  background: #3d2817;
+  color: #fef3c7;
+  border: 2px solid #d9a441;
+  font-family: var(--font-serif);
+}
+
+.sim-cafe-notepad [data-prem-action="poc-fix"] {
+  background: linear-gradient(180deg, #f3c44b 0%, #d99b26 100%) !important;
+  border: 1px solid #b47812 !important;
+  color: #3d2408 !important;
+  font-weight: 800;
+}
+
+.sim-horo-footnote {
+  margin: auto 0 0;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(180, 138, 62, 0.45);
+  font-size: 0.75rem;
+  color: #6b4c23;
+  text-align: center;
+}
+
+[data-theme="dark"] .sim-cafe-notepad .sim-prem-input {
+  background: #0f172a;
+  border-color: rgba(217, 164, 65, 0.45);
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .sim-cafe-notepad .sim-chip-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(217, 164, 65, 0.35);
+  color: #fde68a;
+}
+
+[data-theme="dark"] .sim-cafe-notepad .sim-prem-result-card,
+[data-theme="dark"] .sim-cafe-notepad .sim-prem-result .sim-prem-card-inner,
+[data-theme="dark"] .sim-cafe-notepad .sim-prem-empty,
+[data-theme="dark"] .sim-cafe-notepad #sim-prem-result > div {
+  background: rgba(245, 158, 11, 0.1) !important;
+  border-color: rgba(217, 164, 65, 0.42) !important;
+}
+
+[data-theme="dark"] .sim-cafe-notepad .sim-prem-sug-chip {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(217, 164, 65, 0.3);
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .sim-horo-footnote {
+  color: #cbd5e1;
+}
+
+/* ---------- AJUSTE FINO 1:1 CON LA IMAGEN DE REFERENCIA ---------- */
+.sim-chalk-ornate {
+  justify-content: center;
+  text-align: center;
+  padding: 20px 28px;
+}
+
+.sim-chalk-ornate .sim-chalkboard-title h2 {
+  font-size: 1.4rem;
+}
+
+/* Ornamento dorado en las esquinas de la pizarra */
+.sim-chalk-ornate::after {
+  content: '✦';
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  color: rgba(217, 164, 65, 0.7);
+  font-size: 0.75rem;
+  pointer-events: none;
+}
+
+.sim-stamp-overlay {
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: 2px solid rgba(124, 45, 62, 0.78);
+  box-shadow: inset 0 0 0 2.5px rgba(253, 249, 236, 0.9), inset 0 0 0 4px rgba(124, 45, 62, 0.55);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.56rem;
+  font-weight: 900;
+  line-height: 1.15;
+  color: #7c2d3e;
+  background: rgba(253, 249, 236, 0.86);
+  transform: rotate(10deg);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.sim-stamp-overlay.is-gold {
+  border-color: rgba(180, 120, 18, 0.78);
+  box-shadow: inset 0 0 0 2.5px rgba(253, 249, 236, 0.9), inset 0 0 0 4px rgba(180, 120, 18, 0.55);
+  color: #92400e;
+  transform: rotate(-8deg);
+}
+
+[data-theme="dark"] .sim-stamp-overlay {
+  background: rgba(15, 23, 42, 0.86);
+  color: #f9a8d4;
+  border-color: rgba(244, 114, 132, 0.6);
+}
+
+[data-theme="dark"] .sim-stamp-overlay.is-gold {
+  color: #fde68a;
+  border-color: rgba(217, 164, 65, 0.65);
+}
+
+.sim-prem-form-ref {
+  padding-right: 68px;
+}
+
+.sim-horoscopo-body .sim-signs-grid {
+  padding-right: 54px;
+}
+
+/* Tarjeta ámbar limpia estilo "06 — Perro" + SVG + botón dorado ancho completo */
+.sim-prem-card-ref {
+  background: linear-gradient(180deg, #fef3c7 0%, #f8e2a0 100%);
+  border: 1.5px solid #d4ae56;
+  border-radius: 12px;
+  padding: 15px 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 3px 8px rgba(120, 53, 15, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+[data-theme="dark"] .sim-prem-card-ref {
+  background: rgba(245, 158, 11, 0.11);
+  border-color: rgba(217, 164, 65, 0.45);
+}
+
+.sim-prem-ref-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sim-prem-ref-title {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #2b2116;
+  line-height: 1.15;
+}
+
+[data-theme="dark"] .sim-prem-ref-title {
+  color: #fef3c7;
+}
+
+.sim-prem-ref-sub {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.78rem;
+  color: #6b4c23;
+  font-weight: 600;
+}
+
+[data-theme="dark"] .sim-prem-ref-sub {
+  color: #cbd5e1;
+}
+
+.sim-sueno-medallion {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fffdf5 0%, #f5e6bd 100%);
+  border: 1.5px solid #c99d42;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 2px 5px rgba(107, 68, 35, 0.14);
+}
+
+.sim-sueno-svg {
+  flex-shrink: 0;
+  display: block;
+}
+
+[data-theme="dark"] .sim-sueno-medallion {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(217, 164, 65, 0.55);
+}
+
+[data-theme="dark"] .sim-sueno-svg path,
+[data-theme="dark"] .sim-sueno-svg circle,
+[data-theme="dark"] .sim-sueno-svg rect {
+  stroke: #fde68a;
+}
+
+.sim-prem-fix-full {
+  width: 100%;
+  justify-content: center;
+  min-height: 40px;
+  background: linear-gradient(180deg, #eab308 0%, #d4961a 100%);
+  border: 1px solid #a8710c;
+  color: #362005;
+  font-weight: 800;
+  font-size: 0.88rem;
+}
+
+.sim-prem-fix-full:hover {
+  filter: brightness(1.04);
+}
+
+/* Tabla compacta de significados debajo (2 columnas) */
+.sim-prem-sugs-ref {
+  margin-top: 12px;
+}
+
+.sim-prem-sugs-ref .sim-prem-sugs-title {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #4a3519;
+  margin-bottom: 6px;
+}
+
+[data-theme="dark"] .sim-prem-sugs-ref .sim-prem-sugs-title {
+  color: #fde68a;
+}
+
+.sim-prem-sugs-table {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.sim-prem-sugs-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(180, 138, 62, 0.35);
+  background: rgba(255, 253, 245, 0.78);
+  color: #2b2116;
+  font-family: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.sim-prem-sugs-row strong {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  color: #0b4a3f;
+  font-weight: 800;
+}
+
+.sim-prem-sugs-row:hover {
+  background: #fef3c7;
+  border-color: #b45309;
+}
+
+[data-theme="dark"] .sim-prem-sugs-row {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(217, 164, 65, 0.25);
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .sim-prem-sugs-row strong {
+  color: #fde68a;
+}
+
+.sim-cafe-notepad #sim-prem-result > div.sim-prem-card-ref {
+  padding: 15px 16px;
+}
+.sim-cafe-notepad #sim-prem-result > div.sim-prem-sugs-ref {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.sim-signs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.sim-sign-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 6px;
+  border-radius: 9px;
+  border: 1px solid #d6c5a3;
+  background: rgba(255, 255, 255, 0.8);
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 0.77rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .sim-sign-btn {
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.sim-sign-btn:hover {
+  border-color: #d97706;
+  transform: translateY(-1px);
+}
+
+.sim-sign-btn.active {
+  background: linear-gradient(180deg, #fde68a 0%, #f59e0b 100%);
+  border-color: #b45309;
+  color: #451a03;
+  box-shadow: 0 2px 6px rgba(245, 158, 11, 0.3);
+}
+
+.sim-horo-card-inner {
+  margin-top: 2px;
+  padding: 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fef9c3 0%, #fffbeb 100%);
+  border: 1.5px solid #e5b85b;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+[data-theme="dark"] .sim-horo-card-inner {
+  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(217, 164, 65, 0.45);
+}
+
+.sim-horo-main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sim-horo-num {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  background: #0b4a3f;
+  color: #fef08a;
+  border: 2px solid #d9a441;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 1.8rem;
+  font-weight: 900;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(6, 40, 34, 0.2);
+}
+
+.sim-horo-info {
+  min-width: 0;
+}
+
+.sim-horo-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+  font-size: 0.96rem;
+}
+
+.sim-horo-tip {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.42;
+}
+
+.sim-horo-apply {
+  align-self: flex-start;
+}
+
+/* Responsive */
+@media (max-width: 1120px) {
+  .sim-stats-duo,
+  .sim-mistico-duo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .sim-felt-table .sim-desk-header,
+  .sim-profiles-grid.sim-profiles-2col,
+  .sim-filters-grid.sim-filters-2col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sim-signs-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .card.sim-felt-table {
+    padding: 14px;
+  }
+}
+
 
 
 

@@ -210,13 +210,44 @@ const PROTECTED_SHADOW_CSS = `
     color: var(--text, #0F172A);
   }
   .ticker-inline {
-    display: inline;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
     font-size: inherit;
     color: inherit;
   }
+  .ticker-marquee-track {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    will-change: transform;
+    animation: tickerMoveRight 50s linear infinite;
+  }
+  .ticker-marquee-track:hover {
+    animation-play-state: paused;
+  }
+  .ticker-group {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    padding-right: 36px;
+  }
+  .ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .ticker-date {
+    opacity: 0.78;
+    font-weight: 600;
+  }
   .ticker-sep {
-    margin: 0 8px;
-    opacity: 0.6;
+    margin: 0 10px;
+    opacity: 0.48;
+  }
+  @keyframes tickerMoveRight {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0%); }
   }
 `;
 
