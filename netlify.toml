@@ -24,6 +24,11 @@
   to = "/panel-timbero.html"
   status = 200
 
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/maps-proxy/:splat"
+  status = 200
+
 [[headers]]
   for = "/resultados.json"
   [headers.values]

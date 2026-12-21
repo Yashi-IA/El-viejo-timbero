@@ -1,17 +1,17 @@
 import { fetchAgencias, showToast } from '/common.js';
 
-const LEAFLET_CSS = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.css';
-const LEAFLET_JS = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.js';
-
-let leafletPromise = null;
+let mapsConfigPromise = null;
+let googleLibsPromise = null;
+let mapsAuthError = null;
 let mapInstance = null;
-let routeLayer = null;
-let markersLayer = null;
+let activePolyline = null;
+let activeMarkers = [];
+let activeInfoWindow = null;
 
 let lastUserLoc = null; // { lat, lng, label }
 let lastTop3 = [];
 let selectedIndex = 0;
-let travelMode = 'foot'; // 'foot' | 'driving'
+let travelMode = 'WALK'; // 'WALK' | 'DRIVE'
 
 function escapeHtml(str) {
   return String(str || '')
@@ -21,26 +21,69 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
-function loadLeaflet() {
-  if (window.L) return Promise.resolve(window.L);
-  if (leafletPromise) return leafletPromise;
+function renderAlertBanner(message) {
+  return `<div class="agency-maps-alert" role="alert"><strong>Aviso de Google Maps:</strong> ${escapeHtml(message)}</div>`;
+}
 
-  leafletPromise = new Promise((resolve, reject) => {
-    if (!document.querySelector(`link[href="${LEAFLET_CSS}"]`)) {
-      const link = document.createElement('link');
-      link.rel = 'stylesheet';
-      link.href = LEAFLET_CSS;
-      document.head.appendChild(link);
+// Listener global requerido para capturar errores de autenticación/restricción de Maps JS
+window.gm_authFailure = () => {
+  mapsAuthError =
+    'Falló la autenticación de Google Maps (gm_authFailure). Verificá las restricciones de referrer HTTP y las APIs habilitadas en la Client Key.';
+  const alertSlot = document.getElementById('agency-maps-alert-slot');
+  if (alertSlot) {
+    alertSlot.innerHTML = renderAlertBanner(mapsAuthError);
+  }
+};
+
+async function fetchMapsConfig() {
+  if (mapsConfigPromise) return mapsConfigPromise;
+  mapsConfigPromise = (async () => {
+    try {
+      const res = await fetch('/api/maps-config', { headers: { Accept: 'application/json' } });
+      if (!res.ok) return { apiKey: '', mapId: 'DEMO_MAP_ID', error: `Proxy /api/maps-config no disponible (HTTP ${res.status}).` };
+      const data = await res.json().catch(() => ({}));
+      if (!data?.apiKey) {
+        return {
+          apiKey: '',
+          mapId: data?.mapId || 'DEMO_MAP_ID',
+          error: 'Falta configurar GOOGLE_MAPS_CLIENT_KEY en .env (local) o en Netlify Environment Variables.'
+        };
+      }
+      return { apiKey: data.apiKey, mapId: data.mapId || 'DEMO_MAP_ID', error: null };
+    } catch {
+      return {
+        apiKey: '',
+        mapId: 'DEMO_MAP_ID',
+        error: 'No se pudo contactar /api/maps-config. Iniciá el proxy con `npm start` o desplegá la Netlify Function.'
+      };
     }
-    const script = document.createElement('script');
-    script.src = LEAFLET_JS;
-    script.async = true;
-    script.onload = () => (window.L ? resolve(window.L) : reject(new Error('Leaflet no disponible')));
-    script.onerror = () => reject(new Error('No se pudo cargar el mapa'));
-    document.head.appendChild(script);
+  })();
+  return mapsConfigPromise;
+}
+
+async function loadGoogleMapsLibraries() {
+  if (mapsAuthError) throw new Error(mapsAuthError);
+  if (googleLibsPromise) return googleLibsPromise;
+
+  googleLibsPromise = (async () => {
+    const config = await fetchMapsConfig();
+    if (!config.apiKey) {
+      throw new Error(config.error || 'Google Maps no está configurado.');
+    }
+    const { setOptions, importLibrary } = await import('@googlemaps/js-api-loader');
+    setOptions({ key: config.apiKey, v: 'weekly' });
+    const [mapsLib, markerLib, geometryLib] = await Promise.all([
+      importLibrary('maps'),
+      importLibrary('marker'),
+      importLibrary('geometry')
+    ]);
+    return { mapsLib, markerLib, geometryLib, mapId: config.mapId };
+  })().catch((err) => {
+    googleLibsPromise = null;
+    throw err;
   });
 
-  return leafletPromise;
+  return googleLibsPromise;
 }
 
 function haversineMeters(lat1, lng1, lat2, lng2) {
@@ -60,10 +103,19 @@ function formatDistance(meters) {
   return `${(meters / 1000).toFixed(1).replace('.', ',')} km`;
 }
 
+function parseDurationSeconds(dur) {
+  if (typeof dur === 'number' && Number.isFinite(dur)) return dur;
+  if (typeof dur === 'string' && dur.endsWith('s')) {
+    const n = Number(dur.slice(0, -1));
+    return Number.isFinite(n) ? n : NaN;
+  }
+  return NaN;
+}
+
 function formatDuration(seconds, mode) {
   if (!Number.isFinite(seconds)) return '';
   const mins = Math.max(1, Math.round(seconds / 60));
-  const label = mode === 'foot' ? 'caminando' : 'en auto';
+  const label = mode === 'WALK' ? 'caminando' : 'en auto';
   if (mins >= 60) {
     const h = Math.floor(mins / 60);
     const m = mins % 60;
@@ -74,149 +126,124 @@ function formatDuration(seconds, mode) {
 
 export async function geocodeAddressAR(query) {
   const q = String(query || '').trim();
-  if (!q) return null;
-  const full = /argentina/i.test(q) ? q : `${q}, Argentina`;
-  const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=ar&q=${encodeURIComponent(full)}`;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 7000);
+  if (!q) return { error: 'Ingresá una calle, barrio o ciudad.' };
   try {
-    const res = await fetch(url, { signal: controller.signal, headers: { Accept: 'application/json' } });
-    if (!res.ok) return null;
-    const arr = await res.json();
-    if (!Array.isArray(arr) || arr.length === 0) return null;
-    return {
-      lat: Number(arr[0].lat),
-      lng: Number(arr[0].lon),
-      label: arr[0].display_name.split(',').slice(0, 3).join(', ')
-    };
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-async function queryOverpassRadius(lat, lng, radiusMeters) {
-  const query = `[out:json][timeout:8];(node["shop"="lottery"](around:${radiusMeters},${lat},${lng});way["shop"="lottery"](around:${radiusMeters},${lat},${lng});node["name"~"Quiniela|Loter[ií]a|Agencia.*Loter|T[oó]mbola",i](around:${radiusMeters},${lat},${lng});way["name"~"Quiniela|Loter[ií]a|Agencia.*Loter|T[oó]mbola",i](around:${radiusMeters},${lat},${lng}););out center 30;`;
-  const endpoints = [
-    'https://overpass-api.de/api/interpreter',
-    'https://overpass.kumi.systems/api/interpreter'
-  ];
-
-  for (const endpoint of endpoints) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 7500);
-    try {
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        body: `data=${encodeURIComponent(query)}`,
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
-        signal: controller.signal
-      });
-      if (!res.ok) continue;
-      const json = await res.json();
-      const elements = Array.isArray(json?.elements) ? json.elements : [];
-      return elements
-        .map((el) => {
-          const eLat = Number(el.lat ?? el.center?.lat);
-          const eLng = Number(el.lon ?? el.center?.lon);
-          if (!Number.isFinite(eLat) || !Number.isFinite(eLng)) return null;
-          const tags = el.tags || {};
-          const street = [tags['addr:street'], tags['addr:housenumber']].filter(Boolean).join(' ');
-          const zone = [tags['addr:suburb'], tags['addr:city']].filter(Boolean).join(', ');
-          const direccion = [street, zone].filter(Boolean).join(' · ') || 'Agencia registrada en mapa público';
-          return {
-            id: `osm-${el.type}-${el.id}`,
-            nombre: tags.name || tags.operator || 'Agencia de Lotería y Quiniela',
-            direccion,
-            horario: tags.opening_hours || '',
-            telefono: tags.phone || tags['contact:phone'] || '',
-            lat: eLat,
-            lng: eLng,
-            verificada: false
-          };
-        })
-        .filter(Boolean);
-    } catch {
-      // Try fallback Overpass mirror
-    } finally {
-      clearTimeout(timer);
+    const res = await fetch(`/api/geocode?address=${encodeURIComponent(q)}`, {
+      headers: { Accept: 'application/json' }
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      return { error: data?.error || `Error al geocodificar (HTTP ${res.status}).` };
     }
-  }
-  return [];
-}
-
-function translateManeuver(step) {
-  const type = step?.maneuver?.type || '';
-  const mod = step?.maneuver?.modifier || '';
-  const road = step?.name ? `por <strong>${escapeHtml(step.name)}</strong>` : '';
-  const dist = step?.distance > 0 ? ` (${formatDistance(step.distance)})` : '';
-
-  const modMap = {
-    left: 'a la izquierda',
-    'slight left': 'levemente a la izquierda',
-    'sharp left': 'fuerte a la izquierda',
-    right: 'a la derecha',
-    'slight right': 'levemente a la derecha',
-    'sharp right': 'fuerte a la derecha',
-    straight: 'derecho',
-    uturn: 'en U'
-  };
-  const dir = modMap[mod] || '';
-
-  if (type === 'depart') return `Salí ${road}${dist}`.trim();
-  if (type === 'arrive') return 'Llegás a la agencia oficial.';
-  if (type === 'roundabout' || type === 'rotary') return `Tomá la rotonda ${road}${dist}`.trim();
-  if (type === 'turn' || type === 'end of road' || type === 'fork') {
-    return `Girá ${dir} ${road}${dist}`.replace(/\s+/g, ' ').trim();
-  }
-  if (type === 'continue' || type === 'new name') {
-    return `Seguí ${dir || 'derecho'} ${road}${dist}`.replace(/\s+/g, ' ').trim();
-  }
-  return `${road ? `Avanzá ${road}` : 'Continuá por el trayecto'}${dist}`;
-}
-
-async function fetchOsrmRoute(fromLat, fromLng, toLat, toLng, mode) {
-  const profile = mode === 'foot' ? 'foot' : 'driving';
-  const url = `https://router.project-osrm.org/route/v1/${profile}/${fromLng},${fromLat};${toLng},${toLat}?overview=full&geometries=geojson&steps=true`;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 5500);
-  try {
-    const res = await fetch(url, { signal: controller.signal });
-    if (!res.ok) return null;
-    const json = await res.json();
-    const route = json?.routes?.[0];
-    if (!route) return null;
-    const coords = Array.isArray(route.geometry?.coordinates)
-      ? route.geometry.coordinates.map(([lng, lat]) => [lat, lng])
-      : [];
-    const steps = (route.legs?.[0]?.steps || [])
-      .filter((s) => s.maneuver?.type === 'arrive' || s.distance >= 12)
-      .slice(0, 12)
-      .map(translateManeuver);
+    const first = data?.results?.[0];
+    const lat = Number(first?.location?.latitude ?? first?.location?.lat);
+    const lng = Number(first?.location?.longitude ?? first?.location?.lng);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
+      return { error: 'No encontramos coordenadas para esa dirección.' };
+    }
     return {
-      distance: route.distance,
-      duration: route.duration,
-      coords,
-      steps
+      lat,
+      lng,
+      label: first?.formattedAddress || q
     };
   } catch {
-    return null;
-  } finally {
-    clearTimeout(timer);
+    return { error: 'No se pudo conectar con /api/geocode.' };
+  }
+}
+
+async function searchPlacesAgencies(lat, lng, radiusMeters) {
+  try {
+    const res = await fetch('/api/places/search', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        query: 'agencia de loteria quiniela oficial',
+        radiusMeters,
+        center: { lat, lng }
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      return {
+        places: [],
+        error: data?.error || `Places API devolvió HTTP ${res.status}.`
+      };
+    }
+    const places = (data?.places || [])
+      .map((p) => {
+        const pLat = Number(p?.location?.latitude ?? p?.location?.lat);
+        const pLng = Number(p?.location?.longitude ?? p?.location?.lng);
+        if (!Number.isFinite(pLat) || !Number.isFinite(pLng)) return null;
+        return {
+          id: p.id || `gmp-${pLat}-${pLng}`,
+          nombre: p.displayName?.text || 'Agencia de Lotería y Quiniela',
+          direccion: p.formattedAddress || 'Argentina',
+          horario: p.regularOpeningHours?.openNow === true ? 'Abierta ahora' : '',
+          telefono: p.nationalPhoneNumber || '',
+          lat: pLat,
+          lng: pLng,
+          verificada: false
+        };
+      })
+      .filter(Boolean);
+    return { places, error: null };
+  } catch {
+    return {
+      places: [],
+      error: 'No se pudo conectar con /api/places/search.'
+    };
+  }
+}
+
+async function fetchGoogleRoute(fromLat, fromLng, toLat, toLng, mode) {
+  try {
+    const res = await fetch('/api/routes', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        origin: { lat: fromLat, lng: fromLng },
+        destination: { lat: toLat, lng: toLng },
+        travelMode: mode
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) return { route: null, error: data?.error || `Routes API HTTP ${res.status}.` };
+    const route = data?.routes?.[0];
+    if (!route) return { route: null, error: null };
+    const steps = (route.legs?.[0]?.steps || [])
+      .filter((s) => s?.navigationInstruction?.instructions)
+      .slice(0, 12)
+      .map((s) => {
+        const instr = escapeHtml(s.navigationInstruction.instructions);
+        const dist = s.distanceMeters > 0 ? ` (${formatDistance(s.distanceMeters)})` : '';
+        return `${instr}${dist}`;
+      });
+    return {
+      route: {
+        distance: Number(route.distanceMeters),
+        duration: parseDurationSeconds(route.duration),
+        encodedPolyline: route.polyline?.encodedPolyline || '',
+        steps
+      },
+      error: null
+    };
+  } catch {
+    return { route: null, error: 'No se pudo conectar con /api/routes.' };
   }
 }
 
 async function gatherTop3Agencies(userLat, userLng) {
-  const [dirData, osmNear] = await Promise.all([
+  const [dirData, nearRes] = await Promise.all([
     fetchAgencias().catch(() => ({ agencias: [] })),
-    queryOverpassRadius(userLat, userLng, 3500)
+    searchPlacesAgencies(userLat, userLng, 5000)
   ]);
 
-  let osmPool = osmNear;
-  if (osmPool.length < 3) {
-    const wider = await queryOverpassRadius(userLat, userLng, 10000);
-    if (wider.length > osmPool.length) osmPool = wider;
+  let apiWarning = nearRes.error || null;
+  let placesPool = nearRes.places || [];
+
+  if (!apiWarning && placesPool.length < 3) {
+    const wider = await searchPlacesAgencies(userLat, userLng, 15000);
+    if (wider.places.length > placesPool.length) placesPool = wider.places;
   }
 
   const partnerAgencies = (dirData?.agencias || [])
@@ -233,7 +260,7 @@ async function gatherTop3Agencies(userLat, userLng) {
     }));
 
   const merged = [...partnerAgencies];
-  for (const cand of osmPool) {
+  for (const cand of placesPool) {
     const isDup = merged.some((m) => haversineMeters(m.lat, m.lng, cand.lat, cand.lng) < 45);
     if (!isDup) merged.push(cand);
   }
@@ -247,132 +274,180 @@ async function gatherTop3Agencies(userLat, userLng) {
     .sort((a, b) => a.straightMeters - b.straightMeters)
     .slice(0, 3);
 
-  if (ranked.length === 0) return [];
+  if (ranked.length === 0) return { routed: [], warning: apiWarning };
 
-  // Default travel mode: walking if closest is under 2.2km, driving otherwise
-  travelMode = ranked[0].straightMeters <= 2200 ? 'foot' : 'driving';
+  travelMode = ranked[0].straightMeters <= 2200 ? 'WALK' : 'DRIVE';
 
   const routed = await Promise.all(
     ranked.map(async (ag) => {
-      const route = await fetchOsrmRoute(userLat, userLng, ag.lat, ag.lng, travelMode);
+      const routeRes = await fetchGoogleRoute(userLat, userLng, ag.lat, ag.lng, travelMode);
+      if (routeRes.error && !apiWarning) apiWarning = routeRes.error;
+      const route = routeRes.route;
       return {
         ...ag,
         route,
-        displayMeters: route?.distance ?? ag.straightMeters,
-        displayDuration: route?.duration ?? (travelMode === 'foot' ? ag.straightMeters / 1.3 : ag.straightMeters / 8.5)
+        displayMeters: Number.isFinite(route?.distance) ? route.distance : ag.straightMeters,
+        displayDuration: Number.isFinite(route?.duration)
+          ? route.duration
+          : travelMode === 'WALK'
+            ? ag.straightMeters / 1.3
+            : ag.straightMeters / 8.5
       };
     })
   );
 
+  // Orden estricto por distancia (sin pagos ni posiciones patrocinadas)
   routed.sort((a, b) => a.displayMeters - b.displayMeters);
-  return routed;
+  return { routed, warning: apiWarning };
 }
 
 async function rerouteForMode(newMode) {
   if (!lastUserLoc || lastTop3.length === 0) return;
   travelMode = newMode;
+  let routeWarning = null;
   const updated = await Promise.all(
     lastTop3.map(async (ag) => {
-      const route = await fetchOsrmRoute(lastUserLoc.lat, lastUserLoc.lng, ag.lat, ag.lng, travelMode);
+      const res = await fetchGoogleRoute(lastUserLoc.lat, lastUserLoc.lng, ag.lat, ag.lng, travelMode);
+      if (res.error && !routeWarning) routeWarning = res.error;
+      const route = res.route;
       return {
         ...ag,
         route,
-        displayMeters: route?.distance ?? ag.straightMeters,
-        displayDuration: route?.duration ?? (travelMode === 'foot' ? ag.straightMeters / 1.3 : ag.straightMeters / 8.5)
+        displayMeters: Number.isFinite(route?.distance) ? route.distance : ag.straightMeters,
+        displayDuration: Number.isFinite(route?.duration)
+          ? route.duration
+          : travelMode === 'WALK'
+            ? ag.straightMeters / 1.3
+            : ag.straightMeters / 8.5
       };
     })
   );
   lastTop3 = updated;
-  renderResultsPanel();
+  renderResultsPanel(routeWarning);
 }
 
-function drawMapAndRoute() {
-  const mapEl = document.getElementById('agency-leaflet-map');
-  if (!mapEl || !window.L || !lastUserLoc || lastTop3.length === 0) return;
-  const L = window.L;
-
-  if (mapInstance) {
-    mapInstance.remove();
-    mapInstance = null;
+function clearMapOverlays() {
+  if (activePolyline) {
+    activePolyline.setMap(null);
+    activePolyline = null;
   }
-
-  mapInstance = L.map(mapEl, { scrollWheelZoom: false });
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '© OpenStreetMap',
-    maxZoom: 19
-  }).addTo(mapInstance);
-
-  routeLayer = L.layerGroup().addTo(mapInstance);
-  markersLayer = L.layerGroup().addTo(mapInstance);
-
-  const userMarker = L.marker([lastUserLoc.lat, lastUserLoc.lng], {
-    icon: L.divIcon({
-      className: '',
-      html: '<div class="user-pin-marker" title="Tu ubicación"></div>',
-      iconSize: [18, 18],
-      iconAnchor: [9, 9]
-    })
-  }).bindPopup(`<strong>Tu ubicación</strong><br>${escapeHtml(lastUserLoc.label)}`);
-  markersLayer.addLayer(userMarker);
-
-  lastTop3.forEach((ag, idx) => {
-    const isSel = idx === selectedIndex;
-    const pin = L.marker([ag.lat, ag.lng], {
-      icon: L.divIcon({
-        className: '',
-        html: `<div class="agency-pin-marker ${isSel ? 'active' : ''}">${idx + 1}</div>`,
-        iconSize: [28, 28],
-        iconAnchor: [14, 14]
-      })
-    }).bindPopup(`
-      <strong>#${idx + 1} ${escapeHtml(ag.nombre)}</strong><br>
-      <span>${escapeHtml(ag.direccion)}</span><br>
-      <span>${formatDistance(ag.displayMeters)} · ${formatDuration(ag.displayDuration, travelMode)}</span>
-    `);
-    pin.on('click', () => {
-      selectedIndex = idx;
-      renderResultsPanel();
-    });
-    markersLayer.addLayer(pin);
+  activeMarkers.forEach((m) => {
+    m.map = null;
   });
-
-  const activeAg = lastTop3[selectedIndex] || lastTop3[0];
-  const boundsPts = [[lastUserLoc.lat, lastUserLoc.lng]];
-
-  if (activeAg?.route?.coords?.length > 1) {
-    const line = L.polyline(activeAg.route.coords, {
-      color: '#0F766E',
-      weight: 5,
-      opacity: 0.92
-    });
-    routeLayer.addLayer(line);
-    activeAg.route.coords.forEach((c) => boundsPts.push(c));
-  } else if (activeAg) {
-    const dashed = L.polyline(
-      [[lastUserLoc.lat, lastUserLoc.lng], [activeAg.lat, activeAg.lng]],
-      { color: '#D97706', weight: 4, dashArray: '8, 8', opacity: 0.9 }
-    );
-    routeLayer.addLayer(dashed);
-    boundsPts.push([activeAg.lat, activeAg.lng]);
+  activeMarkers = [];
+  if (activeInfoWindow) {
+    activeInfoWindow.close();
   }
-
-  lastTop3.forEach((a) => boundsPts.push([a.lat, a.lng]));
-  mapInstance.fitBounds(L.latLngBounds(boundsPts), { padding: [28, 28] });
 }
 
-function renderResultsPanel() {
+async function drawGoogleMapAndRoute() {
+  const mapEl = document.getElementById('agency-leaflet-map');
+  const alertSlot = document.getElementById('agency-maps-alert-slot');
+  if (!mapEl || !lastUserLoc || lastTop3.length === 0) return;
+
+  try {
+    const { mapsLib, markerLib, geometryLib, mapId } = await loadGoogleMapsLibraries();
+    const { Map, InfoWindow, Polyline } = mapsLib;
+    const { AdvancedMarkerElement, PinElement } = markerLib;
+
+    clearMapOverlays();
+    if (!mapInstance || mapInstance.getDiv() !== mapEl) {
+      mapEl.innerHTML = '';
+      mapInstance = new Map(mapEl, {
+        center: { lat: lastUserLoc.lat, lng: lastUserLoc.lng },
+        zoom: 13,
+        mapId,
+        internalUsageAttributionIds: ['gmp_git_agentskills_v1'],
+        gestureHandling: 'greedy',
+        mapTypeControl: false
+      });
+    }
+
+    activeInfoWindow = activeInfoWindow || new InfoWindow();
+    const bounds = new window.google.maps.LatLngBounds();
+
+    const userPin = new PinElement({
+      background: '#0c5246',
+      borderColor: '#062c25',
+      glyphColor: '#ffffff',
+      glyphText: 'T'
+    });
+    const userMarker = new AdvancedMarkerElement({
+      map: mapInstance,
+      position: { lat: lastUserLoc.lat, lng: lastUserLoc.lng },
+      title: 'Tu ubicación',
+      content: userPin
+    });
+    userMarker.addListener('click', () => {
+      activeInfoWindow.setContent(
+        `<div><strong>Tu ubicación</strong><br>${escapeHtml(lastUserLoc.label)}</div>`
+      );
+      activeInfoWindow.open(mapInstance, userMarker);
+    });
+    activeMarkers.push(userMarker);
+    bounds.extend({ lat: lastUserLoc.lat, lng: lastUserLoc.lng });
+
+    lastTop3.forEach((ag, idx) => {
+      const isSel = idx === selectedIndex;
+      const pin = new PinElement({
+        background: isSel ? '#d9a441' : '#1a73e8',
+        borderColor: isSel ? '#8c6216' : '#0d47a1',
+        glyphColor: '#ffffff',
+        glyphText: String(idx + 1)
+      });
+      const marker = new AdvancedMarkerElement({
+        map: mapInstance,
+        position: { lat: ag.lat, lng: ag.lng },
+        title: `#${idx + 1} ${ag.nombre}`,
+        content: pin
+      });
+      marker.addListener('click', () => {
+        selectedIndex = idx;
+        renderResultsPanel();
+      });
+      activeMarkers.push(marker);
+      bounds.extend({ lat: ag.lat, lng: ag.lng });
+    });
+
+    const activeAg = lastTop3[selectedIndex] || lastTop3[0];
+    if (activeAg?.route?.encodedPolyline && geometryLib?.encoding?.decodePath) {
+      const path = geometryLib.encoding.decodePath(activeAg.route.encodedPolyline);
+      activePolyline = new Polyline({
+        path,
+        map: mapInstance,
+        strokeColor: '#0c5246',
+        strokeWeight: 5,
+        strokeOpacity: 0.92
+      });
+      path.forEach((pt) => bounds.extend(pt));
+    }
+
+    mapInstance.fitBounds(bounds, 36);
+  } catch (err) {
+    const msg = err?.message || 'No se pudo cargar Google Maps en este momento.';
+    if (alertSlot) {
+      alertSlot.innerHTML = renderAlertBanner(msg);
+    }
+    mapEl.innerHTML = `<div style="padding:16px;font-size:0.84rem;color:var(--muted);">${escapeHtml(msg)}</div>`;
+  }
+}
+
+function renderResultsPanel(warningMsg = null) {
   const panel = document.getElementById('agency-results-panel');
   if (!panel || !lastUserLoc) return;
+
+  const activeWarning = mapsAuthError || warningMsg;
 
   if (lastTop3.length === 0) {
     const gmapsUrl = `https://www.google.com/maps/search/agencia+oficial+de+loteria+quiniela/@${lastUserLoc.lat.toFixed(5)},${lastUserLoc.lng.toFixed(5)},15z`;
     panel.hidden = false;
     panel.innerHTML = `
+      <div id="agency-maps-alert-slot">${activeWarning ? renderAlertBanner(activeWarning) : ''}</div>
       <div class="agency-results-header">
         <h3>Agencias cercanas a ${escapeHtml(lastUserLoc.label)}</h3>
       </div>
       <div class="result-box" style="margin-top:0;">
-        <p style="margin:0 0 10px;">No encontramos agencias cargadas en el mapa libre dentro de un radio de 10 km en esta zona. Podés abrir la búsqueda directa en Google Maps para ver las más cercanas:</p>
+        <p style="margin:0 0 10px;">No encontramos agencias disponibles en este radio. Podés abrir la búsqueda directa en Google Maps:</p>
         <a class="btn btn-primary btn-sm" href="${gmapsUrl}" target="_blank" rel="noopener noreferrer">Ver agencias en Google Maps →</a>
       </div>
     `;
@@ -381,34 +456,36 @@ function renderResultsPanel() {
 
   const activeAg = lastTop3[selectedIndex] || lastTop3[0];
   const steps = activeAg?.route?.steps || [];
-  const gmapsTravel = travelMode === 'foot' ? 'walking' : 'driving';
+  const gmapsTravel = travelMode === 'WALK' ? 'walking' : 'driving';
 
   panel.hidden = false;
   panel.innerHTML = `
+    <div id="agency-maps-alert-slot">${activeWarning ? renderAlertBanner(activeWarning) : ''}</div>
     <div class="agency-results-header">
       <div>
         <h3>Las 3 agencias más cercanas a ${escapeHtml(lastUserLoc.label)}</h3>
-        <span style="font-size:0.78rem;color:var(--muted);">Tocá cualquiera de las 3 para marcar el camino en el mapa</span>
+        <span style="font-size:0.78rem;color:var(--muted);">Ordenadas únicamente por distancia. Tocá cualquiera para marcar el camino.</span>
       </div>
       <div class="mini-tabs" role="group" aria-label="Modo de traslado">
-        <button type="button" class="mini-tab ${travelMode === 'foot' ? 'active' : ''}" data-travel-mode="foot">Caminando</button>
-        <button type="button" class="mini-tab ${travelMode === 'driving' ? 'active' : ''}" data-travel-mode="driving">En auto</button>
+        <button type="button" class="mini-tab ${travelMode === 'WALK' ? 'active' : ''}" data-travel-mode="WALK">Caminando</button>
+        <button type="button" class="mini-tab ${travelMode === 'DRIVE' ? 'active' : ''}" data-travel-mode="DRIVE">En auto</button>
       </div>
     </div>
 
     <div class="agency-layout">
       <div class="agency-top3-list">
-        ${lastTop3.map((ag, idx) => {
-          const isSel = idx === selectedIndex;
-          const dirUrl = `https://www.google.com/maps/dir/?api=1&origin=${lastUserLoc.lat.toFixed(6)},${lastUserLoc.lng.toFixed(6)}&destination=${ag.lat.toFixed(6)},${ag.lng.toFixed(6)}&travelmode=${gmapsTravel}`;
-          return `
+        ${lastTop3
+          .map((ag, idx) => {
+            const isSel = idx === selectedIndex;
+            const dirUrl = `https://www.google.com/maps/dir/?api=1&origin=${lastUserLoc.lat.toFixed(6)},${lastUserLoc.lng.toFixed(6)}&destination=${ag.lat.toFixed(6)},${ag.lng.toFixed(6)}&travelmode=${gmapsTravel}`;
+            return `
             <article class="agency-top-card ${isSel ? 'active' : ''}" data-agency-idx="${idx}">
               <div class="agency-top-head">
                 <div class="agency-title-group">
                   <span class="agency-rank-badge">#${idx + 1}</span>
                   <div>
                     <strong>${escapeHtml(ag.nombre)}</strong>
-                    ${ag.verificada ? '<span class="badge badge-ultimo" style="margin-left:6px;">Directorio Oficial</span>' : ''}
+                    ${ag.verificada ? '<span class="badge badge-ultimo" style="margin-left:6px;">Directorio</span>' : ''}
                   </div>
                 </div>
                 <span class="agency-dist-pill">${formatDistance(ag.displayMeters)}</span>
@@ -426,19 +503,21 @@ function renderResultsPanel() {
               </div>
             </article>
           `;
-        }).join('')}
+          })
+          .join('')}
       </div>
 
       <div class="agency-map-col">
-        <div id="agency-leaflet-map" class="agency-map-box" aria-label="Mapa con ruta marcada hacia la agencia seleccionada"></div>
+        <div id="agency-leaflet-map" class="agency-map-box" aria-label="Mapa de Google Maps con ruta hacia la agencia seleccionada"></div>
         <div class="agency-route-steps">
           <h4>
             <span>Cómo llegar a #${selectedIndex + 1} ${escapeHtml(activeAg.nombre)}</span>
             <span class="badge badge-info">${formatDistance(activeAg.displayMeters)} · ${formatDuration(activeAg.displayDuration, travelMode)}</span>
           </h4>
-          ${steps.length > 0
-            ? `<ol class="agency-steps-list">${steps.map((s) => `<li>${s}</li>`).join('')}</ol>`
-            : `<p style="margin:0;font-size:0.8rem;color:var(--muted);">Trayecto directo marcado en el mapa. Usá "Indicaciones Google Maps" para navegación por voz.</p>`
+          ${
+            steps.length > 0
+              ? `<ol class="agency-steps-list">${steps.map((s) => `<li>${s}</li>`).join('')}</ol>`
+              : `<p style="margin:0;font-size:0.8rem;color:var(--muted);">Usá "Indicaciones Google Maps" para navegación guiada paso a paso.</p>`
           }
         </div>
       </div>
@@ -448,7 +527,7 @@ function renderResultsPanel() {
   panel.querySelectorAll('[data-agency-idx]').forEach((card) => {
     card.addEventListener('click', () => {
       selectedIndex = Number(card.dataset.agencyIdx);
-      renderResultsPanel();
+      renderResultsPanel(warningMsg);
     });
   });
 
@@ -456,7 +535,7 @@ function renderResultsPanel() {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       selectedIndex = Number(btn.dataset.selectRoute);
-      renderResultsPanel();
+      renderResultsPanel(warningMsg);
     });
   });
 
@@ -467,14 +546,7 @@ function renderResultsPanel() {
     });
   });
 
-  loadLeaflet()
-    .then(() => drawMapAndRoute())
-    .catch(() => {
-      const mapEl = document.getElementById('agency-leaflet-map');
-      if (mapEl) {
-        mapEl.innerHTML = '<div style="padding:16px;font-size:0.84rem;color:var(--muted);">No se pudo cargar el mapa interactivo. Podés abrir las indicaciones en Google Maps desde cada tarjeta.</div>';
-      }
-    });
+  drawGoogleMapAndRoute();
 }
 
 export async function findAndRenderNearestAgencies({ lat, lng, label, silent = false } = {}) {
@@ -488,14 +560,16 @@ export async function findAndRenderNearestAgencies({ lat, lng, label, silent = f
   selectedIndex = 0;
 
   try {
-    await loadLeaflet().catch(() => null);
-    lastTop3 = await gatherTop3Agencies(lat, lng);
-    renderResultsPanel();
+    const { routed, warning } = await gatherTop3Agencies(lat, lng);
+    lastTop3 = routed;
+    renderResultsPanel(warning);
     if (!silent) {
       panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
-  } catch {
-    panel.innerHTML = `<div class="result-box" style="margin-top:0;">No pudimos calcular la ruta en este momento. Intentá nuevamente en unos segundos.</div>`;
+  } catch (err) {
+    panel.innerHTML = renderAlertBanner(
+      err?.message || 'No pudimos calcular la ruta en este momento. Intentá nuevamente en unos segundos.'
+    );
   }
 }
 
@@ -520,7 +594,9 @@ export function triggerGpsAgencyLookup({ silent = false } = {}) {
         const panel = document.getElementById('agency-results-panel');
         if (panel) {
           panel.hidden = false;
-          panel.innerHTML = `<div class="result-box" style="margin-top:0;">No pudimos obtener tu ubicación automática (permiso denegado o tiempo agotado). Escribí tu <strong>calle, barrio o ciudad</strong> arriba y tocá <strong>Ver 3 agencias y ruta</strong>.</div>`;
+          panel.innerHTML = renderAlertBanner(
+            'No pudimos obtener tu ubicación automática (permiso denegado o tiempo agotado). Escribí tu calle, barrio o ciudad arriba y tocá "Ver 3 agencias y ruta".'
+          );
         }
         document.getElementById('agencia-zona-input')?.focus();
       }
@@ -548,11 +624,16 @@ export function initAgencyFinder() {
       panel.innerHTML = `<div class="result-box" style="margin-top:0;">Ubicando <strong>${escapeHtml(zona)}</strong> y calculando las 3 agencias más cercanas...</div>`;
     }
     const geo = await geocodeAddressAR(zona);
-    if (!geo) {
+    if (geo.error || !Number.isFinite(geo.lat) || !Number.isFinite(geo.lng)) {
       showToast('No pudimos ubicar esa dirección. Probá agregando tu ciudad o provincia.');
       if (panel) {
         const gmaps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`agencia oficial de loteria quiniela ${zona} Argentina`)}`;
-        panel.innerHTML = `<div class="result-box" style="margin-top:0;">No pudimos geocodificar "${escapeHtml(zona)}". <a href="${gmaps}" target="_blank" rel="noopener noreferrer">Buscar en Google Maps →</a></div>`;
+        panel.innerHTML = `
+          ${renderAlertBanner(geo.error || `No pudimos geocodificar "${zona}".`)}
+          <div class="result-box" style="margin-top:0;">
+            <a class="btn btn-primary btn-sm" href="${gmaps}" target="_blank" rel="noopener noreferrer">Buscar en Google Maps →</a>
+          </div>
+        `;
       }
       return;
     }
@@ -572,19 +653,21 @@ export function initAgencyFinder() {
     triggerGpsAgencyLookup({ silent: false });
   });
 
-  // Si el usuario ya concedió permiso de ubicación o llegó pidiendo ubicación automática, mostramos directo las 3 agencias
   const params = new URLSearchParams(window.location.search);
   const wantAuto = params.get('ubicacion') === 'auto';
   if (navigator.permissions?.query) {
-    navigator.permissions.query({ name: 'geolocation' }).then((status) => {
-      if (status.state === 'granted') {
-        triggerGpsAgencyLookup({ silent: !wantAuto });
-      } else if (wantAuto) {
-        triggerGpsAgencyLookup({ silent: false });
-      }
-    }).catch(() => {
-      if (wantAuto) triggerGpsAgencyLookup({ silent: false });
-    });
+    navigator.permissions
+      .query({ name: 'geolocation' })
+      .then((status) => {
+        if (status.state === 'granted') {
+          triggerGpsAgencyLookup({ silent: !wantAuto });
+        } else if (wantAuto) {
+          triggerGpsAgencyLookup({ silent: false });
+        }
+      })
+      .catch(() => {
+        if (wantAuto) triggerGpsAgencyLookup({ silent: false });
+      });
   } else if (wantAuto) {
     triggerGpsAgencyLookup({ silent: false });
   }

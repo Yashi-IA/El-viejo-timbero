@@ -585,6 +585,8 @@
     </div>
   </footer>
 
-  <script type="module" src="/simulador.js?v=20261221b"></script>
+  <script>window.process = window.process || { env: { NODE_ENV: 'production' } };</script>
+  <script type="importmap">{ "imports": { "@googlemaps/js-api-loader": "/vendor/js-api-loader/index.js" } }</script>
+  <script type="module" src="/simulador.js?v=20261221d"></script>
 </body>
 </html>

@@ -9,7 +9,7 @@ import {
   JUEGO_LABELS
 } from '/common.js';
 import { saveJugada } from '/storage.js';
-import { initAgencyFinder } from '/agencias-finder.js';
+import { initAgencyFinder } from '/agencias-finder.js?v=20261221c';
 import { SUENOS, SUENOS_MAP } from '/suenos-data.js';
 import {
   GAME_MATH,
