@@ -1044,9 +1044,11 @@ const CLARIN_POCEADOS = {
     canonicalOrder: ['Tradicional Primer Sorteo', 'La Segunda del Quini', 'Revancha', 'Siempre Sale'],
     mapModalidad(rawName) {
       const k = normalizeKey(rawName);
-      if (k.includes('pozo extra') || k === 'extra') return null;
+      if (k.includes('pozo extra') || k.includes('premio extra') || k === 'extra') return null;
+      if (k.includes('segunda') || /\btradicional\s*2\b/.test(k) || /\b2\s*(?:°|º|da|do)\b/.test(k)) {
+        return 'La Segunda del Quini';
+      }
       if (k.includes('tradicional')) return 'Tradicional Primer Sorteo';
-      if (k.includes('segunda')) return 'La Segunda del Quini';
       if (k.includes('revancha')) return 'Revancha';
       if (k.includes('siempre sale')) return 'Siempre Sale';
       return null;
@@ -1974,6 +1976,7 @@ function parseBrincoQuini6ResultadosFromHtml(html, existingUltimo = null) {
 
 async function parseBrincoQuini6Resultados(existingUltimo = null) {
   const urls = [
+    'https://www.quini-6-resultados.com.ar/brinco/brincoresultados.aspx',
     'https://www.quini-6-resultados.com.ar/brinco/',
     'https://www.quini-6-resultados.com.ar/brinco/sorteo-anterior.htm'
   ];
