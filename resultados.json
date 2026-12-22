@@ -1,5 +1,5 @@
 {
-  "actualizadoEl": "2026-12-21T22:36:02-03:00",
+  "actualizadoEl": "2026-12-21T23:52:40-03:00",
   "poceados": {
     "quini6": {
       "nombre": "Quini 6",
@@ -3063,20 +3063,20 @@
               {
                 "aciertos": "8 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 228.891.840,00",
+                "pozo": "$ 228.891.840",
                 "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "7 aciertos",
                 "ganadores": 1,
-                "pozo": "$ 2.355.048,00",
-                "premioIndividual": "$ 2.355.048,00"
+                "pozo": "$ 2.355.048",
+                "premioIndividual": "$ 2.355.048"
               },
               {
                 "aciertos": "6 aciertos",
                 "ganadores": 19,
-                "pozo": "$ 72.304,00",
-                "premioIndividual": "$ 72.304,00"
+                "pozo": "$ 72.304",
+                "premioIndividual": "$ 72.304"
               }
             ]
           }
@@ -3733,12 +3733,18 @@
               },
               {
                 "aciertos": "7 aciertos",
+                "ganadores": "Vacante",
+                "pozo": "Vacante",
+                "premioIndividual": "Vacante"
+              },
+              {
+                "aciertos": "6 aciertos",
                 "ganadores": 64,
                 "pozo": "$ 30.000,00",
                 "premioIndividual": "$ 30.000,00"
               },
               {
-                "aciertos": "6 aciertos",
+                "aciertos": "5 aciertos",
                 "ganadores": 660,
                 "pozo": "$ 5.000,00",
                 "premioIndividual": "$ 5.000,00"
@@ -6571,6 +6577,7 @@
             "nombre": "Nocturna",
             "hora": "21:00",
             "sorteo": 0,
+            "letras": "E-D-K-N",
             "extracto": [
               "2575",
               "0491",
@@ -10832,6 +10839,33 @@
               "3731",
               "1286",
               "9434"
+            ]
+          },
+          "nocturna": {
+            "nombre": "Nocturna",
+            "hora": "21:00",
+            "sorteo": 0,
+            "extracto": [
+              "1864",
+              "1125",
+              "3490",
+              "6186",
+              "0547",
+              "3442",
+              "8856",
+              "9583",
+              "3229",
+              "2090",
+              "2424",
+              "4824",
+              "8032",
+              "0592",
+              "3792",
+              "8058",
+              "5333",
+              "3078",
+              "4521",
+              "6634"
             ]
           }
         }
