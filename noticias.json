@@ -1,15 +1,37 @@
 {
-  "actualizadoEl": "2026-12-22T15:02:20-03:00",
+  "actualizadoEl": "2026-12-23T00:24:35-03:00",
   "fuentesConsultadas": 4,
   "destacadoEspecial": {
     "etiqueta": "Sorteo Especial Destacado",
-    "titulo": "Un vecino de Pérez Millán ganó más de 105 millones de pesos en el sorteo especial de Navidad del Quini 6",
-    "descripcion": "Novedad oficial publicada por El Informante sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQOXpVcnJ5bEo3RHlUbTJXTXZFMVFaSmZIQ1lybW5DLVlkazZWR0hxbi1Mc25KVUFEUjM2ekhEUlFSN080bkhUN1hCdWNkRERiNVQ1bGZ4aHBaazFBQU81NFlIZWpsSWdJVDFMWUxHbU11VzdwejlTUTluVkFIcXRUYUFIN1otTVhZWUJoSHdvYUc2QXlkb2Utb2lpZzk1Z05ybnFRM0VOYnk3Nk96cHJVVXpNdmVTcHhqakZKc2NkOUxELXFKRGRvYWFvQnhfMnI1eFNPUkVR?oc=5",
-    "fuente": "El Informante",
+    "titulo": "Gordo de Navidad 2026: estos son los números “malditos” que nunca tocaron en el sorteo",
+    "descripcion": "Novedad oficial publicada por La Nación sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPbFBWcXRzSXlGNkJTT3FHSkNpVEZuSWVFckQ0U18xaWtic2xiN18za3JXZjhYT0M3RGhuOUg3NTRiUjhTVXZrejBLQm1OZjNlZnhGMjYtYXo3YVRvd3U5YW1xY0tsZjEwTGpNVWlWOXRjZ2cyb3RBUnRmRGhlRVpKdi1nUURXWTQydnpadWYtU2R0WWtkVWpSQ1ZqeDRQdUk3aTBaMXdyUFpVYzFzNy1fcTM3UWVkYS11WWpYYXE3TjFTa0g2aDAxTklkYnB0Zw?oc=5",
+    "fuente": "La Nación",
     "juegoRelacionado": "quini6"
   },
   "articulos": [
+    {
+      "id": "n-Z29yZG8gZGUgbm",
+      "titulo": "Gordo de Navidad 2026: estos son los números “malditos” que nunca tocaron en el sorteo",
+      "resumen": "Novedad oficial publicada por La Nación sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "especiales",
+      "etiqueta": "Sorteo Especial",
+      "destacada": true,
+      "fuente": "La Nación",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPbFBWcXRzSXlGNkJTT3FHSkNpVEZuSWVFckQ0U18xaWtic2xiN18za3JXZjhYT0M3RGhuOUg3NTRiUjhTVXZrejBLQm1OZjNlZnhGMjYtYXo3YVRvd3U5YW1xY0tsZjEwTGpNVWlWOXRjZ2cyb3RBUnRmRGhlRVpKdi1nUURXWTQydnpadWYtU2R0WWtkVWpSQ1ZqeDRQdUk3aTBaMXdyUFpVYzFzNy1fcTM3UWVkYS11WWpYYXE3TjFTa0g2aDAxTklkYnB0Zw?oc=5",
+      "fecha": "2026-12-22T13:14:00.000Z"
+    },
+    {
+      "id": "n-Y3VhbmRvIGVzIG",
+      "titulo": "Cuándo es el sorteo de Gordo de Navidad 2026: día, horario y cómo seguir online",
+      "resumen": "Novedad oficial publicada por La Nación sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "especiales",
+      "etiqueta": "Sorteo Especial",
+      "destacada": true,
+      "fuente": "La Nación",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQa1pPODNrYnB0TjNUb3E3QW5TbHdORnlFUXFXWm41NFdobGVMbGN0dFI0OXREOW1WT0VTQ2g1aHdyRmFOWkVZOHdEQUtTUGk4RHRUMF9rTzlFa0R5b1RqeUhXX0FRc25BVFRRbU5vbzcwX29aYTBxYjk2aXpHQzB2RHFPTDVWaW5ydFpqQXJnNk1yX1ZQQWVwTVpJdHcxRk5yN1dPdmlhejh5MWR6T0ZCdUhuQk9JTl80b2NvVWZvbk44d1o0TXc?oc=5",
+      "fecha": "2026-12-22T12:27:00.000Z"
+    },
     {
       "id": "n-cXVpbmllbGEgbm",
       "titulo": "Quiniela Nacional: resultados en VIVO de hoy, martes 22 de diciembre de 2026",
@@ -31,6 +53,28 @@
       "fuente": "0264Noticias",
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQaWIzUmJ4VUVaUmZHampOWTBWSWpnRzZCb3NvQ01EYWNuQndrd2JNb09rNWJ6QUJibmxscWZwaXROcF84SEQweWRoemo5SXVVVU4zcFBrUldCS1g0UXo0VVFBekdJbmtRZVBLV181bTFlX1VGRXItbjFlYjF0bzdwa1VNbXV6T2VpanNjMDBsZ0Y1b3BlZ3NVTUppQXV0U1gyNkRtaE12TGJmTnZybWhLV9IBtgFBVV95cUxPNjNIQk1DT0xHdUtwTWNKSG02UHYzMU1jYnNBUzVoSG93eHhWdGhjTGE1Mmc3Zy1XaHYwa1E1RHZMaWN1UkpvQlJJZ0liRWtXQ0xFa3BRR1pzbUVoalJzRWxldGJEemU0LVUtWktULVZNNE9HTG9teHhja0tmaGs3QWtUQkp4TmhUN05GNkdmRUVEVi1tdWZoM1hwU2JnUEZwT3dCdnJ6WkFHNHhMUEJXVTdSbVd5QQ?oc=5",
       "fecha": "2026-12-22T10:48:33.000Z"
+    },
+    {
+      "id": "n-c2FsaW8gc29ydG",
+      "titulo": "Salió sorteado el Gordo de Navidad en España: qué número fue el ganador y cuál es el premio",
+      "resumen": "Novedad oficial publicada por Radio Mitre sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "especiales",
+      "etiqueta": "Sorteo Especial",
+      "destacada": true,
+      "fuente": "Radio Mitre",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNUUczWU94U3JBRWh6ZHlRS2VTWlRyMGhuX1poNHZDRUpMMHRTcS14TnNiV0ZNY05xUEROMW5YS2NPc3BZZmEwYmJUby1NSnppS0hFMW5tSWROZG1rZ1hzMFpBYnB3QnpLQTRhTWNKODczNWFkVDJIQmdPdW1rcFYyS2c5T0ZnZnlHQnpKNFBudjJUU1NCZHBJclE0NkFLUDFVeGEyUG8tMVNpY2hKTlp5M0FwOXFzYi03VzVyQjRmZ3lId2lmZG5BX3dEZzJUYlJ0SFp6Z1FpNEo?oc=5",
+      "fecha": "2026-12-22T10:44:41.000Z"
+    },
+    {
+      "id": "n-ZWwgZ29yZG8gZG",
+      "titulo": "“El Gordo” de Navidad de la Lotería española reparte el equivalente a unos $417,000",
+      "resumen": "Novedad oficial publicada por Telemundo sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "especiales",
+      "etiqueta": "Sorteo Especial",
+      "destacada": true,
+      "fuente": "Telemundo",
+      "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxNcGFXZUFxX285M2hwTWJaTW5NSXRvdEQwTUhWRHZRRDZBaDZOY3NxLWRQQl9UNTJvLUYxdDRYYzVGUWNsZXVYdXo3eHdtMDh0RzVxVlI3RTNYNzBiWmNHenZ3MTdna281R1ZoNGVCX2t0T29kaGR2RFVGU3lZa1dFa1N3SGI2clE2dFowZVhGZWhGajFzM252XzZia003QUtYVFJSV2ZZN1Ffa3BCa3BPeE1scFA1cEdva3FfLUQydWlkSVFSRWRtekllZmVFajhLR1JsMzRpb3hDcHVlU1ptdnhEcG4tRjB6bjdCd184WDVIUG1RaGlkZHgwRkxqNVp5Y09KaFpR?oc=5",
+      "fecha": "2026-12-22T05:25:00.000Z"
     },
     {
       "id": "n-bGEgbG90ZXJpYS",
@@ -178,13 +222,24 @@
     {
       "id": "n-bmF2aWRhZCBtaW",
       "titulo": "¡Navidad millonaria en Comodoro! Un apostador ganó más de $105 millones en el Quini 6",
-      "resumen": "Novedad oficial publicada por abcdiario.com.ar sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "resumen": "Novedad oficial publicada por ABC Diario sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
       "categoria": "especiales",
       "etiqueta": "Sorteo Especial",
       "destacada": true,
-      "fuente": "abcdiario.com.ar",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxObF91WHRwN0JNaVFpLWZqT19OQ19MOUFGRV9NZWNwR25Pa3BJbnNPdVppWnRhVkxMNnRnTHRSTUtPNEt2ZHBnOExNMXZWblluVkExc3owZmZUYmROd0NyZGR4TWRqZGdhU0Njd3EzbDJUOC1HcHF4UVpxeFRScmlPR3RHbllRNkI2N1hEbEZwZmZMNmkzRnU1VndnYkI2Qjl0OEJtTDNHdkpsQkd3NHMxeXlFOXE0WUxLN0hoOdIBtwFBVV95cUxPSjhGWDhTc1pyM0FTdGVyOXFUa3Z4MXpGYmdxV0hST0JIcVpMamxacGJZejVJNXFZeVhYRVIxNm05SVA1OWw0TkMyMDRJbUt3OVpJRHJJN3BjNENFbDl2MVBXRGJKaDRuem5DRDQwNWZHSkVtNDFpV3Y1UEJ4T0JYam5YQWxyQXJlRmRNcEhyUkZaWUg4Q004UExVZUpWM09uQzF1MTZjWnIzWDRBLWhIc2ljOC1ETzQ?oc=5",
+      "fuente": "ABC Diario",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQMjd6R0I4LVljSUlxYXdFQWtUYW5KQWZINjVfb0J2RmItYmp4M3RsUXo4MUxMZ1lfU3ZYTWo5dm1HYm1GMWVta2lUZWYtd1BxbG9RN0ROM2hvYWd0VzFlTll6RkN2LU90VjJoYW43WkpTakoxVko0VHhYaFlkT0lQcVJZNWJURnpDSWVVM1JYMzY5SlRhT2hra256UzR3TlhaSlhaUUdaNlY0b1RUVUg1blVUMk1MTVhILTgzcGstM3FPeDhZWU9oTHhUVVNXMEU4dDlCVk4xQmM?oc=5",
       "fecha": "2026-12-21T15:08:22.000Z"
+    },
+    {
+      "id": "n-Y3VhbnRvIHNhbG",
+      "titulo": "Cuánto sale el billete del Gordo de Navidad 2026",
+      "resumen": "Novedad oficial publicada por La Nación sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "especiales",
+      "etiqueta": "Sorteo Especial",
+      "destacada": true,
+      "fuente": "La Nación",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPQVQ1c2xETHc2dFhZWGY2TEtuZERkWFN5Z3FFQlJzUzFUcVVhcDlNeGdJZTgwNF83SHpBeDBUc3JTSXRqZlJpOWJmd3FTRWhFMDAzNG1IMTFCdzU2V0tPUFVrZVVOQXFxRTlNLXBtRjFpVVpBUG05MzdwN2Y2a0NzcEx6d01jbzNwNUFSR3FUQTVMNnd4eGIza0lnRDgxQlk?oc=5",
+      "fecha": "2026-12-21T15:07:00.000Z"
     },
     {
       "id": "n-c3VlcnRlIGVuIH",
@@ -218,61 +273,6 @@
       "fuente": "Tiempo de San Juan",
       "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQSi11NmFlQXUwUHpsa0N5WmJmVElBUW95LWk4R1pNZWh5S09kWWNqQmRGdkVqcXoxRU1wSmtxN1hJUUhSSnRuVXVIM0VqeXdienVvc250b085X2lTeV9sTFpNamhXakxEYkZCVXUzWTlSU2VGNW5fQ2puVnNvbVI1YXFtSlE3UkJkbkxMSnlfaWhqZ1FTanZBbTFmZ1gxbU1iUm56QUFlYTNUbG5TZkQzZEtqeXBlaG1ZcUNXVjQzdTFqa1gyTW9WNG82TElPZVZHU2NKSzEtbExaR25TOUZOSDI2bS1UUGNSVEE?oc=5",
       "fecha": "2026-12-21T12:46:00.000Z"
-    },
-    {
-      "id": "n-dW4gc2FuanVhbm",
-      "titulo": "Un sanjuanino ganó más de US$63.800 en el Quini 6",
-      "resumen": "Novedad oficial publicada por 0264Noticias sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "quini6",
-      "etiqueta": "Ganadores",
-      "destacada": false,
-      "fuente": "0264Noticias",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNUHRSaE9HR1JpendiMlpyVjhzU2lUbklacXpGRjJkem52SDZ0TmlFNEMyMzB1NDBQXy02OWNlQ1hRbGc4RFZBQzdnMmc1dVJNV0dkMERkRFYyX1BTWXFfV0pxMlV5YzR1QUV5UzQ5QmV1cTJSdWUwVkY2V1dwTVRYZW9PazJIZ1BKZnRDQU5wVlpOeXM1dlpCblVxRXg2dDRvV2RMaXdXejFPQdIBrwFBVV95cUxNSEx6VEkzYmJOMDFXb0dTUTl6MUV2QjF2LUlPYlRPZVQxMVdFbFdIVmxudUZELTZXMVNpQmZLdkNUMFowSlU5eXBtMFFtUWQ0b3B0SmZnNmFhNENkWjRPY2ZWVk5sM1kzQUVCM1g4b3ZEeUUtbVJiME1JNmN2OHpfdF9mRzBNaWRaVjdnNnl0RjNSMlFXeXhDUnRsRF9FdlVkdmM4OWJaTExQbWNENW80?oc=5",
-      "fecha": "2026-12-21T12:38:43.000Z"
-    },
-    {
-      "id": "n-ZWwgcXVpbmkgNi",
-      "titulo": "El Quini 6 especial de Navidad tuvo tres ganadores de Santa Fe en el superpozo del Siempre Sale",
-      "resumen": "Novedad oficial publicada por Rosario3 sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "especiales",
-      "etiqueta": "Sorteo Especial",
-      "destacada": true,
-      "fuente": "Rosario3",
-      "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQYnZoQm5OdVhkcmNtX1RMYUNIZjB2Q0xNTWpkVTRHeTNERDVDbXZqb0E0QjBkaGpTckxRcUppNWtJek1VNV8zd0VPRUV4Qjg4UmxMX1VmdXpOdVpzZHYwdmw3VGw1dWN6WGhCVFUyS010WmZxZGFUQlpZZENialZKWDR0T3dvdzVwcEx2Wk83czRCdVlHdzNoeFprRW5TNHpMVjZtcm1ZQ1VUeE1LT0hfNFgwNzhaWVdxS2ZTa2R0V1pPS0xYTC1zRlp0dUlsT283R2ZOeWtDMk9oRVB5RHJhUHlzeEVUMHdsS1hIeEM5UdIB7wFBVV95cUxQYnZoQm5OdVhkcmNtX1RMYUNIZjB2Q0xNTWpkVTRHeTNERDVDbXZqb0E0QjBkaGpTckxRcUppNWtJek1VNV8zd0VPRUV4Qjg4UmxMX1VmdXpOdVpzZHYwdmw3VGw1dWN6WGhCVFUyS010WmZxZGFUQlpZZENialZKWDR0T3dvdzVwcEx2Wk83czRCdVlHdzNoeFprRW5TNHpMVjZtcm1ZQ1VUeE1LT0hfNFgwNzhaWVdxS2ZTa2R0V1pPS0xYTC1zRlp0dUlsT283R2ZOeWtDMk9oRVB5RHJhUHlzeEVUMHdsS1hIeEM5UQ?oc=5",
-      "fecha": "2026-12-21T12:26:00.000Z"
-    },
-    {
-      "id": "n-dW4gc2FuanVhbm",
-      "titulo": "Un sanjuanino la pegó en el Quini 6 y se llevó más de US$63.800",
-      "resumen": "Novedad oficial publicada por Del Sur Diario sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "quini6",
-      "etiqueta": "Ganadores",
-      "destacada": false,
-      "fuente": "Del Sur Diario",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNcDBIdzlvZGc5WHNMNWoyMkM5UVg5QXdEcUJvRjMzRjB6Q0tVOUNWYTQ4anVCV1BFZGVHNDBnNF94Q2dkMEZoTkxqVERvWHVlNmZLalpRTk5uZGhON0I2WG9fazB6Q2hDWTJrWlRveFFKVUN0RHY0cjc2YlpNUUJXaktKS1lfMEhUYTdkS2ZrUk1hcDdEVHcxSkRvVWhkZ21a?oc=5",
-      "fecha": "2026-12-21T12:24:39.000Z"
-    },
-    {
-      "id": "n-dW4gZW50cmVycm",
-      "titulo": "Un entrerriano ganó más de $100 millones en el Quini 6 y dos apostadores de la provincia cobrarán $5,6 millones cada uno",
-      "resumen": "Novedad oficial publicada por Diario El Debate Pregón sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "quini6",
-      "etiqueta": "Ganadores",
-      "destacada": false,
-      "fuente": "Diario El Debate Pregón",
-      "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQZ0Y5VzBTZndLQXZFRThTbndsUnhqZi0zenNOTEd4aVg2ME9CbjRHYWlhWjdjai1Ld2F1VmJiNG1yQ2dtX0xaeHVtTTU5b0ZDY3VTdEMyMVk4UUdwdEQ5dHI0TVpVTkQ1RXBhd0JyanZpbEtROFR2N3Fobjg2d0pPNjlVYk53RGFlamFJcmZlUlhERkhiMUM3bzhtalBXYUVPcUUxX3ZnRXQwQjFUZ3FDUVdvNjRPYk0zaVM5RlZwNDAwX2RKdGlnU19SaUFFNnVzOEVoMDZWYUJZQnktMmwwTmtXMUU0YkVJQ1Fna0k1MDlvSTVnd3c?oc=5",
-      "fecha": "2026-12-21T12:15:00.000Z"
-    },
-    {
-      "id": "n-dW4gYXBvc3RhZG",
-      "titulo": "Un apostador de San Juan se llevó más de US$63.800 en el Quini 6",
-      "resumen": "Novedad oficial publicada por Diario de Cuyo sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "quini6",
-      "etiqueta": "Ganadores",
-      "destacada": false,
-      "fuente": "Diario de Cuyo",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPTEREb2VsOURJZzl1aUVRMHpxc2VqaEhxemZyanh4RHNpMzE2VGR6czF1aWN4R3NpVmRqTGR1T0RkSGhWSEFDQ1FSY0syX1VtMzJObklRWHF3Q3pEcEFKX3pGVlk2bzJkOVhIbnFob3VheU1WTGJ3Tjc5c1NrNDRqbDdCdzdkOXVra0VWcmhuOURiZ2RnUllUbHdGbXF1cDNzUko5cXZ3?oc=5",
-      "fecha": "2026-12-21T12:02:19.000Z"
     }
   ]
 }
