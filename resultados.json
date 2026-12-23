@@ -1,5 +1,5 @@
 {
-  "actualizadoEl": "2026-12-23T18:31:23-03:00",
+  "actualizadoEl": "2026-12-23T20:51:07-03:00",
   "poceados": {
     "quini6": {
       "nombre": "Quini 6",
@@ -6543,6 +6543,7 @@
             "nombre": "Vespertina",
             "hora": "18:00",
             "sorteo": 0,
+            "letras": "E-H-K-N",
             "extracto": [
               "4195",
               "4715",
