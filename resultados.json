@@ -1,5 +1,5 @@
 {
-  "actualizadoEl": "2026-12-22T22:36:10-03:00",
+  "actualizadoEl": "2026-12-23T02:58:01-03:00",
   "poceados": {
     "quini6": {
       "nombre": "Quini 6",
@@ -3038,17 +3038,11 @@
           {
             "nombre": "Extracto de 20 números (00 al 99)",
             "bolillas": [
-              0,
-              5,
-              6,
-              8,
               10,
               14,
               20,
-              22,
               24,
               29,
-              30,
               38,
               46,
               47,
@@ -3056,27 +3050,33 @@
               53,
               59,
               61,
-              70,
-              99
+              65,
+              73,
+              77,
+              84,
+              86,
+              89,
+              93,
+              97
             ],
             "premios": [
               {
                 "aciertos": "8 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 239.751.996,00",
+                "pozo": "$ 239.751.996",
                 "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "7 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 2.407.536,00",
+                "pozo": "$ 2.407.536",
                 "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "6 aciertos",
                 "ganadores": 9,
-                "pozo": "$ 1.404.396,00",
-                "premioIndividual": "$ 1.404.396,00"
+                "pozo": "$ 1.404.396",
+                "premioIndividual": "$ 1.404.396"
               }
             ]
           }
@@ -3600,7 +3600,7 @@
       "fuente": "Lotería de la Provincia de Buenos Aires",
       "fuenteUrl": "https://loteria.gba.gob.ar/resultados",
       "estadoFuente": "ok",
-      "pozoProximo": "A confirmar",
+      "pozoProximo": "$ 430.000.000",
       "rango": [
         0,
         99
@@ -3637,18 +3637,24 @@
             "premios": [
               {
                 "aciertos": "8 aciertos",
+                "ganadores": "Vacante",
+                "pozo": "Vacante",
+                "premioIndividual": "Vacante"
+              },
+              {
+                "aciertos": "7 aciertos",
                 "ganadores": 3,
                 "pozo": "$ 2.000.000,00",
                 "premioIndividual": "$ 2.000.000,00"
               },
               {
-                "aciertos": "7 aciertos",
+                "aciertos": "6 aciertos",
                 "ganadores": 109,
                 "pozo": "$ 50.000,00",
                 "premioIndividual": "$ 50.000,00"
               },
               {
-                "aciertos": "6 aciertos",
+                "aciertos": "5 aciertos",
                 "ganadores": 1138,
                 "pozo": "$ 5.000,00",
                 "premioIndividual": "$ 5.000,00"
@@ -3681,7 +3687,7 @@
             ],
             "premios": [
               {
-                "aciertos": "8 aciertos",
+                "aciertos": "7 aciertos",
                 "ganadores": 1,
                 "pozo": "$ 13.484.250,00",
                 "premioIndividual": "$ 13.484.250,00"
@@ -3715,18 +3721,24 @@
             "premios": [
               {
                 "aciertos": "8 aciertos",
+                "ganadores": "Vacante",
+                "pozo": "Vacante",
+                "premioIndividual": "Vacante"
+              },
+              {
+                "aciertos": "7 aciertos",
                 "ganadores": 3,
                 "pozo": "$ 700.000,00",
                 "premioIndividual": "$ 700.000,00"
               },
               {
-                "aciertos": "7 aciertos",
+                "aciertos": "6 aciertos",
                 "ganadores": 62,
                 "pozo": "$ 30.000,00",
                 "premioIndividual": "$ 30.000,00"
               },
               {
-                "aciertos": "6 aciertos",
+                "aciertos": "5 aciertos",
                 "ganadores": 783,
                 "pozo": "$ 5.000,00",
                 "premioIndividual": "$ 5.000,00"
@@ -6559,6 +6571,7 @@
             "nombre": "Nocturna",
             "hora": "21:00",
             "sorteo": 0,
+            "letras": "L-R-T-X",
             "extracto": [
               "6593",
               "4120",
@@ -6571,7 +6584,7 @@
               "1889",
               "9310",
               "1946",
-              "5065",
+              "5063",
               "4159",
               "7797",
               "4153",
@@ -10820,6 +10833,60 @@
               "1264",
               "8257",
               "1144"
+            ]
+          },
+          "turista": {
+            "nombre": "Turista",
+            "hora": "22:15",
+            "sorteo": 0,
+            "extracto": [
+              "6465",
+              "7974",
+              "7941",
+              "1036",
+              "2028",
+              "7024",
+              "9022",
+              "8699",
+              "7392",
+              "4123",
+              "4091",
+              "6862",
+              "9009",
+              "8179",
+              "3097",
+              "8446",
+              "5827",
+              "4661",
+              "0541",
+              "3282"
+            ]
+          },
+          "nocturna": {
+            "nombre": "Nocturna",
+            "hora": "21:00",
+            "sorteo": 0,
+            "extracto": [
+              "8498",
+              "8828",
+              "8715",
+              "5383",
+              "3645",
+              "4698",
+              "7995",
+              "2103",
+              "7573",
+              "1934",
+              "0262",
+              "6094",
+              "7221",
+              "8264",
+              "2417",
+              "8966",
+              "6684",
+              "6175",
+              "2837",
+              "1324"
             ]
           }
         }
