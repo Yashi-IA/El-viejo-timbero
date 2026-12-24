@@ -1,5 +1,5 @@
 {
-  "actualizadoEl": "2026-12-24T10:46:33-03:00",
+  "actualizadoEl": "2026-12-24T12:36:24-03:00",
   "poceados": {
     "quini6": {
       "nombre": "Quini 6",
@@ -6701,6 +6701,7 @@
             "nombre": "La Previa",
             "hora": "10:15",
             "sorteo": 0,
+            "letras": "O-U-P-Z",
             "extracto": [
               "5707",
               "8007",
