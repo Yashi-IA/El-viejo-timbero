@@ -1,5 +1,5 @@
 {
-  "actualizadoEl": "2026-12-25T00:14:03-03:00",
+  "actualizadoEl": "2026-12-25T07:48:46-03:00",
   "fuentesConsultadas": 4,
   "destacadoEspecial": {
     "etiqueta": "Sorteo Especial Destacado",
@@ -66,6 +66,28 @@
       "fecha": "2026-12-24T16:31:13.000Z"
     },
     {
+      "id": "n-cmVzdWx0YWRvcy",
+      "titulo": "Resultados del Gordo de Navidad 2026: qué números salieron y dónde se vendieron",
+      "resumen": "Novedad oficial publicada por TSN Necochea sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "especiales",
+      "etiqueta": "Sorteo Especial",
+      "destacada": true,
+      "fuente": "TSN Necochea",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOS1AtOWhtdXVqdDc3NW05X2JwR3l4TVcwODJWbUtqeUxfN29MNTdFUTBoWmJvSVllMGZsbXZZZnRfYmxGd1ZvcHNfVE5oZnJ4U1VoaEdJdjk3ay1lS2swQzRvTWJJRVNWSHhBZ2MtdzktUDB2dWJEQ0tTTU5pdXNFQlBQZTZMbVFfN2MtbG9nZDhzVXByOEN3Ry1SeHE0TVR6dUJyRktySVI0ck92TkVJeUhWMnplSTN6NEFKS25ZRTE?oc=5",
+      "fecha": "2026-12-24T16:09:41.000Z"
+    },
+    {
+      "id": "n-cXVpbmkgNiBhcm",
+      "titulo": "Quini 6: ARCA retiene más de $851 millones del premio y esto cobrará el ganador",
+      "resumen": "Novedad oficial publicada por Diario Mendoza sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "quini6",
+      "etiqueta": "Ganadores",
+      "destacada": false,
+      "fuente": "Diario Mendoza",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNUjJpVTBrR2NXRE9FaVVOYVdlSU1RdUdkRnFOWTY4dWtWeVc3WjVob0Iwb2ZFbU1CUU5jT2FuVGVxSXFOLVBqVzktdDBGazZmNWJUV1Rmcmh0V2ptSlNaZlpQelVsZnBvS0JOd3JZemhUSTlFb3JQX1FEbjNncFhkcG1relhPMXZ5SVpKb0pGWldGQ2d2UjE0VHlMVnI3WHhxYVlxNUxveUNDM0Q2YUdqaG5iYWowZ9IBuwFBVV95cUxNNUhZLXhsTzcwRi1HM3lBZm4yWGRxekpXeTJNVG5xdUw0R0lFZXBiM3owU3dnMVVlbjgwUVliQVByWjFmSHZpVXJIRVRvSzJNNWUybzZnT1lrcE1idTJRQ3BVZzVKZnZJbUVOWnlnU2hxQ2pNdFBmTXM4Z1JYMWs0QVpWMEhmWEFVQWx2LVV6c29xSEdiUGtQQ25hTWdyb1pmdzRUeXk3RlBPemVHRTR3UTBxQkVLOU1LQkFJ?oc=5",
+      "fecha": "2026-12-24T16:00:00.000Z"
+    },
+    {
       "id": "n-cXVpbmkgNiB0cm",
       "titulo": "Quini 6: tras el ganador cordobés, a cuánto se fue el pozo acumulado para el sorteo del domingo 27 de diciembre",
       "resumen": "Novedad oficial publicada por La Voz del Interior sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
@@ -110,6 +132,17 @@
       "fecha": "2026-12-24T15:22:43.000Z"
     },
     {
+      "id": "n-ZWwgZ29yZG8gZG",
+      "titulo": "El Gordo de Navidad de Provincia se repartió entre apostadores de Moreno y Lomas de Zamora",
+      "resumen": "Novedad oficial publicada por HOY ROJAS sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "especiales",
+      "etiqueta": "Sorteo Especial",
+      "destacada": true,
+      "fuente": "HOY ROJAS",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE00SUIwRFhhN1RTU081azBkemplYUgtQ1ZaNlhldVF4dDJsZHd1SXZiWS15ek1aVzFFa2RGTFozdXhkTlV3ejlxXzVsVk90X3MyWklUN29sRGJ4QXJtOEk1Q2NGZ21MOVU?oc=5",
+      "fecha": "2026-12-24T15:04:08.000Z"
+    },
+    {
       "id": "n-cXVpbmkgNiBhcG",
       "titulo": "Quini 6: apostador de Villa Nueva ganó más de $ 3.000 millones y buscan a otro de Marcos Juárez que aún no reclamó su premio",
       "resumen": "Novedad oficial publicada por La Voz del Interior sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
@@ -119,17 +152,6 @@
       "fuente": "La Voz del Interior",
       "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNa2N4d2R5cHdMU25EblFEZHR4Q2s3ZDgwb0hGQV9selI0X19kWm95ZldvWmpqT29wNFFKcFVHLUdTRUplNF84Qng5ZjBiZUIyaUUzTUI4eUFhcVhxeFZMSjNGOUZKYTdXdEwyMWpBSEpvTTljYW16bjN4YzhSWkNWRFo0MnBzQjc2SmVrUzhDeTZUaXhPQmNFaXNyYllRNXZLZ1Jwc2NRTXVDQVdLR242Y3pVR1F5aXNvSDVGSDZGTGZsRXZFLUFJWGFPaUxqMExfdkd3?oc=5",
       "fecha": "2026-12-24T14:49:16.000Z"
-    },
-    {
-      "id": "n-ZWwgZ29yZG8gZG",
-      "titulo": "El Gordo de Navidad de Provincia se repartió entre apostadores de Moreno y Lomas de Zamora",
-      "resumen": "Novedad oficial publicada por Agencia DIB sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "especiales",
-      "etiqueta": "Sorteo Especial",
-      "destacada": true,
-      "fuente": "Agencia DIB",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxObk1yZDIzU1VEbXU2R3l5ZG5KSHpNcV9rVnlWUVlVSVNmVWtVMWxEaGV0dS1LNzA4TmNSeHV1VU9CVXhGcGxNNnNMVnJYYlp6MXhhOGJkX3ZWV3MxTjVXU2dHa2ppY0VrS0Mxak5ZZ1c5UlNIMDkxZS1IMVlBZUpheEdaODlHNHNUSjl4c1lJa0VRQTItNm1UZ25peko4WEtBdUo2U2FGUlNwMzTSAbABQVVfeXFMTXNMcnhHa2hYMUQ0MG9tU0hFNHZtU3JTWWxNaVdvczVfNzFTajF5MzdyWWkwdmpYRzhwRDdOd1RHWjNWT2thcjVYRjltZEgxT1FZRW5JTlBlX2czcFpEZlh6NDBuNFh0NkxNQ25VS0xlbTlvcC1DTFpNbGRNaTlFbzJsc1FVNHlDVVpkbkswS2h0b21XaWxKT3VrWTQ4RllNUk5IR3J6RHcyclNTTndzVmQ?oc=5",
-      "fecha": "2026-12-24T14:47:30.000Z"
     },
     {
       "id": "n-c2FsaW8gbGEgcm",
@@ -251,28 +273,6 @@
       "fuente": "Diario El Norte - San Nicolás",
       "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxON3pUTnVFcUQtZ1ExOWo0SmVaNGFSeXEtWVc4SVhJTU9ZRXBFTXI2U3dsM194b3FHTDI3dkRaaExUMEJGbjlRMGZPVmtEdHYwaG9nTUZwNzVOZTRYOV9FRFFjRXJQSWlobTVjT2gwbTJpVWxvUHJ0UjhlcFkyZ3ZzVHRDYXRZQQ?oc=5",
       "fecha": "2026-12-24T12:02:15.000Z"
-    },
-    {
-      "id": "n-cXVpbmkgNiBkZS",
-      "titulo": "Quini 6: de cuánto será el pozo millonario del sorteo 3438 del domingo 27 de diciembre",
-      "resumen": "Novedad oficial publicada por Agencia Noticias Argentinas sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "quini6",
-      "etiqueta": "Pozo Récord",
-      "destacada": true,
-      "fuente": "Agencia Noticias Argentinas",
-      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQN2Mtb0FCRGIzNEFfc0dYQm1LSVQwWmE5VEFJXzNIdkRTX3NyRl9Zb1FtdHVlZl82WmpSQ3BEamVYbUhuZ0Q2QjBwSjRMRThkNnZEaHZ2MXZ6NkgwbXY5MnhHZ2FmUVBtZVF5dnllQ05Ob01ZT1M0dGdqc3VjZ3h5Y2t4UDJ2aWxITzNKc2pWam9JSDYyU0JXLXU0elYxS3ZBZ1dKYW9fbVlUZW9wNFBQanJKZ0hwTS03TnkzSUsweHF1bk1Za21mX0RvcTZrdktnZ3VicU5VMEU2cmpERk9NRDBETHpjZ1BPb1FaUWdCZWnSAf8BQVVfeXFMTzNOblUyVTEwT0g4R19sWXBkaV8wNjBiUy1ZeGM0YTcwM1dqQU5XNDJhblh4c3doWHBUbkFQb3lSMTU2VUI1UE9nc1o5Ylp5aC1yOE8yMDQ2eFlsMUZRVFlqU1l4WnZIakVtMmxxam5iRWVhb2c5RGhicHFxVmZHVUdWMVNzZ0RlWlo5VFQ3dnVDUG5ZYUM5bWR2RC1xWUZCdGU1M2VXNzl4ZkJqMkFNakp4TW9xazRZNjhneVdyMWY3VVpWT3N1QXd6eC01blZtZmtOT3FCa0JTRlI2WEYwbDA4UTAzaGJxWllNY0JVY3hwbVV3R21GRnY5V2VSbldr?oc=5",
-      "fecha": "2026-12-24T11:49:55.000Z"
-    },
-    {
-      "id": "n-cXVpbmkgNiBjdW",
-      "titulo": "Quini 6: cuánto retiene ARCA del premio de $3.050 millones y cuánto cobra el ganador",
-      "resumen": "Novedad oficial publicada por MDZ Online sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "quini6",
-      "etiqueta": "Ganadores",
-      "destacada": false,
-      "fuente": "MDZ Online",
-      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPbjZCZzMxMWc5MVdkMmJpOFlJQ2IxYzdMT2NwX21Dc2sxd2o0a2ZfTmc5Wkk5cGJYdWRFakxaV2dQTjl4b2ZrZTc0YW50UllTWURQY21lZGZwaHlBR1doZ0MzcDJDdHlXS2lKVjktbEloOTRVWXg5X0dvSkVyQ2Nyd0hKajdrRVNQak5GQzRxbFlQZ1JXT0dJeFNSbndXYWFLZVVkY2IzVmRKNHZzNC1YUXNJeXVDSlFvTjN0RVF6QWp1VERoSFZuXzFlQmJnQjJidUE?oc=5",
-      "fecha": "2026-12-24T11:36:00.000Z"
     }
   ]
 }
