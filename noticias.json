@@ -1,15 +1,70 @@
 {
-  "actualizadoEl": "2026-12-25T07:48:46-03:00",
+  "actualizadoEl": "2026-12-25T14:51:20-03:00",
   "fuentesConsultadas": 4,
   "destacadoEspecial": {
     "etiqueta": "Sorteo Especial Destacado",
-    "titulo": "Es cordobés, acertó los seis números del Quini 6 y ganó una millonaria cifra antes de Navidad",
-    "descripcion": "Novedad oficial publicada por La 100 sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPdG0xNnYzYzJyc3BZSGJidEpNS2RNdzF2VnRIajVPRFhqY1JtNVpoaWhYWXRFeGlvYkxkTDlxd21HeWxRSlJIcE1nUGJWRER4OXBlN0VVTVhLVzhYbS1vYThIYzhZWUJCN2dHc29KbndRNjlJVS1JLTBGRFVGMmxkd3VuRXR6dWUwSzNGS3p6M1JrMFNzMWpqNEpQazdwbXQ1R0pIVmc4MllvUDNQVldRdXRBdEFsa2RhV1I5VnBQQk9RLVpFSnkydWV1VS15RTRV?oc=5",
-    "fuente": "La 100",
+    "titulo": "Dónde recayó y cuánto repartió este año el Gordo de Navidad en la Provincia",
+    "descripcion": "Novedad oficial publicada por Diario El Día de La Plata sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOdUhycWUxUEdZWXJ2Sl9oVFlmdjVYUXJRZC1MY25PaXpIaG5FWTdkWkZaVGZkLXprOWp6TmppRkFtYi1EOXAxWmotZHdfQkpZS3kzcEJjT0dCamp3MjBVQUNDSDRkRFQzSllQTFV5MlJYR2RNS3RQajI4anRNTE1Cdl80S0NLcVc4SlpEdDZfX0hoeHp1dnhmc0VxY2FuZ0oxZ0I1bXNNWDdWR01yOWNlYTU3MzNvUlF4dXdVSllqZTV6V0xERzQtMHVNLTF4Wkt5WmprV0FDUFlHR2hndFQtTTNR?oc=5",
+    "fuente": "Diario El Día de La Plata",
     "juegoRelacionado": "quini6"
   },
   "articulos": [
+    {
+      "id": "n-ZG9uZGUgcmVjYX",
+      "titulo": "Dónde recayó y cuánto repartió este año el Gordo de Navidad en la Provincia",
+      "resumen": "Novedad oficial publicada por Diario El Día de La Plata sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "especiales",
+      "etiqueta": "Sorteo Especial",
+      "destacada": true,
+      "fuente": "Diario El Día de La Plata",
+      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOdUhycWUxUEdZWXJ2Sl9oVFlmdjVYUXJRZC1MY25PaXpIaG5FWTdkWkZaVGZkLXprOWp6TmppRkFtYi1EOXAxWmotZHdfQkpZS3kzcEJjT0dCamp3MjBVQUNDSDRkRFQzSllQTFV5MlJYR2RNS3RQajI4anRNTE1Cdl80S0NLcVc4SlpEdDZfX0hoeHp1dnhmc0VxY2FuZ0oxZ0I1bXNNWDdWR01yOWNlYTU3MzNvUlF4dXdVSllqZTV6V0xERzQtMHVNLTF4Wkt5WmprV0FDUFlHR2hndFQtTTNR?oc=5",
+      "fecha": "2026-12-25T11:45:17.000Z"
+    },
+    {
+      "id": "n-ZWwgZ29yZG8gZG",
+      "titulo": "El Gordo de Navidad dejó un ganador en Mar del Plata: Villa Gesell tuvo uno de los grandes afortunados",
+      "resumen": "Novedad oficial publicada por 0223.com.ar sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "especiales",
+      "etiqueta": "Sorteo Especial",
+      "destacada": true,
+      "fuente": "0223.com.ar",
+      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPbUpJbkRIRXpJMy1EOS14R3RfaUxnYXdkUkhGR1Z2RG9GVmE1UmthdXdqQnUzMGI5azdyc2ZEekRTUHFMWm9MVEJQcmdmSUZIOEtTd0doZ1BWTE1WcDhTMnktdGY3eFVDUUpuOXZMLXd0MUR4anRCQ3RoV1NYam5hOW9uSWc1SkpuaktqV2MzVzF3WExUTm5aTVBhdWxJekhaUi0ybm9yX0xOcVlSLVl5QlhXMXByRWNybjlLZFc3MmNFRHBSSkZISGV5a0YzSmtIMjRkQ3ltbXlFMWdMU0VRblVB?oc=5",
+      "fecha": "2026-12-25T11:40:00.000Z"
+    },
+    {
+      "id": "n-ZWwgZ29yZG8gZG",
+      "titulo": "El Gordo de Navidad de Provincia de Buenos Aires dejó $1.400 millones: salió el 85.552",
+      "resumen": "Novedad oficial publicada por Infocielo sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "especiales",
+      "etiqueta": "Sorteo Especial",
+      "destacada": true,
+      "fuente": "Infocielo",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQRHBOakpkSEpDUjFMSGQ4TXk0NnhLdzdsMGJOcDlTWEtxSnZFdlpYSU1QT09JOU5Qd2dza2czTHhBTk5IczJ5eEQzSVFUdWJVVDNCbmdET254bVpzN1YtaC0xaUo0cTV5Rmo1NWg2MERtSXFIZ3VMSjRxLXMtajkwVEQ2cUt6T1BxUnBVN2c0WUxIZXVQUnRqWGpGTGZxR0FiUUJXX29VZ1pFQjQ1WXlRZTEyQzJGZDE5QzZ3?oc=5",
+      "fecha": "2026-12-25T11:35:29.000Z"
+    },
+    {
+      "id": "n-cXVpbmllbGEgbm",
+      "titulo": "Quiniela Nacional: resultados en VIVO de hoy, viernes 25 de diciembre de 2026",
+      "resumen": "Novedad oficial publicada por Radio Mitre sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "quinielas",
+      "etiqueta": "Actualidad",
+      "destacada": false,
+      "fuente": "Radio Mitre",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQcHVpSjRIcGZWN2h2aW1FS1VjMkE1QXM3eXRQb1oyZXdsYlAxUUFveVF1d2J0UERYRnBxOGNmMmVQbU5DMk9oODdXSy0xMmxtVWhsY3MwLUZDTXRVbEdsaE96OVdCbWZsd3RadjBRdG1CcldfZXlLT1hBZUpOU1M1bDI3YktLaTJfVXROekJsbVdFODhjYWNzZ3ZDME82c0xBaVBEcWJzVXU0MkRobGxwYTNLU3ZDUQ?oc=5",
+      "fecha": "2026-12-25T11:00:09.000Z"
+    },
+    {
+      "id": "n-cXVpbmllbGEgbm",
+      "titulo": "Quiniela Nacional: resultado del sorteo de la Nocturna de hoy, jueves 24 de diciembre",
+      "resumen": "Novedad oficial publicada por www.examedia.com.ar sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "quinielas",
+      "etiqueta": "Actualidad",
+      "destacada": false,
+      "fuente": "www.examedia.com.ar",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5XRW1pcnBYNGgtdUcwOGFtOVFNWXJ0V1F1WmRRUUFHa2JpM0FaMTRnNWZzbktyVmJUdkU2VktyN3hwcnFSMU9Ndm1sUFVUcHFncjdrVEMwS3JNWmk0OXc?oc=5",
+      "fecha": "2026-12-24T22:37:12.000Z"
+    },
     {
       "id": "n-ZXMgY29yZG9iZX",
       "titulo": "Es cordobés, acertó los seis números del Quini 6 y ganó una millonaria cifra antes de Navidad",
@@ -96,7 +151,7 @@
       "destacada": false,
       "fuente": "La Voz del Interior",
       "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNXzU1MU9qWEljaFhkUkFzLV9jUWo1VFNYSGVZN1k1WkNxVlU0cGdrUWVOOVBfbjZDQ3FNMUxDUGFfQzFfcEFwekZDc0dYNTJycFJVZjFtWlNER0htQUdTUEVPbjFsbGV3bEM1Y3ZMMlI0VFB4NlVwSW5SLU94ZG91VWZNOS1BZUV5UmsxaUlGVWI2WUl6NWp1aG0zaVJMU0RwZW5WWXlFb1JndTdWeW5jbV9mT0FSTkE4SXRsdg?oc=5",
-      "fecha": "2026-12-24T15:55:38.000Z"
+      "fecha": "2026-12-24T15:58:28.000Z"
     },
     {
       "id": "n-Z29yZG8gZGUgbm",
@@ -218,61 +273,6 @@
       "fuente": "BAE Negocios",
       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQUF8yVHljRV9nZml3RVphQmlqc3Y3YXFCMFZBamhPdzRjS1duak4tak1GS2NhMHdHOW1EM2JoRnVXNHcxNlJxeVZleGtJYS1QbENOdmZGZlE0bGtOMTZxU1llZUt5WEVhRUJibVI3TXBtejc0a2JXaHhRSWcyZm9OcmJabGpTWkIzQkZuUFlwNXZSZzN6SlZtX1BTM1JiZUU2X1VIQXVQTEVyR2RJM0p4eFk0dWpKVm9QZWRUcWUtU29iNTjSAbwBQVVfeXFMUGZrLVZjNW5wZTAzVV9LUlRWWmhJT01fbFNvaEpwS01Bc2lkRkFuZXpGMVZZZzBFUjNzZFRVUzhOeXd6b1pHMTNONjM2X0JXM0diS2p5TENWRTJ4eE12QU5oWEhRc29XbzdiUVhBdW1RSE4teTJvQWNUS2tHWEc1VnpOQUV5QWhJVmlFOXM3aUZmVktqQWpJb2ZkTndWS05YdVJ3Z25yZXlhYWplN1hpWTVOd0NMUmYtT0JIZEk?oc=5",
       "fecha": "2026-12-24T12:54:00.000Z"
-    },
-    {
-      "id": "n-c3VlcnR1ZGlzaW",
-      "titulo": "¡Suertudísimo! Un villanovense ganó más de tres mil palos en el Quini 6",
-      "resumen": "Novedad oficial publicada por Facebook sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "quini6",
-      "etiqueta": "Ganadores",
-      "destacada": false,
-      "fuente": "Facebook",
-      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOZGpmMGlZcTYtMG0ta21ZRjB3MWhMMkluZWJQYzZER3drZ1VBUVFjNzJKWC1hbVdvR1RyUEZvYk5DamM4RUZSdWZadlRRSnRPZTZSX2J2QmZYUGpfZHJZOFIzYnZOU3NyU1RwTzlxdndjdDUwNk01VG1aSjA1ZmtxQVZ4WHhHUEJPczJwMUw5N1o4X01JVWlYbFBObFZFekl3blhuc2lnZksyazFSNEtsSlpjRDJKaHZmYjNmbFIwVFR5Ri00cVY5VzA2REFuWEFjb0xPUngzZnlCOXd3SVBR?oc=5",
-      "fecha": "2026-12-24T12:44:11.000Z"
-    },
-    {
-      "id": "n-cXVpbmkgNiB1bi",
-      "titulo": "Quini 6: un cordobés se llevó más de $3.050 millones en el sorteo de la Revancha",
-      "resumen": "Novedad oficial publicada por Todo Jujuy sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "quini6",
-      "etiqueta": "Ganadores",
-      "destacada": false,
-      "fuente": "Todo Jujuy",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQZENSM1hWSnIzbVIxSm5LYndPYzdFLXZFNi1yak1iaFlCLTRsNlFVaExLWmdqOUtsMEdUcXZLUlVZMlV0VnBCTWl6a3FUaVVEQnVyM3V6Z3gzbXZPVmtsejZLQkNwTDlSSERSWDh6UWc4RGZwVElGbm5NU00tVkdzS2JVRFB5RWhobk16X0JfRFpwQTdhcWN0bm1zS1R2RXp1bkN2YdIBqgFBVV95cUxPSVdNYzV0RW5QUVNSR0NwVk10Q2ZYV2FIY05xbXAtNVZXd0wxTDAtM1Zqc0JhLXFOdDJtMHlwMFlSUFlkNHRucnZCcnVqMk8yQW5GcFNHZkhjY1VMUk1EZ2JRdVFFSU1zY3AzNUlQTndyUlRwVHV5Sy03MmI5LTIzWnFSaHl0aHlIWGpoQUZuejdHX1lCZW1NMndjQlhVMHRsbjVta25JaG13dw?oc=5",
-      "fecha": "2026-12-24T12:43:00.000Z"
-    },
-    {
-      "id": "n-cXVpbmkgNiBlbC",
-      "titulo": "Quini 6: el pozo del domingo llegará a $9.400 millones - Diario El Norte",
-      "resumen": "Quini 6: el pozo del domingo llegará a $9.400 millones",
-      "categoria": "quini6",
-      "etiqueta": "Actualidad",
-      "destacada": false,
-      "fuente": "Diario El Norte - San Nicolás",
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQcUhrLXJjNlVEUW8zaUIyeXdNcHJINXJrN2R1SXBMYWdFc0c4TEVjdmtRcW9kejRpdUcxcVFpZjlVTTBvOG95a0E1SW8zLTVrMmgzS1NZRHdyZldSaUVpaFlrb0YtMjZZTEtYTldRV0M3eEROSXdVQkhRMzE1VmpRYzQzdUs2clQta1E?oc=5",
-      "fecha": "2026-12-24T12:08:20.000Z"
-    },
-    {
-      "id": "n-cXVpbmkgNiB1bi",
-      "titulo": "Quini 6: un apostador ganó más de $3.050 millones en La Revancha antes de Navidad",
-      "resumen": "Novedad oficial publicada por Diario Río Negro sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "especiales",
-      "etiqueta": "Sorteo Especial",
-      "destacada": true,
-      "fuente": "Diario Río Negro",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOU2stR09FdjZoc3hRaTV4VXhUbXJYUWVXd0k1YjlucU5qRTNtZmQwd28zbEJXdkUwVzFKd2JkZ3VPcy14VkNaWmhFOVBUSUxKWS1DbTJkX2d5RjBEY3RHcnFFWGxPYXQySU1zSXlvSE02bDVudkRQRkpjVXdZMkYzSFM1SmJWaGF5VUlVdVVMa3NmTkF5eTVfYUNuRUJZR3BIN1VHRENOQS1qYUcyYzJyQmRQQXpXTEp3MFE?oc=5",
-      "fecha": "2026-12-24T12:08:18.000Z"
-    },
-    {
-      "id": "n-cXVpbmkgNiB1bi",
-      "titulo": "Quini 6: un ganador se llevó más de $3.050 millones - Diario El Norte",
-      "resumen": "Quini 6: un ganador se llevó más de $3.050 millones",
-      "categoria": "quini6",
-      "etiqueta": "Ganadores",
-      "destacada": false,
-      "fuente": "Diario El Norte - San Nicolás",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxON3pUTnVFcUQtZ1ExOWo0SmVaNGFSeXEtWVc4SVhJTU9ZRXBFTXI2U3dsM194b3FHTDI3dkRaaExUMEJGbjlRMGZPVmtEdHYwaG9nTUZwNzVOZTRYOV9FRFFjRXJQSWlobTVjT2gwbTJpVWxvUHJ0UjhlcFkyZ3ZzVHRDYXRZQQ?oc=5",
-      "fecha": "2026-12-24T12:02:15.000Z"
     }
   ]
 }
