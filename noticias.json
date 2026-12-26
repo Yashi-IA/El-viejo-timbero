@@ -1,5 +1,5 @@
 {
-  "actualizadoEl": "2026-12-25T14:51:20-03:00",
+  "actualizadoEl": "2026-12-26T00:08:31-03:00",
   "fuentesConsultadas": 4,
   "destacadoEspecial": {
     "etiqueta": "Sorteo Especial Destacado",
@@ -10,6 +10,17 @@
     "juegoRelacionado": "quini6"
   },
   "articulos": [
+    {
+      "id": "n-cXVpbmkgNiBlbC",
+      "titulo": "Quini 6: el pozo millonario que se pondrá en juego el domingo 27 de diciembre",
+      "resumen": "Novedad oficial publicada por Elonce.com sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "quini6",
+      "etiqueta": "Pozo Récord",
+      "destacada": true,
+      "fuente": "Elonce.com",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOUVE4R25KcHhXd3MySHJBUVR3alkwdmZieDg5NnFrRTFJNDBWdjh2Q2R4bmZFLTNnYXo0YUk1V056RmlEVEJaOFZKVFJMeTZ5cF9Eb2plLXpqQndySjFIRDE2cll6WGZZM3cwZGg2RlNfQV8zVTRnTjZrS183S3FtN01LbU4tc1BONm9fcjFEQjA1SEtBOFJUWGdjU3M0elhCVW5GT0JjSk9Pb2tMbUNhd1d30gGrAUFVX3lxTE1mY1Z6dThpNWhtSllyQ1JsSmN0VFNGQi1VNC1XN1hNc2pSN2drSXNsNEx0bEU0cWdtaFEtOW85d01kQm51dUpzRnNRcVZ3djJJaG5yTmhFVWZSUzluQTYyX1I1d3UxNkJ4M3RUMkpadktFR1JwLUF0NWFmRFJ5Wno2aWxWYW1XcXFfb24tOGpVRWJyUkNSd0VWcmM3MmR1UVpVOXZDQm9jSEtvbw?oc=5",
+      "fecha": "2026-12-25T19:01:00.000Z"
+    },
     {
       "id": "n-ZG9uZGUgcmVjYX",
       "titulo": "Dónde recayó y cuánto repartió este año el Gordo de Navidad en la Provincia",
@@ -31,17 +42,6 @@
       "fuente": "0223.com.ar",
       "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPbUpJbkRIRXpJMy1EOS14R3RfaUxnYXdkUkhGR1Z2RG9GVmE1UmthdXdqQnUzMGI5azdyc2ZEekRTUHFMWm9MVEJQcmdmSUZIOEtTd0doZ1BWTE1WcDhTMnktdGY3eFVDUUpuOXZMLXd0MUR4anRCQ3RoV1NYam5hOW9uSWc1SkpuaktqV2MzVzF3WExUTm5aTVBhdWxJekhaUi0ybm9yX0xOcVlSLVl5QlhXMXByRWNybjlLZFc3MmNFRHBSSkZISGV5a0YzSmtIMjRkQ3ltbXlFMWdMU0VRblVB?oc=5",
       "fecha": "2026-12-25T11:40:00.000Z"
-    },
-    {
-      "id": "n-ZWwgZ29yZG8gZG",
-      "titulo": "El Gordo de Navidad de Provincia de Buenos Aires dejó $1.400 millones: salió el 85.552",
-      "resumen": "Novedad oficial publicada por Infocielo sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "especiales",
-      "etiqueta": "Sorteo Especial",
-      "destacada": true,
-      "fuente": "Infocielo",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQRHBOakpkSEpDUjFMSGQ4TXk0NnhLdzdsMGJOcDlTWEtxSnZFdlpYSU1QT09JOU5Qd2dza2czTHhBTk5IczJ5eEQzSVFUdWJVVDNCbmdET254bVpzN1YtaC0xaUo0cTV5Rmo1NWg2MERtSXFIZ3VMSjRxLXMtajkwVEQ2cUt6T1BxUnBVN2c0WUxIZXVQUnRqWGpGTGZxR0FiUUJXX29VZ1pFQjQ1WXlRZTEyQzJGZDE5QzZ3?oc=5",
-      "fecha": "2026-12-25T11:35:29.000Z"
     },
     {
       "id": "n-cXVpbmllbGEgbm",
@@ -187,6 +187,17 @@
       "fecha": "2026-12-24T15:22:43.000Z"
     },
     {
+      "id": "n-dG9kYXZpYSBuby",
+      "titulo": "“Todavía no apareció”: la expectativa del agenciero que vendió el Quini 6 millonario en Villa Nueva",
+      "resumen": "Novedad oficial publicada por Radio Villa María sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "quini6",
+      "etiqueta": "Pozo Récord",
+      "destacada": true,
+      "fuente": "Radio Villa María",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5obnY1QjhlR1ppejFISlp3OVprZUlPLVZCSTRwMndWZHhib1ktZWxxMVg2S0RkYmY0a244WGF3eGhzN2lvOEFlUEZXdUlBcHJGcDI4Ng?oc=5",
+      "fecha": "2026-12-24T15:12:00.000Z"
+    },
+    {
       "id": "n-ZWwgZ29yZG8gZG",
       "titulo": "El Gordo de Navidad de Provincia se repartió entre apostadores de Moreno y Lomas de Zamora",
       "resumen": "Novedad oficial publicada por HOY ROJAS sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
@@ -253,26 +264,15 @@
       "fecha": "2026-12-24T13:28:00.000Z"
     },
     {
-      "id": "n-dW4gZ2VzZWxpbm",
-      "titulo": "Un geselino ganó el tradicional sorteo Gordo de Navidad de la Lotería de la Provincia",
-      "resumen": "Novedad oficial publicada por El Fundador Online sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "especiales",
-      "etiqueta": "Sorteo Especial",
-      "destacada": true,
-      "fuente": "El Fundador Online",
-      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPWG9vbTdfMDhub21xWFl6aUJ5TWc1eWRyVWF5d0pELVR4V1ZQZGtoclBqUEtUeTE0ZnpDSEtpemdmZGNBZnozb1ZwdGkwOG1SeElKUW5NelowUDNzZHBVU2JOODE4Um9ncEdwZ3h0M0FrYV9PdHJZWkVBSEd0WGVtV1didi1DUXhTY3loLTBLVjdxTC1BMENHMjVMd0lRaGU3TURFN2RFY1FGSXUzb0loLUxGXy1Pa1c1NE03YjRYSXhNb0UyRWtEMA?oc=5",
-      "fecha": "2026-12-24T12:56:00.000Z"
-    },
-    {
-      "id": "n-c2Ugc29ydGVvIG",
-      "titulo": "Se sorteó el Gordo de Navidad 2026: cuáles fueron los números ganadores y de cuánto fue el premio mayor",
-      "resumen": "Novedad oficial publicada por BAE Negocios sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "especiales",
-      "etiqueta": "Sorteo Especial",
-      "destacada": true,
-      "fuente": "BAE Negocios",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQUF8yVHljRV9nZml3RVphQmlqc3Y3YXFCMFZBamhPdzRjS1duak4tak1GS2NhMHdHOW1EM2JoRnVXNHcxNlJxeVZleGtJYS1QbENOdmZGZlE0bGtOMTZxU1llZUt5WEVhRUJibVI3TXBtejc0a2JXaHhRSWcyZm9OcmJabGpTWkIzQkZuUFlwNXZSZzN6SlZtX1BTM1JiZUU2X1VIQXVQTEVyR2RJM0p4eFk0dWpKVm9QZWRUcWUtU29iNTjSAbwBQVVfeXFMUGZrLVZjNW5wZTAzVV9LUlRWWmhJT01fbFNvaEpwS01Bc2lkRkFuZXpGMVZZZzBFUjNzZFRVUzhOeXd6b1pHMTNONjM2X0JXM0diS2p5TENWRTJ4eE12QU5oWEhRc29XbzdiUVhBdW1RSE4teTJvQWNUS2tHWEc1VnpOQUV5QWhJVmlFOXM3aUZmVktqQWpJb2ZkTndWS05YdVJ3Z25yZXlhYWplN1hpWTVOd0NMUmYtT0JIZEk?oc=5",
-      "fecha": "2026-12-24T12:54:00.000Z"
+      "id": "n-dW4gY29yZG9iZX",
+      "titulo": "Un cordobés ganó más de 3.050 millones de pesos en el Quini 6 y tres santafesinos festejaron en el Siempre Sale",
+      "resumen": "Novedad oficial publicada por www.examedia.com.ar sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "quini6",
+      "etiqueta": "Ganadores",
+      "destacada": false,
+      "fuente": "www.examedia.com.ar",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE01RW0xRGE3VVJSbXM1dGxaR2Rqei03ZHJrNm13REN0NHp3TzRoT01Sc1ZhR1lmT3k1MS12ci02QlFQMkpHUmlLVWQwemFNazBQYW4xTHJiODBncVY1QUE?oc=5",
+      "fecha": "2026-12-24T13:13:57.000Z"
     }
   ]
 }
