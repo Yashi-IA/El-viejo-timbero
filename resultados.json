@@ -1,12 +1,12 @@
 {
-  "actualizadoEl": "2026-12-27T22:26:19-03:00",
+  "actualizadoEl": "2026-12-27T23:22:27-03:00",
   "poceados": {
     "quini6": {
       "nombre": "Quini 6",
       "fuente": "Lotería de Santa Fe",
       "fuenteUrl": "https://www.loteriasantafe.gov.ar/quini-6-2/",
       "estadoFuente": "ok",
-      "pozoProximo": "$ 9.400.000.000",
+      "pozoProximo": "$ 9.900.000.000",
       "rango": [
         0,
         45
@@ -3002,7 +3002,7 @@
       "fuente": "Lotería de Santa Fe",
       "fuenteUrl": "https://www.loteriasantafe.gov.ar/brinco-3/",
       "estadoFuente": "ok",
-      "pozoProximo": "$ 1.050.000.000",
+      "pozoProximo": "$ 1.100.000.000",
       "rango": [
         0,
         39
@@ -3015,11 +3015,11 @@
           {
             "nombre": "Brinco Tradicional",
             "bolillas": [
-              1,
-              2,
-              7,
+              0,
+              5,
               10,
-              27,
+              11,
+              12,
               33
             ],
             "premios": [
@@ -3048,10 +3048,29 @@
                 "premioIndividual": "$ 2.080,44"
               },
               {
-                "aciertos": "2 aciertos",
+                "aciertos": "Estímulo Agenciero",
                 "ganadores": "Vacante",
                 "pozo": "$ 10.922.622,30",
                 "premioIndividual": "Vacante"
+              }
+            ]
+          },
+          {
+            "nombre": "Brinco Junior Siempre Sale",
+            "bolillas": [
+              9,
+              12,
+              16,
+              30,
+              32,
+              37
+            ],
+            "premios": [
+              {
+                "aciertos": "6 aciertos",
+                "ganadores": "A confirmar",
+                "pozo": "$ 33.790.731,93",
+                "premioIndividual": "A confirmar"
               }
             ]
           }
