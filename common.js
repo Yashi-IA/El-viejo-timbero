@@ -442,6 +442,10 @@ export async function fetchResultados({ force = false, includeApi = true } = {})
       fetchDatWithTimeout(`${RAW_DAT_URL}?t=${ts}`, { cache: 'no-store' }, 8500),
       fetchDatWithTimeout(`${JSDELIVR_DAT_URL}?t=${ts}`, { cache: 'no-store' }, 7500)
     ];
+    const jsonSources = [
+      fetchJsonWithTimeout(`${RAW_DATOS_URL}?t=${ts}`, { cache: 'no-store' }, 8500),
+      fetchJsonWithTimeout(`${JSDELIVR_DATOS_URL}?t=${ts}`, { cache: 'no-store' }, 7500)
+    ];
 
     if (force && includeApi && Date.now() >= _githubApiBlockedUntil) {
       datSources.unshift(
@@ -451,56 +455,6 @@ export async function fetchResultados({ force = false, includeApi = true } = {})
           7500
         )
       );
-    }
-
-    const datSettled = await Promise.allSettled(datSources);
-    const datValid = datSettled
-      .filter(r => r.status === 'fulfilled' && r.value)
-      .map(r => r.value);
-
-    if (datValid.length > 0) {
-      datValid.sort(compareResultadosFreshnessDesc);
-      _cacheResultados = sanitizeResultadosClient(datValid[0]);
-      updateJackpotTicker(_cacheResultados);
-      return _cacheResultados;
-    }
-
-    if (!force && includeApi && Date.now() >= _githubApiBlockedUntil) {
-      try {
-        const apiDat = await fetchDatWithTimeout(
-          API_DAT_URL,
-          { cache: 'no-store', headers: { Accept: 'application/vnd.github.raw+json' } },
-          7500
-        );
-        _cacheResultados = sanitizeResultadosClient(apiDat);
-        updateJackpotTicker(_cacheResultados);
-        return _cacheResultados;
-      } catch (_) {
-        // Continuar a copia local / fallback
-      }
-    }
-
-    // Fallback: Copia estática local .dat antes que resultados.json remoto
-    try {
-      const localDat = await fetchDatWithTimeout(
-        `/resultados.dat?t=${Date.now()}`,
-        { cache: 'no-store' },
-        5000
-      );
-      _cacheResultados = sanitizeResultadosClient(localDat);
-      updateJackpotTicker(_cacheResultados);
-      return _cacheResultados;
-    } catch (_) {
-      // Continuar a fallback remoto JSON
-    }
-
-    // Fallback remoto: resultados.json en rama datos
-    const jsonSources = [
-      fetchJsonWithTimeout(`${RAW_DATOS_URL}?t=${ts}`, { cache: 'no-store' }, 8500),
-      fetchJsonWithTimeout(`${JSDELIVR_DATOS_URL}?t=${ts}`, { cache: 'no-store' }, 7500)
-    ];
-
-    if (includeApi && Date.now() >= _githubApiBlockedUntil) {
       jsonSources.unshift(
         fetchJsonWithTimeout(
           API_DATOS_URL,
@@ -510,31 +464,83 @@ export async function fetchResultados({ force = false, includeApi = true } = {})
       );
     }
 
-    const settled = await Promise.allSettled(jsonSources);
-    const valid = settled
-      .filter(r => r.status === 'fulfilled' && r.value)
-      .map(r => r.value);
+    const [datSettled, jsonSettled] = await Promise.all([
+      Promise.allSettled(datSources),
+      Promise.allSettled(jsonSources)
+    ]);
 
-    if (valid.length > 0) {
-      valid.sort(compareResultadosFreshnessDesc);
-      _cacheResultados = sanitizeResultadosClient(valid[0]);
+    const candidates = [
+      ...datSettled
+        .filter(r => r.status === 'fulfilled' && r.value)
+        .map(r => ({ data: r.value, isDat: true })),
+      ...jsonSettled
+        .filter(r => r.status === 'fulfilled' && r.value)
+        .map(r => ({ data: r.value, isDat: false }))
+    ];
+
+    if (candidates.length > 0) {
+      candidates.sort((a, b) => {
+        const diff = compareResultadosFreshnessDesc(a.data, b.data);
+        if (diff !== 0) return diff;
+        return a.isDat === b.isDat ? 0 : (a.isDat ? -1 : 1);
+      });
+      _cacheResultados = sanitizeResultadosClient(candidates[0].data);
       updateJackpotTicker(_cacheResultados);
       return _cacheResultados;
     }
 
-    try {
-      const localData = await fetchJsonWithTimeout(
-        `/resultados.json?t=${Date.now()}`,
-        { cache: 'no-store' },
-        6000
-      );
-      if (!_cacheResultados) _cacheResultados = sanitizeResultadosClient(localData);
+    if (!force && includeApi && Date.now() >= _githubApiBlockedUntil) {
+      const apiSettled = await Promise.allSettled([
+        fetchDatWithTimeout(
+          API_DAT_URL,
+          { cache: 'no-store', headers: { Accept: 'application/vnd.github.raw+json' } },
+          7500
+        ),
+        fetchJsonWithTimeout(
+          API_DATOS_URL,
+          { cache: 'no-store', headers: { Accept: 'application/vnd.github.raw+json' } },
+          7500
+        )
+      ]);
+      const apiCandidates = [
+        ...(apiSettled[0].status === 'fulfilled' && apiSettled[0].value ? [{ data: apiSettled[0].value, isDat: true }] : []),
+        ...(apiSettled[1].status === 'fulfilled' && apiSettled[1].value ? [{ data: apiSettled[1].value, isDat: false }] : [])
+      ];
+      if (apiCandidates.length > 0) {
+        apiCandidates.sort((a, b) => {
+          const diff = compareResultadosFreshnessDesc(a.data, b.data);
+          if (diff !== 0) return diff;
+          return a.isDat === b.isDat ? 0 : (a.isDat ? -1 : 1);
+        });
+        _cacheResultados = sanitizeResultadosClient(apiCandidates[0].data);
+        updateJackpotTicker(_cacheResultados);
+        return _cacheResultados;
+      }
+    }
+
+    // Fallback: copias estáticas locales (.dat y .json), eligiendo la más fresca
+    const localSettled = await Promise.allSettled([
+      fetchDatWithTimeout(`/resultados.dat?t=${Date.now()}`, { cache: 'no-store' }, 5000),
+      fetchJsonWithTimeout(`/resultados.json?t=${Date.now()}`, { cache: 'no-store' }, 6000)
+    ]);
+    const localCandidates = [
+      ...(localSettled[0].status === 'fulfilled' && localSettled[0].value ? [{ data: localSettled[0].value, isDat: true }] : []),
+      ...(localSettled[1].status === 'fulfilled' && localSettled[1].value ? [{ data: localSettled[1].value, isDat: false }] : [])
+    ];
+
+    if (localCandidates.length > 0) {
+      localCandidates.sort((a, b) => {
+        const diff = compareResultadosFreshnessDesc(a.data, b.data);
+        if (diff !== 0) return diff;
+        return a.isDat === b.isDat ? 0 : (a.isDat ? -1 : 1);
+      });
+      if (!_cacheResultados) _cacheResultados = sanitizeResultadosClient(localCandidates[0].data);
       updateJackpotTicker(_cacheResultados);
       return _cacheResultados;
-    } catch (err) {
-      if (_cacheResultados) return _cacheResultados;
-      throw new Error(`No se pudo cargar resultados (${err.message})`);
     }
+
+    if (_cacheResultados) return _cacheResultados;
+    throw new Error('No se pudo cargar resultados desde ninguna fuente');
   })();
 
   if (!force) {

@@ -29,12 +29,15 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Recuperar último resultados.json desde rama datos (si existe)
+      - name: Recuperar último resultados.json y resultados.dat desde rama datos (si existen)
         run: |
           if git ls-remote --exit-code --heads origin datos >/dev/null 2>&1; then
             git fetch origin datos:refs/remotes/origin/datos
             git show origin/datos:resultados.json > resultados.json
-            echo "Cargado resultados.json previo desde origin/datos."
+            if git cat-file -e origin/datos:resultados.dat 2>/dev/null; then
+              git show origin/datos:resultados.dat > resultados.dat
+            fi
+            echo "Cargados resultados.json y resultados.dat previos desde origin/datos."
           else
             echo "Rama datos aún no existe; se parte de main."
           fi
@@ -49,6 +52,24 @@ jobs:
 
       - name: Consultar fuentes oficiales y actualizar resultados.json
         run: npm run actualizar
+
+      - name: Verificar sincronización entre resultados.json y resultados.dat
+        run: |
+          node --input-type=module -e "
+            import fs from 'node:fs/promises';
+            import { encodeResultadosDat } from './scripts/actualizar-sorteos.mjs';
+            const jsonText = await fs.readFile('resultados.json', 'utf8');
+            const parsed = JSON.parse(jsonText);
+            const expected = encodeResultadosDat(parsed);
+            let current = '';
+            try { current = await fs.readFile('resultados.dat', 'utf8'); } catch {}
+            if (current !== expected) {
+              await fs.writeFile('resultados.dat', expected, 'utf8');
+              console.log('resultados.dat regenerado para coincidir exactamente con resultados.json.');
+            } else {
+              console.log('resultados.dat ya coincide con resultados.json.');
+            }
+          "
 
       - name: Publicar cambios únicamente en rama datos (0 deploys en Netlify)
         run: |
