@@ -1,5 +1,5 @@
 {
-  "actualizadoEl": "2026-12-28T22:35:51-03:00",
+  "actualizadoEl": "2026-12-29T01:55:43-03:00",
   "poceados": {
     "quini6": {
       "nombre": "Quini 6",
@@ -3717,20 +3717,20 @@
               {
                 "aciertos": "8 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 288.547.800,00",
+                "pozo": "$ 288.547.800",
                 "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "7 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 13.219.200,00",
+                "pozo": "$ 13.219.200",
                 "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "6 aciertos",
                 "ganadores": 22,
-                "pozo": "$ 71.436,00",
-                "premioIndividual": "$ 71.436,00"
+                "pozo": "$ 71.436",
+                "premioIndividual": "$ 71.436"
               }
             ]
           }
@@ -7181,6 +7181,7 @@
             "nombre": "Nocturna",
             "hora": "21:00",
             "sorteo": 0,
+            "letras": "J-R-S-X",
             "extracto": [
               "0883",
               "7220",
@@ -11313,6 +11314,33 @@
               "6151",
               "5402",
               "5739"
+            ]
+          },
+          "nocturna": {
+            "nombre": "Nocturna",
+            "hora": "21:00",
+            "sorteo": 0,
+            "extracto": [
+              "7362",
+              "4657",
+              "7448",
+              "9601",
+              "2337",
+              "6446",
+              "6304",
+              "6019",
+              "6394",
+              "5722",
+              "3340",
+              "1838",
+              "3558",
+              "4325",
+              "5756",
+              "1756",
+              "3030",
+              "2145",
+              "0307",
+              "4484"
             ]
           }
         }
