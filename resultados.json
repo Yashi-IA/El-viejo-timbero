@@ -1,5 +1,5 @@
 {
-  "actualizadoEl": "2026-12-28T21:35:55-03:00",
+  "actualizadoEl": "2026-12-28T22:35:51-03:00",
   "poceados": {
     "quini6": {
       "nombre": "Quini 6",
@@ -3686,57 +3686,108 @@
       ],
       "cantidadBolillas": 8,
       "ultimo": {
-        "sorteo": 9806,
-        "fecha": "2026-12-26",
+        "sorteo": 9807,
+        "fecha": "2026-12-28",
         "modalidades": [
           {
             "nombre": "Extracto de 20 números (00 al 99)",
             "bolillas": [
-              0,
-              1,
-              5,
-              15,
-              17,
-              21,
-              33,
-              36,
+              2,
+              4,
+              12,
+              14,
+              20,
+              23,
+              26,
+              29,
+              34,
               37,
-              51,
-              59,
+              41,
+              43,
+              47,
+              60,
               63,
-              65,
-              68,
-              85,
-              88,
-              89,
-              90,
-              97,
-              98
+              73,
+              76,
+              77,
+              83,
+              84
             ],
             "premios": [
               {
                 "aciertos": "8 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 276.654.840",
+                "pozo": "$ 288.547.800,00",
                 "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "7 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 10.525.032",
+                "pozo": "$ 13.219.200,00",
                 "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "6 aciertos",
-                "ganadores": 16,
-                "pozo": "$ 115.054",
-                "premioIndividual": "$ 115.054"
+                "ganadores": 22,
+                "pozo": "$ 71.436,00",
+                "premioIndividual": "$ 71.436,00"
               }
             ]
           }
         ]
       },
       "historico": [
+        {
+          "sorteo": 9806,
+          "fecha": "2026-12-26",
+          "modalidades": [
+            {
+              "nombre": "Extracto de 20 números (00 al 99)",
+              "bolillas": [
+                0,
+                1,
+                5,
+                15,
+                17,
+                21,
+                33,
+                36,
+                37,
+                51,
+                59,
+                63,
+                65,
+                68,
+                85,
+                88,
+                89,
+                90,
+                97,
+                98
+              ],
+              "premios": [
+                {
+                  "aciertos": "8 aciertos",
+                  "ganadores": "Vacante",
+                  "pozo": "$ 276.654.840",
+                  "premioIndividual": "Vacante"
+                },
+                {
+                  "aciertos": "7 aciertos",
+                  "ganadores": "Vacante",
+                  "pozo": "$ 10.525.032",
+                  "premioIndividual": "Vacante"
+                },
+                {
+                  "aciertos": "6 aciertos",
+                  "ganadores": 16,
+                  "pozo": "$ 115.054",
+                  "premioIndividual": "$ 115.054"
+                }
+              ]
+            }
+          ]
+        },
         {
           "sorteo": 9805,
           "fecha": "2026-12-24",
@@ -4195,57 +4246,6 @@
               ]
             }
           ]
-        },
-        {
-          "sorteo": 9794,
-          "fecha": "2026-12-11",
-          "modalidades": [
-            {
-              "nombre": "Extracto de 20 números (00 al 99)",
-              "bolillas": [
-                0,
-                1,
-                5,
-                14,
-                18,
-                26,
-                37,
-                46,
-                47,
-                49,
-                52,
-                53,
-                59,
-                69,
-                73,
-                78,
-                83,
-                85,
-                91,
-                92
-              ],
-              "premios": [
-                {
-                  "aciertos": "8 aciertos",
-                  "ganadores": "Vacante",
-                  "pozo": "$ 1.161.619.071,00",
-                  "premioIndividual": "Vacante"
-                },
-                {
-                  "aciertos": "7 aciertos",
-                  "ganadores": "Vacante",
-                  "pozo": "$ 8.379.612,00",
-                  "premioIndividual": "Vacante"
-                },
-                {
-                  "aciertos": "6 aciertos",
-                  "ganadores": 20,
-                  "pozo": "$ 127.175,00",
-                  "premioIndividual": "$ 127.175,00"
-                }
-              ]
-            }
-          ]
         }
       ]
     },
@@ -4261,55 +4261,55 @@
       ],
       "cantidadBolillas": 8,
       "ultimo": {
-        "sorteo": 12949,
-        "fecha": "2026-12-26",
+        "sorteo": 12950,
+        "fecha": "2026-12-28",
         "modalidades": [
           {
             "nombre": "Quiniela Plus (Tradicional)",
             "bolillas": [
-              1,
-              7,
-              23,
-              29,
-              35,
-              41,
+              4,
+              14,
+              15,
+              17,
+              18,
+              19,
+              22,
+              27,
+              38,
+              45,
               48,
-              49,
-              50,
               53,
-              54,
-              60,
+              55,
+              56,
+              59,
               62,
-              73,
-              78,
-              87,
-              89,
-              91,
-              93,
-              94
+              66,
+              68,
+              95,
+              98
             ],
             "premios": [
               {
                 "aciertos": "8 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 358.237.468,57",
+                "pozo": "$ 384.945.691,89",
                 "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "7 aciertos",
-                "ganadores": 2,
+                "ganadores": 5,
                 "pozo": "$ 2.000.000,00",
                 "premioIndividual": "$ 2.000.000,00"
               },
               {
                 "aciertos": "6 aciertos",
-                "ganadores": 77,
+                "ganadores": 110,
                 "pozo": "$ 50.000,00",
                 "premioIndividual": "$ 50.000,00"
               },
               {
                 "aciertos": "5 aciertos",
-                "ganadores": 868,
+                "ganadores": 1319,
                 "pozo": "$ 5.000,00",
                 "premioIndividual": "$ 5.000,00"
               }
@@ -4319,63 +4319,63 @@
             "nombre": "Super Plus",
             "bolillas": [
               0,
-              6,
-              8,
-              12,
-              21,
-              26,
-              28,
-              29,
+              15,
+              19,
+              32,
               34,
-              37,
-              40,
+              41,
               48,
-              51,
-              55,
-              62,
-              64,
+              53,
+              58,
+              59,
+              60,
+              65,
+              68,
+              69,
               71,
-              80,
-              85,
-              90
+              73,
+              74,
+              82,
+              87,
+              93
             ],
             "premios": [
               {
                 "aciertos": "8 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 16.484.490,00",
+                "pozo": "$ 13.285.350,00",
                 "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "7 aciertos",
-                "ganadores": 8,
-                "pozo": "$ 2.060.561,25",
-                "premioIndividual": "$ 2.060.561,25"
+                "ganadores": 5,
+                "pozo": "$ 2.657.070,00",
+                "premioIndividual": "$ 2.657.070,00"
               }
             ]
           },
           {
             "nombre": "Chance Plus",
             "bolillas": [
-              4,
-              5,
-              6,
-              7,
-              14,
-              16,
-              24,
+              0,
+              1,
+              11,
+              13,
+              20,
+              22,
               26,
-              49,
-              52,
+              35,
+              44,
+              45,
+              46,
+              51,
               53,
-              59,
-              60,
-              65,
-              68,
-              72,
+              54,
+              79,
+              82,
               85,
-              87,
-              89,
+              90,
+              91,
               96
             ],
             "premios": [
@@ -4387,19 +4387,19 @@
               },
               {
                 "aciertos": "7 aciertos",
-                "ganadores": 5,
+                "ganadores": 4,
                 "pozo": "$ 700.000,00",
                 "premioIndividual": "$ 700.000,00"
               },
               {
                 "aciertos": "6 aciertos",
-                "ganadores": 123,
+                "ganadores": 84,
                 "pozo": "$ 30.000,00",
                 "premioIndividual": "$ 30.000,00"
               },
               {
                 "aciertos": "5 aciertos",
-                "ganadores": 1208,
+                "ganadores": 839,
                 "pozo": "$ 5.000,00",
                 "premioIndividual": "$ 5.000,00"
               }
@@ -4408,6 +4408,153 @@
         ]
       },
       "historico": [
+        {
+          "sorteo": 12949,
+          "fecha": "2026-12-26",
+          "modalidades": [
+            {
+              "nombre": "Quiniela Plus (Tradicional)",
+              "bolillas": [
+                1,
+                7,
+                23,
+                29,
+                35,
+                41,
+                48,
+                49,
+                50,
+                53,
+                54,
+                60,
+                62,
+                73,
+                78,
+                87,
+                89,
+                91,
+                93,
+                94
+              ],
+              "premios": [
+                {
+                  "aciertos": "8 aciertos",
+                  "ganadores": "Vacante",
+                  "pozo": "$ 358.237.468,57",
+                  "premioIndividual": "Vacante"
+                },
+                {
+                  "aciertos": "7 aciertos",
+                  "ganadores": 2,
+                  "pozo": "$ 2.000.000,00",
+                  "premioIndividual": "$ 2.000.000,00"
+                },
+                {
+                  "aciertos": "6 aciertos",
+                  "ganadores": 77,
+                  "pozo": "$ 50.000,00",
+                  "premioIndividual": "$ 50.000,00"
+                },
+                {
+                  "aciertos": "5 aciertos",
+                  "ganadores": 868,
+                  "pozo": "$ 5.000,00",
+                  "premioIndividual": "$ 5.000,00"
+                }
+              ]
+            },
+            {
+              "nombre": "Super Plus",
+              "bolillas": [
+                0,
+                6,
+                8,
+                12,
+                21,
+                26,
+                28,
+                29,
+                34,
+                37,
+                40,
+                48,
+                51,
+                55,
+                62,
+                64,
+                71,
+                80,
+                85,
+                90
+              ],
+              "premios": [
+                {
+                  "aciertos": "8 aciertos",
+                  "ganadores": "Vacante",
+                  "pozo": "$ 16.484.490,00",
+                  "premioIndividual": "Vacante"
+                },
+                {
+                  "aciertos": "7 aciertos",
+                  "ganadores": 8,
+                  "pozo": "$ 2.060.561,25",
+                  "premioIndividual": "$ 2.060.561,25"
+                }
+              ]
+            },
+            {
+              "nombre": "Chance Plus",
+              "bolillas": [
+                4,
+                5,
+                6,
+                7,
+                14,
+                16,
+                24,
+                26,
+                49,
+                52,
+                53,
+                59,
+                60,
+                65,
+                68,
+                72,
+                85,
+                87,
+                89,
+                96
+              ],
+              "premios": [
+                {
+                  "aciertos": "8 aciertos",
+                  "ganadores": "Vacante",
+                  "pozo": "$ 40.000.000,00",
+                  "premioIndividual": "Vacante"
+                },
+                {
+                  "aciertos": "7 aciertos",
+                  "ganadores": 5,
+                  "pozo": "$ 700.000,00",
+                  "premioIndividual": "$ 700.000,00"
+                },
+                {
+                  "aciertos": "6 aciertos",
+                  "ganadores": 123,
+                  "pozo": "$ 30.000,00",
+                  "premioIndividual": "$ 30.000,00"
+                },
+                {
+                  "aciertos": "5 aciertos",
+                  "ganadores": 1208,
+                  "pozo": "$ 5.000,00",
+                  "premioIndividual": "$ 5.000,00"
+                }
+              ]
+            }
+          ]
+        },
         {
           "sorteo": 12948,
           "fecha": "2026-12-24",
@@ -5706,153 +5853,6 @@
                 {
                   "aciertos": "5 aciertos",
                   "ganadores": 730,
-                  "pozo": "$ 5.000,00",
-                  "premioIndividual": "$ 5.000,00"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "sorteo": 12937,
-          "fecha": "2026-12-11",
-          "modalidades": [
-            {
-              "nombre": "Quiniela Plus (Tradicional)",
-              "bolillas": [
-                1,
-                2,
-                3,
-                5,
-                14,
-                22,
-                28,
-                35,
-                38,
-                41,
-                43,
-                46,
-                50,
-                63,
-                77,
-                85,
-                88,
-                93,
-                94,
-                99
-              ],
-              "premios": [
-                {
-                  "aciertos": "8 aciertos",
-                  "ganadores": 1,
-                  "pozo": "$ 60.000.000,00",
-                  "premioIndividual": "$ 60.000.000,00"
-                },
-                {
-                  "aciertos": "7 aciertos",
-                  "ganadores": 11,
-                  "pozo": "$ 2.000.000,00",
-                  "premioIndividual": "$ 2.000.000,00"
-                },
-                {
-                  "aciertos": "6 aciertos",
-                  "ganadores": 110,
-                  "pozo": "$ 50.000,00",
-                  "premioIndividual": "$ 50.000,00"
-                },
-                {
-                  "aciertos": "5 aciertos",
-                  "ganadores": 114,
-                  "pozo": "$ 5.000,00",
-                  "premioIndividual": "$ 5.000,00"
-                }
-              ]
-            },
-            {
-              "nombre": "Super Plus",
-              "bolillas": [
-                7,
-                8,
-                27,
-                28,
-                32,
-                39,
-                44,
-                46,
-                47,
-                49,
-                51,
-                53,
-                58,
-                62,
-                73,
-                74,
-                83,
-                84,
-                86,
-                89
-              ],
-              "premios": [
-                {
-                  "aciertos": "8 aciertos",
-                  "ganadores": "Vacante",
-                  "pozo": "$ 12.831.480,00",
-                  "premioIndividual": "Vacante"
-                },
-                {
-                  "aciertos": "7 aciertos",
-                  "ganadores": 3,
-                  "pozo": "$ 4.277.160,00",
-                  "premioIndividual": "$ 4.277.160,00"
-                }
-              ]
-            },
-            {
-              "nombre": "Chance Plus",
-              "bolillas": [
-                12,
-                20,
-                21,
-                30,
-                38,
-                43,
-                44,
-                48,
-                49,
-                62,
-                67,
-                70,
-                72,
-                74,
-                80,
-                86,
-                89,
-                93,
-                94,
-                95
-              ],
-              "premios": [
-                {
-                  "aciertos": "8 aciertos",
-                  "ganadores": "Vacante",
-                  "pozo": "$ 257.218.200,00",
-                  "premioIndividual": "Vacante"
-                },
-                {
-                  "aciertos": "7 aciertos",
-                  "ganadores": 1,
-                  "pozo": "$ 700.000,00",
-                  "premioIndividual": "$ 700.000,00"
-                },
-                {
-                  "aciertos": "6 aciertos",
-                  "ganadores": 44,
-                  "pozo": "$ 30.000,00",
-                  "premioIndividual": "$ 30.000,00"
-                },
-                {
-                  "aciertos": "5 aciertos",
-                  "ganadores": 597,
                   "pozo": "$ 5.000,00",
                   "premioIndividual": "$ 5.000,00"
                 }
