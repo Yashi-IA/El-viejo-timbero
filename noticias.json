@@ -1,5 +1,5 @@
 {
-  "actualizadoEl": "2026-12-29T08:20:36-03:00",
+  "actualizadoEl": "2026-12-29T15:57:42-03:00",
   "fuentesConsultadas": 4,
   "destacadoEspecial": {
     "etiqueta": "Sorteo Especial Destacado",
@@ -40,7 +40,7 @@
       "etiqueta": "Ganadores",
       "destacada": false,
       "fuente": "Elonce.com",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPa09ndDdEdFo0WE1lZnpfTnEydUJPVklUODZ4anF3endvWldIWWFBcDFOTWJDVFp1LXJiSFB3aHpndlFWY1dzRHZQVlJMU2ktdEFrQVhmdW1DWFphamJET0xma0d5d1M2eDNLQV9CMGtvczlwZGlKWG9pek5TY0dQMXJkZFNUa1lyM2ZacVVBQi1SX29j?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPa09ndDdEdFo0WE1lZnpfTnEydUJPVklUODZ4anF3endvWldIWWFBcDFOTWJDVFp1LXJiSFB3aHpndlFWY1dzRHZQVlJMU2ktdEFrQVhmdW1DWFphamJET0xma0d5d1M2eDNLQV9CMGtvczlwZGlKWG9pek5TY0dQMXJkZFNUa1lyM2ZacVVBQi1SX29j0gGOAUFVX3lxTE5wN21uNDlaZXVPLUU2SjZDYXpfVmpHSjZKSXZ1cUhuUUw0VjNzQVpRcUtXQ3VEVGIxaDB1Rk1XUnd1WGxHcGVJTkg1ZktmTjFRdjdWWk5YUkExa1V0MXBvX0toV2s5Mi1BOTRlRFRXTHZvMWdON0tzRDRfcEI0Rk9GMTdZSEFCVFo3d1g3UHc?oc=5",
       "fecha": "2026-12-29T09:05:34.000Z"
     },
     {
@@ -198,6 +198,17 @@
       "fecha": "2026-12-28T11:58:34.000Z"
     },
     {
+      "id": "n-dGVsZWtpbm8gZW",
+      "titulo": "Telekino EN VIVO del domingo 27 de diciembre: controlá tu jugada del sorteo 2460",
+      "resumen": "Novedad oficial publicada por Agencia Noticias Argentinas sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "telekino",
+      "etiqueta": "Actualidad",
+      "destacada": false,
+      "fuente": "Agencia Noticias Argentinas",
+      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQVmxZTk4xQldVRFZJTkJSMnpDVFhSZFo0R0RFZHBoMk5qNXNKbWJSd1dDT0xqbHRsd2l5RVYwam42YWNfTFRaZTlBb1FFSlFVcWdPRk9rTV9nWXFvQTdyYXkwc3ZPcldTME1DblBqc2Z4eGFMMzUwZHVHUkpFUURmVTdiNWdJMGU1QlZrbGhzVXdRUTNnSW1HYkZDcXYtWHZNVHpUN1NiVHRLUUVtb2J2VGNIa3U1NTZGQjlaSmFZTkY3UkdaaUhQOGw5T1RrUFZsbUFxVDFhZDBfTzZySmtnbmd4U2hFQlpo0gH3AUFVX3lxTE56TmprT3RZc1JHS0FNT3N6STk5MjRDY25pNTR1QkhpcWJ3LVQ2SmtXX1AtQ2p4M2Z1X1lGYndDVFBvMmhoMjNTeXNwYXFWUlFtcUFoS0c1T1UzY290UGVGNHJDOXg4b0hZa1p6TFZWSnF3V1FIMV9ILXZZdjRNVXRiSzZ0c2xqaTJTYkVraERtZ2Exc2dJbjdOa3NpemNvazQtRk5OaW5JTXJMbnI0d3p6aFh4UW56Tk04SUVLNDZVWXhpeFM3eXo3LVJ2Skp5VUpVUnpzLTJsVVROeC1ORWN1NmxHbXFsYVVwT0pKOUt2MlA4bTVMRVk?oc=5",
+      "fecha": "2026-12-28T11:32:12.000Z"
+    },
+    {
       "id": "n-cXVpbmkgNiBsb3",
       "titulo": "Quini 6: los tres pozos principales quedaron vacantes y el acumulado llegó a $9.900 millones",
       "resumen": "Novedad oficial publicada por Diario Río Negro sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
@@ -262,17 +273,6 @@
       "fuente": "Lmneuquen.com",
       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOTmF4cWFhMmNRNFFIR1dWcmhuY0M4anVQdFkxdE5YMno1MW1pUzh6X2M4Z0lreU40d0Ryc24zN1E3WGZyai1HM1ZHVjQzeXZoUFFJUW5FNVIxS1F3dVVBdnVvTFN5azQ3OGxDZGZuWDJoY3ZXbkJESnVBWGc1bVJrXzZ4UzNIRUdqZnBJckh2Q2RySHQ1dEhEc0N3amTSAaIBQVVfeXFMTkprTGt6bnVGZFpad1RxbVJNdk9xLWdHaHpONUlGaUJqZmt3Vk1YOEx5WGtwNlJUQnE2dmhQbkZPVkRSYVg0MnNUU0kzTHVrSkpMRjJLLV9Pb0RBckxwZEhVbWRoMXhsNFd6ek5FN3gwZTB2XzhRdHhCcnJRUUZKalBjdURVckJjX0MybWM3Q1diNHNKUk9TWTZFWDFlcjlVbkl3?oc=5",
       "fecha": "2026-12-28T09:45:00.000Z"
-    },
-    {
-      "id": "n-cXVpbmkgNiB0b2",
-      "titulo": "Quini 6: todos los resultados del sorteo 3438 de este domingo - Diario El Norte",
-      "resumen": "Quini 6: todos los resultados del sorteo 3438 de este domingo",
-      "categoria": "quini6",
-      "etiqueta": "Actualidad",
-      "destacada": false,
-      "fuente": "Diario El Norte - San Nicolás",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQdnhEcGhSX1k4WGhjRjgzaUNYT2Y2UWcwWGQ2R1ZlZElaSkNwQ3JfUlRVRnkzb1pwZDI2YkdOMFdnXzBhQ1c2eUdJN2hlUW9qd0ItLWRXSEpITWdPY2k5Z1RlcGhMalUxQkMyLUFvUmEwdTRnazJ4WEd3cVVlSnFUcjhTSl82cVZ4LW1KZjRBUmVZekxQ?oc=5",
-      "fecha": "2026-12-28T06:11:11.000Z"
     }
   ]
 }
