@@ -1,29 +1,172 @@
 {
-  "actualizadoEl": "2026-12-28T08:53:46-03:00",
+  "actualizadoEl": "2026-12-28T22:09:36-03:00",
   "fuentesConsultadas": 4,
   "destacadoEspecial": {
-    "etiqueta": "Temporada de Fiestas · Sorteo Especial",
-    "titulo": "Quini 6 Especial de Navidad y Fin de Año: cómo funciona el pozo asegurado",
-    "descripcion": "Cada diciembre Lotería de Santa Fe realiza ediciones extraordinarias del Quini 6 y el Gordo de Navidad con pozos millonarios que salen sí o sí en la modalidad Siempre Sale. Consultá fechas, reglas y horarios oficiales.",
-    "url": "/reglas.html#quini6",
-    "fuente": "Guía Editorial El Viejo Timbero",
+    "etiqueta": "Sorteo Especial Destacado",
+    "titulo": "El Quini 6 quedó vacante otra vez y prepara un pozo histórico para despedir el año este miércoles",
+    "descripcion": "Novedad oficial publicada por Rafaela Noticias sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQcFFmTWg2Vk5iOXFCZm5WM3NGVWxzelJRTzltRzJySjdtNlZLMDBhdE9zaEo2NjVyRk1sMTNjT0NMbXdZcWZmRUtXQVg0aUNPQ3hmN2hpb0g1dE1WWXA4YnlGUzRHTVFHUU1FZ0VuLWVHLUdCbWFuZlgyM3hianJTMzQ3LTdGdHI1amdCTl9oYzZYR185TkstWnVaQ2JKLWVqOFN6Szc3Q2hHN2UwVWJzQ194NEdmS191TnB2aFh1S2FKMnFTZkQyVXQ2NTdxUmvSAc8BQVVfeXFMUHBRZk1oNlZOYjlxQmZuVjNzRlVsc3pSUU85bUcycko3bTZWSzAwYXRPc2hKNjY1ckZNbDEzY09DTG13WXFmZkVLV0FYNGlDT0N4ZjdoaW9INXRNVllwOGJ5RlM0R01RR1FNRWdFbi1lRy1HQm1hbmZYMjN4YmpyUzM0Ny03RnRyNWpnQk5faGM2WEdfOU5LLVp1WkNiSi1lajhTeks3N0NoRzdlMFVic0NfeDRHZktfdU5wdmhYdUthSjJxU2ZEMlV0NjU3cVJr?oc=5",
+    "fuente": "Rafaela Noticias",
     "juegoRelacionado": "quini6"
   },
   "articulos": [
     {
-      "id": "n-dGVsZWtpbm8gZW",
-      "titulo": "Telekino EN VIVO del domingo 27 de diciembre: controlá tu jugada del sorteo 2460",
-      "resumen": "Novedad oficial publicada por Corrientes Hoy sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "id": "n-cXVpbmkgNiBidX",
+      "titulo": "Quini 6: buscan a un apostador entrerriano que ganó más de $7,6 millones",
+      "resumen": "Novedad oficial publicada por R2820 sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "quini6",
+      "etiqueta": "Ganadores",
+      "destacada": false,
+      "fuente": "R2820",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNS25oU01UN2NWX2lkOUZiSmJ6bDQtaXoxRHZsdkN4RFlOeGFQWHprREhIc2ltSnpwTjBTajRkTE53MlE5WlV1blRJSGE4TzU0NGJYOUNCZmNTNGJTc08xNTFMbndyRVhhZkZZZk0wb1BuZmZoUE9IQm5IY3BpS3NmajM5MktRNzllQ2RrN0RoUlQxWk51eUIxa3ZqWExHaEZZSlp1MV9FaGNHRWw0Q285c0gxZjRLb05wQ2VV0gHAAUFVX3lxTE9iRThnNHhzcDVGd19KazZ0Z2k3dmx0UU41LWg2bDNRZ1NhcjdZdTlsN0d3NEc2UnY4ZUdMRTdpU2drS1VISnlVVElNX3czWDhfX3lpdWJRaGFUYmtaU0pueUdlOUdBUlp6d2Y5bVNGdWZyRUFYSExpWldDTUN5bUkzMlJCVElBU2Z0Sks2S3J1WGVBbjh4cWw5ME9aQ0NtZ3UwSVo2N1Zqb1VPN1plSXJ6d2tOTHlEendNcGxCOU9Jcg?oc=5",
+      "fecha": "2026-12-28T22:24:28.000Z"
+    },
+    {
+      "id": "n-cmVzdWx0YWRvcy",
+      "titulo": "Resultados del Brinco: números sorteados, ganadores del Siempre Sale y pozo de $1.100 millones para el 3 de enero",
+      "resumen": "Novedad oficial publicada por Rafaela Noticias sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "brinco",
+      "etiqueta": "Ganadores",
+      "destacada": false,
+      "fuente": "Rafaela Noticias",
+      "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPMlJVdnhwRS1ENEE0aUg3N3g3azFnaFk3Sll1QkJhanVXS1YzbkpPWF9RbWY1bEJxcU1zYzFXQThqWnl0a1FKUVlXRzVrV0FzdEd3M09HdDY0TGJwXzY1OE9QeHZyS3RQanpnc3NMYkxNRE9jaURtOVYxN2psdUdPNDc0ZlVGaHVlUkh0S3RPTXhqd2g0MXB0enlJNzR3dlNlU1hCd3BBOE9xa0dMZ2ZKRUhIeVhqX3BXcW1UQ2l3bnNMT2VoU1Bpb3JvVV9KV0RSUzhjVlQ2dDdWdWRUZ0NJcnVELTExVTFaZDdWVzFoQ1ItSlJOenltNtIB3gFBVV95cUxNUnY3Zi1PYnpuZ2dqV3h4MXhnemdGcGwxZ0RUdE84WTlFdEs0TkdJRWQzdHhfN3h2MWdJNF9tUm9iWGRjWkQwbEo0c0dpTy1XUWFybXRqREV0Qk5aLUVMM2pxVGktZ3EwQ1pRRmdPdUxycGFLMlZmdXF0UEVQZUl2OU1Wc24zQ00yVEVEWDFmQWJYZVdVR0lmLXVnU3hCOFd0UWdwSHRDTHo2WUYtdWMxSjZIYlBGVmlxRFFOeGRtMlV1YWh2SXl0VkJCbVNSNDFRUENzdDh5WE0tNk5XT1E?oc=5",
+      "fecha": "2026-12-28T18:35:22.000Z"
+    },
+    {
+      "id": "n-ZWwgcXVpbmkgNi",
+      "titulo": "El Quini 6 quedó vacante otra vez y prepara un pozo histórico para despedir el año este miércoles",
+      "resumen": "Novedad oficial publicada por Rafaela Noticias sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "especiales",
+      "etiqueta": "Pozo Récord",
+      "destacada": true,
+      "fuente": "Rafaela Noticias",
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQcFFmTWg2Vk5iOXFCZm5WM3NGVWxzelJRTzltRzJySjdtNlZLMDBhdE9zaEo2NjVyRk1sMTNjT0NMbXdZcWZmRUtXQVg0aUNPQ3hmN2hpb0g1dE1WWXA4YnlGUzRHTVFHUU1FZ0VuLWVHLUdCbWFuZlgyM3hianJTMzQ3LTdGdHI1amdCTl9oYzZYR185TkstWnVaQ2JKLWVqOFN6Szc3Q2hHN2UwVWJzQ194NEdmS191TnB2aFh1S2FKMnFTZkQyVXQ2NTdxUmvSAc8BQVVfeXFMUHBRZk1oNlZOYjlxQmZuVjNzRlVsc3pSUU85bUcycko3bTZWSzAwYXRPc2hKNjY1ckZNbDEzY09DTG13WXFmZkVLV0FYNGlDT0N4ZjdoaW9INXRNVllwOGJ5RlM0R01RR1FNRWdFbi1lRy1HQm1hbmZYMjN4YmpyUzM0Ny03RnRyNWpnQk5faGM2WEdfOU5LLVp1WkNiSi1lajhTeks3N0NoRzdlMFVic0NfeDRHZktfdU5wdmhYdUthSjJxU2ZEMlV0NjU3cVJr?oc=5",
+      "fecha": "2026-12-28T18:32:35.000Z"
+    },
+    {
+      "id": "n-cXVpbmkgNiB1bm",
+      "titulo": "Quini 6: una agencia entrerriana vendió su tercer “Siempre Sale” del mes y buscan al ganador",
+      "resumen": "Novedad oficial publicada por Elonce.com sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "quini6",
+      "etiqueta": "Ganadores",
+      "destacada": false,
+      "fuente": "Elonce.com",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNdTJIU2pielAyUkFocXFBcnFleTZWRjFOS1JHYWNiVkw0dzR5TFBSSk0zUGdCWWY0SW5MRDM1RDFQYVNyRGZxR1c3NWJFUFBUT3dqQ00zanBkSEZYbHJyTnl6Mzdoano3NUxsczVjOGlnWmkyTE1MazA5NWZySW5hUkdQQnNTbDQyLVA1SW5tRjlUaGt0ZXVuYkJnYlMwaTlZWk5rZlRzYnJEeWdZY2QyWmxuTU9rWThHcGNaMVl1cldVMnPSAbwBQVVfeXFMT25ZaGI4S2NuUXRCUElWamxvamYxMHE2Y3RXYldiSEtCU0RmeWs4SmRVd2s3Z1ZCd3M2OWFnX3RJQUFQdFNaQTduMnpqRExzb0lyTllzNmZmSGIzS0tmSkhjUjVoRDdrTjAtNElNaWJmNXUzdERXZlN0RkdONlBKbVFWRWFsMmJJOThNWldWZzBPczh4LVdNNmFodGJjODEtVEppMm9kTXNxNHpoVFh1alMxTUN0ZGhEWlFEZ2o?oc=5",
+      "fecha": "2026-12-28T17:55:11.000Z"
+    },
+    {
+      "id": "n-cXVpbmkgNiA2Mi",
+      "titulo": "Quini 6: 62 apostadores ganaron más de $7,6 millones cada uno en el Siempre Sale",
+      "resumen": "Novedad oficial publicada por Diario Mendoza sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "quini6",
+      "etiqueta": "Actualidad",
+      "destacada": false,
+      "fuente": "Diario Mendoza",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNb19qWHJleThteFZGMzItX0x4SWtoRWpIYUQwM1hNaFQ0TmJVSVlwWF9HY3JWbm5DWlRQYWt4dWJ4c2RLNTJoeVlPZGphRXJtcTNqZU1maU1TMWdVY3pySFIydHEtNGdRX1pCc0ZEcjdGaXhoMGVLejMtal9ETW9yZXdMUjlhZG1hbmg4ZjV0ZGpYRmxFR2Nkbk9MeFJjUVY1LWc0bVdZNHJ2WGZLeWpFcE0zMmpZVUhaSVHSAb8BQVVfeXFMTzVYRG51Z1pzUllBVndqS2s5b0s5d1ZkSVdWWkhJTS1WR1I5cVJCNXNaUkR2YTVkVFVzWHktTWQycTU3aWtScjFZUjJqaUN5OHdIVVNfLV9sanhocmJoR0E3UTBXTnJBeXVJWXlUSjNBaElqUDMxSUlaVEJ3bGwzWnJub2xmRjZFUThOWTdSSHlBLU1Nb2ZLbDV0NVlaQk4wTzFPZk0yZUpTZmItUGNSbGJUTlFhTi1Rc1ZhWkltWnM?oc=5",
+      "fecha": "2026-12-28T15:00:00.000Z"
+    },
+    {
+      "id": "n-cXVpbmkgNiBsb3",
+      "titulo": "Quini 6: los resultados y ganadores del domingo 27 de diciembre",
+      "resumen": "Novedad oficial publicada por TN sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "quini6",
+      "etiqueta": "Ganadores",
+      "destacada": false,
+      "fuente": "TN",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPV2Y0NHN1VDJGV2tFREV2TE5UMkYycV9xdTllcDUxZk5KMm9vN28xUnIwUlFtemFGeTRvbU53dlJ6cjI3M2dfcm5GOGVub1JuZ0hWd1VXTk8tYjdPdy1RNmc3a1dCSjZfb0lpV1pKaV9qWFhTV3RfbHI2YXpEZDc0RmlocGJKMjRCRVppR1BTcnFpc3QxczRfQjBldEJUT2tmRmNj0gG3AUFVX3lxTE9uWjZxMVU3dlJ5b2s5bWVtSzE5Z0JCVFNtNGFhXzhCS1ZzT2RtNE5uaWVZVk95cnpsczhuazNKZ2RxSEkzVF85Yzh0NXBPYTQ4TVVLUFJDOTJ4MGN4NDRpMTBQZFpZN1JtUVNUeXI0MTFmdzRFTUFJYXJDWkJkSUZ1M1pjd041MFdXZDFrMHhRTXdIYmtSQUlJRHExRG9JUm11REQ4SW1UOEMyUE0zYUhIaHNCUU9QVQ?oc=5",
+      "fecha": "2026-12-28T13:57:59.000Z"
+    },
+    {
+      "id": "n-Y29udHJvbGEgbG",
+      "titulo": "Controlá los números del Telekino del domingo 27 de diciembre",
+      "resumen": "Novedad oficial publicada por Diario El Sol Mendoza sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
       "categoria": "telekino",
       "etiqueta": "Actualidad",
       "destacada": false,
-      "fuente": "Corrientes Hoy",
-      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNY3ZZVWR6SUp4ZTd5S2NUbzBGaHRRTFYybmdCOS1lRmR4NzFTaUJrQUVYRVQxOU5IQzVhdjVFVkN6VWJqUVJVSVBHY0owd0djaVZ1ckEtcVVUc3BUcFFrVGp4WkVCUWhXWFVtRURIM1FyZHk0aDNicXRDeFhHS1FUMUJtb0gwSWpGSGdQcGhxbzhOTGF2UWhnd0RSVFN0V0RFQnVpYnZjbXBOcnQ3ZTQ2X3A3eG5BN0NtMEpXWU1fbGxmQQ?oc=5",
-      "fecha": "2026-12-28T11:32:12.000Z"
+      "fuente": "Diario El Sol Mendoza",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOMS1uVXhsTmlJZmIzVENReWU1TG5aTzBobG0zRzdCY3hsWmVESXZuVGxJYWNodUlOQlVmckxTQ3FubkhJT1B5cXBPNHdEQzlnQ3pjdGdTdFBVbE5SeV9aVTZNS0VsUmxrTzhnQVpRUUNHbHpYM1o3T01ZT3lOLU5xV19nWV9uem1URFlVWVVfMm55eS1GQXZwZEdn?oc=5",
+      "fecha": "2026-12-28T13:10:48.000Z"
     },
     {
-      "id": "n-cXVpbmkgNiBwb3",
-      "titulo": "Quini 6: pozos mayores vacantes y $9.900 millones para el cierre del año",
+      "id": "n-bG90ZXJpYSBkZS",
+      "titulo": "Lotería de Córdoba invita a vivir una noche mágica con el Gordo de Navidad",
+      "resumen": "Novedad oficial publicada por Canal C sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "especiales",
+      "etiqueta": "Sorteo Especial",
+      "destacada": true,
+      "fuente": "Canal C",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNaFVWWmczWGZtZmhiZ0NnMDlONW5nazRmd0hrSjFTN25LLWhSdDNicGw4NG9faVQxd0VxODJQZkJIeXZzbzBZU01WekNlRUJGY3NWUk1aaXhBNHN3djEwSGxDSm9pOUlyVFBQQTB2VXlUX2Z5Q2Z3Vkkyel9jRENEZnRlNDBhdDRFSTd4QXlmeWs2UGNUS1ZCTEVJZ19Idw?oc=5",
+      "fecha": "2026-12-28T12:31:03.000Z"
+    },
+    {
+      "id": "n-cXVpbmkgNiBvbm",
+      "titulo": "Quini 6: once apostadores de Santa Fe cobraron más de $7,6 millones y el pozo roza los $10.000 millones",
+      "resumen": "Novedad oficial publicada por El Ciudadano sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "quini6",
+      "etiqueta": "Actualidad",
+      "destacada": false,
+      "fuente": "El Ciudadano",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPNGxRTjAyZ0JwbVYxVU1aZS01dXRBOFRHWlg0WXNLV2p3WnJJUFk4MlBaWnFDQ0pfaVlqTkZaRUlxbzZIbHRYX0t0VjNnTWhHVzFVVjRsVEdLbUFuYkllSVhpSm5EZ2NoVW1CM3hqcjR4dGROb285bGEyVWNpODhJdzBKcGxSX2NIcHIzS1dsVDg5ajIyalJsV1NTM1ZWbUU0N29aNS1nY1J1RFVsM1J5UU16NmhqeVpueTNKbkZkQ1VSSUVVZ2fSAcsBQVVfeXFMT3VjTHN4eUsxNGNjcDhfVHpSeDcxbTRyNkJldmZzUmNKRWROQWNlSGl3a19jcUtfR2kxYnRsWHNzT1Y4ZDAxS1N3VEw1dTZja1E0RnB5c3ZaRXVmLXdKYU5uUnNmLURyMHpYellhQURuOGlHa19NODRfbXhRLThzSTROazctNU00V1diUXgzWGY3em9PSk1ITDBaRTAzTFZLSkhTQjdBQXZFc21nN0RfVWQ4MjMtempGOWk5cFY5ZUgxZThOQy10SGlPTzQ?oc=5",
+      "fecha": "2026-12-28T12:22:05.000Z"
+    },
+    {
+      "id": "n-dGVsZWtpbm8gbn",
+      "titulo": "Telekino: números del sorteo 2460 y cuánto paga cada premio - Diario El Norte",
+      "resumen": "Telekino: números del sorteo 2460 y cuánto paga cada premio",
+      "categoria": "telekino",
+      "etiqueta": "Actualidad",
+      "destacada": false,
+      "fuente": "Diario El Norte - San Nicolás",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNaC1tZEhfUXhoeHJ5bGFhQkJLRGtRckVQREFvbjNqdk1DbTZwNkpIMC0tbHd0RTJSSHE1aFdMQnBZZUR1ZFJwQ08xMk5YVGNhVWJhb0dTS0V3MmthYjhSdGRSRlpPMlJKSmNoRGNFSFJuX1F1QU5rRkZLbDdkX2Z1R2UtRC1tMGVZdUtDaHZwS1Yxdw?oc=5",
+      "fecha": "2026-12-28T12:12:14.000Z"
+    },
+    {
+      "id": "n-dW4gYXBvc3RhZG",
+      "titulo": "Un apostador de Gualeguaychú ganó $7,6 millones en el Quini 6",
+      "resumen": "Novedad oficial publicada por R2820 sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "quini6",
+      "etiqueta": "Ganadores",
+      "destacada": false,
+      "fuente": "R2820",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPaVlObVJSZUJJVUstSURXYjIwZFJkeXN3VmYxMGNRelQwYzVOUENQUjNKQ2JiOTV2T1d6dkRTSjg3QmNkSk1ZWXI4aVZfUlI5QTJ1RDNxb0d6T3pkZHRDdFdtSmFuQXI5clQ2M3pPRHk2VDBDUHNvVE5WOTEzQU5WUjZSWUhld2ZnV293Q0I2cDVXQ2QxaVJybkt1YUgxZm1NVE52Q0RXRDRlVXJaUHfSAbMBQVVfeXFMT0RhNXZ5S0lud05MZEN3ZzVMT0RpWktuaXdIeXpjaEVjeEl6U04yQ2lfMzRzVXBRbkZ1Y0dvdk1SckNQZGdtT3lhUFp5aDZtOUo5YjU2dGl6RE5vS0NMQXVRd2pxMTNWc0syaUlHa3M4dnV5YmxobWMzY29XY0Z3ZVZCMU1LNXNrc3NZaVA3cWRhNUlXNXZtRWs3YjBsNi1RSTFTbXhoUExMV3g2MUtkRWMyVDg?oc=5",
+      "fecha": "2026-12-28T12:03:57.000Z"
+    },
+    {
+      "id": "n-cXVpbmkgNiBlbC",
+      "titulo": "Quini 6: el pozo para el sorteo del miércoles llega a $9.900 millones - Diario El Norte",
+      "resumen": "Quini 6: el pozo para el sorteo del miércoles llega a $9.900 millones",
+      "categoria": "quini6",
+      "etiqueta": "Actualidad",
+      "destacada": false,
+      "fuente": "Diario El Norte - San Nicolás",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQRlEzLVBZSGgwLWFvRTZaZjduQjlGWk9KUEpnSlEzVGtKWWJhTm5KRG1sZEdhYVdGN2YxYVpUd2ItRDJma2dITHhrTGRjYUJIRWltVHFzaXAxR21ZOWlMQkx6Q3FhZEZhV21tSHYtSEVCdGlDdEU1LUpMZ2ZGNXpId2MzUkNhTWRhWkFTbGp5UWh4eno0aTVZSXRNeEZrZw?oc=5",
+      "fecha": "2026-12-28T12:03:38.000Z"
+    },
+    {
+      "id": "n-dGVsZWtpbm8gZW",
+      "titulo": "Telekino EN VIVO del domingo 27 de diciembre: controlá tu jugada del sorteo 2460",
+      "resumen": "Novedad oficial publicada por nuevo.santiagodigital.com.ar sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "telekino",
+      "etiqueta": "Actualidad",
+      "destacada": false,
+      "fuente": "nuevo.santiagodigital.com.ar",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQX01yZ25WNGlZamFFNkRrQkhtSmtKemV1Y2s2SVBlUVR3MnQ3WUZxWmFydEZGMDh3T2VXSlYtV2FxWi1FNmxPTHlTVEh4YkJpbC1kQjJUQUdOblFkRlYwYk5va18wQWlHUkg2eUxzemd1TndLbVdlZUppcXM0dHlwVi1qSHoyU1lRam5xX3N5djhpM2p0Qk9zYi1kbnVkeEN5by1YUUZlZWlIMHhDWHloU01ncmRNUmZD?oc=5",
+      "fecha": "2026-12-28T12:00:12.000Z"
+    },
+    {
+      "id": "n-cXVpbmkgNiBsb3",
+      "titulo": "Quini 6: los números ganadores del domingo 27 de diciembre y cuándo es el próximo sorteo",
+      "resumen": "Novedad oficial publicada por Todo Jujuy sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "quini6",
+      "etiqueta": "Ganadores",
+      "destacada": false,
+      "fuente": "Todo Jujuy",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNcU1fd0ZkNFVRRC04b0RfMTBNMm42eXVCM0N0YTVRTDkyUTd1Q0t6TExoWjl0MXNNSWc3MVB5MnhIb2t1UDFZWl9Rc2ZXbHp5Z2N0ZUZJLTJKZTlWVFRHYkVRRkg2bDFQQThsWnFrSndRa2hubFV3azNXbjNpTGt2OUJESm1xSmxRM0xLM0ZlX3N3RDNVZ003X1hXYTVreFR3VkF4OUV6d29YVmlGUF9uMlhRVjMyaHZuMmktYzMzLUTSAcYBQVVfeXFMTXFCZGZZVHFyN2dDUzdETW1vZlBCdUV2amFTODlnNFVqRnFtUTUySENxWXdLWXJKeEl5bXJwN0F4d1dGMzg4Sng2cjc1RWFWNXNlMmtFSXZwSDdjRno4bzQ4ZG5HS2w5MjBWWWFzNzN5UlBLdTdyNFF2a0ZpS045UnJWNnFrQ1Q0RDVwTmNtdjRaTU5yVGdVQVlsZTZzUWJxOFVwT2ZKajk2a2JVbzJpNF9HcVYxeTZTWUpBZzN2UTVXZkNDd213?oc=5",
+      "fecha": "2026-12-28T11:58:34.000Z"
+    },
+    {
+      "id": "n-cXVpbmkgNiBsb3",
+      "titulo": "Quini 6: los tres pozos principales quedaron vacantes y el acumulado llegó a $9.900 millones",
       "resumen": "Novedad oficial publicada por Diario Río Negro sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
       "categoria": "quini6",
       "etiqueta": "Actualidad",
@@ -55,15 +198,15 @@
       "fecha": "2026-12-28T11:00:09.000Z"
     },
     {
-      "id": "n-cXVpbmkgNiB0cm",
-      "titulo": "Quini 6: tras el ganador cordobés, a cuánto se fue el pozo acumulado para el sorteo del domingo 27 de diciembre",
-      "resumen": "Novedad oficial publicada por La Voz del Interior sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "id": "n-cXVpbmkgNiAxMS",
+      "titulo": "Quini 6: 11 santafesinos ganaron más de $7,6 millones y el pozo se acerca a los $10.000 millones",
+      "resumen": "Novedad oficial publicada por Radiofonica 100.7 sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
       "categoria": "quini6",
-      "etiqueta": "Ganadores",
+      "etiqueta": "Actualidad",
       "destacada": false,
-      "fuente": "La Voz del Interior",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNXzU1MU9qWEljaFhkUkFzLV9jUWo1VFNYSGVZN1k1WkNxVlU0cGdrUWVOOVBfbjZDQ3FNMUxDUGFfQzFfcEFwekZDc0dYNTJycFJVZjFtWlNER0htQUdTUEVPbjFsbGV3bEM1Y3ZMMlI0VFB4NlVwSW5SLU94ZG91VWZNOS1BZUV5UmsxaUlGVWI2WUl6NWp1aG0zaVJMU0RwZW5WWXlFb1JndTdWeW5jbV9mT0FSTkE4SXRsdg?oc=5",
-      "fecha": "2026-12-28T10:53:35.000Z"
+      "fuente": "Radiofonica 100.7",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQUGdMZ3h0VXc1dzhsWml4NXV4SW95TDB6RmNVSjlNM2xQcC10ZFR3UUstYU1KNUNnMi1zZW1pWlBkR1F0QTFfNDJ4dDI5enFHczhHZXdyQkF1cVNTWXhsX045REhMbWlseFFkY2pBd0xPTlQ1TC1FdWdJaVliTmQ0X2RBQjVwNzREbUpfdlRBXzlQZmhJVlJBaDNyNHlBeXV6R1o2dkJkWXdsRDNCbzVtNWg1VlhLMllh?oc=5",
+      "fecha": "2026-12-28T10:30:25.000Z"
     },
     {
       "id": "n-cXVpbmkgNiA2Mi",
@@ -86,6 +229,17 @@
       "fuente": "Nueva Rioja",
       "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQYlhlUDNlNjktc1FTWXFUSFU3QjRKWXNBZmZoeVh6NmlkR0ZyWWxnRHJvX2FVSUE5ZlJidG9Vd2tjSDc3REVtLVlIZWlPVzVOOUhEMmlpVUNOZVo1LXdRcGJpUHBKWnFiX0NoOVJQUHFxblBxVVNsNTBycVAxTzZPbXJDa3dfZUpHdmE0azZLYURBS1k3X3BMWm9qdmgyeDBhT0VoOGtnb3hHbUxrVHo2ZjRYN0JiR2VEWHhyd9IBtgFBVV95cUxPOUJnajhOVUxjeDY2dnlxbl9QMS00TDdfdmdKcTdNZGJPbEhSdXU4UU9qZnAxZGdFemJJQ0Zobms0am5jX1RXUHFVSEVjckcwRWFxN1luUTRPZ3J1ZE1SWFctRkNmZUFqQ2NXOXcyWnZUZmZuMUNDZWV1dUJWUE5SbnpBcExkZ2drX3lqQzJMdTRObUdzdmhXU21NWnZLWU5lRDZ6Q280VklLdGsyeUljcDQtbnBoZw?oc=5",
       "fecha": "2026-12-28T10:00:00.000Z"
+    },
+    {
+      "id": "n-cXVpbmkgNiBob3",
+      "titulo": "Quini 6 HOY: los resultados del domingo 27 de diciembre de 2026",
+      "resumen": "Novedad oficial publicada por Lmneuquen.com sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "quini6",
+      "etiqueta": "Actualidad",
+      "destacada": false,
+      "fuente": "Lmneuquen.com",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOTmF4cWFhMmNRNFFIR1dWcmhuY0M4anVQdFkxdE5YMno1MW1pUzh6X2M4Z0lreU40d0Ryc24zN1E3WGZyai1HM1ZHVjQzeXZoUFFJUW5FNVIxS1F3dVVBdnVvTFN5azQ3OGxDZGZuWDJoY3ZXbkJESnVBWGc1bVJrXzZ4UzNIRUdqZnBJckh2Q2RySHQ1dEhEc0N3amTSAaIBQVVfeXFMTkprTGt6bnVGZFpad1RxbVJNdk9xLWdHaHpONUlGaUJqZmt3Vk1YOEx5WGtwNlJUQnE2dmhQbkZPVkRSYVg0MnNUU0kzTHVrSkpMRjJLLV9Pb0RBckxwZEhVbWRoMXhsNFd6ek5FN3gwZTB2XzhRdHhCcnJRUUZKalBjdURVckJjX0MybWM3Q1diNHNKUk9TWTZFWDFlcjlVbkl3?oc=5",
+      "fecha": "2026-12-28T09:45:00.000Z"
     },
     {
       "id": "n-cXVpbmkgNiB0b2",
@@ -119,160 +273,6 @@
       "fuente": "El Sol de San Juan",
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPc3pVak1Md2FockFMWTEwNDQ2dUxuMjZ6eUVQaWcwaU0zUGVKb01uLWhscjVzOVlmZWxKOVFHRmFsMU9DalpodnFhNFBub3JwNV9UbmhocXkzOGNvanBYTWdnSGE4bVRFeURLSl94RGdsTHUyTmxYU3ZaYXBEZlJIT0NDMXgtejd6b2szUmN6Z0tqUXRDYTVjcTJwY1FGWHhTWG11cHVmYnZ2MmlfRUVDcHRyVnN2aFnSAbwBQVVfeXFMTmJXTFdfT0RhMW5KUHdTMTZieEdNd0QtV09kU2JyZkk0TUN2UzRra1Z3aHFDblNON3VJd0RYYlZZcnZLTERzNEdrUlRIWWtGcWZBNm9Ndk1wNmMzckxXSkcxYXhFdEdjRThoV0dNZ19UOURJbDE0dVBXRHE0SWxvRy1vRTI2VE5nRE5RczNrcllmMlRoRmRCOGo3enpBUzE0NXY4ZjM1dGhsSm1rSXFWc3M0a1BTS0R4M0JWc3A?oc=5",
       "fecha": "2026-12-28T05:38:19.000Z"
-    },
-    {
-      "id": "n-cXVpbmkgNiA2Mi",
-      "titulo": "Quini 6: 62 apostadores ganaron más de $7,6 millones y tres modalidades quedaron vacantes",
-      "resumen": "Novedad oficial publicada por Info del Estero sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "quini6",
-      "etiqueta": "Actualidad",
-      "destacada": false,
-      "fuente": "Info del Estero",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQUUdSYnVjMEpVYVo0Uml4WTJVUU5TNUtDbkpBcEhFbHJWVnljV2dtVzB6Tnl0SWNnMHo2NWp0VDZlbXdUR3JmUkFDeTJaeGQ2NU00M0xoeTkxWkpydGpqZHpWR1dJa2F2NG1tNENiV2h0Tm82ZU0zLWtDVTdxUnB6OVJSakNBWTlSZ1BjZ1ZiQmlXVHJSN0hiS1Y2NEJrYUVmNTRBYVBpQ0dSd3ZpdW1vTl9sTUx2SHotcERvUEJXVFlTUFllcHc?oc=5",
-      "fecha": "2026-12-28T02:55:15.000Z"
-    },
-    {
-      "id": "n-bG9zIG51bWVyb3",
-      "titulo": "Los números ganadores del Quini 6",
-      "resumen": "Novedad oficial publicada por Sin Mordaza sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "quini6",
-      "etiqueta": "Ganadores",
-      "destacada": false,
-      "fuente": "Sin Mordaza",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQMnoxY3d0RHlaZE9VdkJ0Z3BHd2ppUDR1RWllaEh5bF9WOE1BYVlXeHBzLXJyaV9mYkdibml6Q2ZrWGc5RkZ5WjItU092UjI5RXR1TUZNdEE4OTlMR1MxM2ltbFZxdzJUSTB2cFFvMGVqeUlDYzRfZFhCMk5Zb1pYX0NzeEM4OUk?oc=5",
-      "fecha": "2026-12-28T02:41:52.000Z"
-    },
-    {
-      "id": "n-cXVpbmkgNiBzb3",
-      "titulo": "Quini 6 sorteo 3438: los grandes pozos quedaron vacantes, pero hubo 62 ganadores",
-      "resumen": "Novedad oficial publicada por Villa María VIVO sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "quini6",
-      "etiqueta": "Ganadores",
-      "destacada": false,
-      "fuente": "Villa María VIVO",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPa3BjQXd6VVVUYnZkdndPblQ0T1oyWFh1d1ZBTlMzQjN0c1BBXzRrbXV6RU5qUXNrZlltUjgzdTk1RG5LNFhoQ0VwU3FLTnlYeFYzc2dtZTk1U2dNLVRDdXBxS1dDTGFVRkJWRmVPREhfM3llQzVHT2dwSzB5dnc2YklUcmprT190SnBZ?oc=5",
-      "fecha": "2026-12-28T01:56:42.000Z"
-    },
-    {
-      "id": "n-cmVzdWx0YWRvcy",
-      "titulo": "Resultados del Telekino 2.460: pozo vacante y acumulación de $1.700 millones",
-      "resumen": "Novedad oficial publicada por Cadena 3 Argentina sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "telekino",
-      "etiqueta": "Actualidad",
-      "destacada": false,
-      "fuente": "Cadena 3 Argentina",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPaEhSY3FwUVRfbDVJMEc2dVNUbk83VVN4V3huM2xQNjBaSEtkeWpURk9sMEdKdW5WNUlKUlVnWjNNUXphQnIyaUFHQmhKNllmZ2xBdVZXelUzMnB1bzJybU1vOHIycFBpazBkWXV6Q1R6LTV0NVFzbTIzWGdHMjFHUy1MQ0xjMkc5aVVSamU0Vktvcy1vS0hJcmxBWFAzaTMwWDdfMUR0N3R6VVJLZ1o5REpyc3N6Rlh2SjB4c9IBwgFBVV95cUxORzcxamNrT19qeWZlTVlTMDh2dkh6OVRqc0pYdGdwMzZIaldFbGJud0JXVWRjalJzRXY2SVJ0cFZyRWVrdkwtRjFlV1NVLVBaeE1henhKREpDSFlPTWhzSzF5NUUxaXZHN1h5SFhneFBxY2F3SEN5S2p1Z0dSUUxVeXFOTVYzWGQ3ckhSbm1icVFDY0xNR2YxVEEwaTdjdFplSnBFRTdSQTVvVjd1TElmYWpPWklPNzROSm1TanctaFRuUQ?oc=5",
-      "fecha": "2026-12-28T01:31:17.000Z"
-    },
-    {
-      "id": "n-YSBjdWFudG8gYX",
-      "titulo": "A cuánto asciende el fabuloso pozo acumulado para el próximo sorteo del Quini 6",
-      "resumen": "Novedad oficial publicada por El Litoral sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "quini6",
-      "etiqueta": "Actualidad",
-      "destacada": false,
-      "fuente": "El Litoral",
-      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPOVFUbE5pRlIyQ3FQUm41TFJSRnYwWEpaYkVuUUlfR2VxaWhOd3BaclFaLWw1eDdvdXBqb2lzSlpLMVdoZl9CNVJVdzM1TkdKMzlzdWNIOUs4Yy1kQ3dVOVNaV1NxSkwtZ3FfY0V5VGt3d3U3WXRJS3dmUkZCVlVhMm53YS1GTW1zOExyZHhBM0R6YnV1d3lLQi1wZ1d4OUJVUENyY05fRG9PRTZhZ0FCd2wtRkduUDZLY01FTXphRUNWaDRLQlBrX2g3R3loVGo4WmxMT0ZkNEw5dw?oc=5",
-      "fecha": "2026-12-28T01:29:58.000Z"
-    },
-    {
-      "id": "n-cXVpbmkgNiBob3",
-      "titulo": "Quini 6 hoy: resultados del sorteo 3.438 del domingo 27 de diciembre",
-      "resumen": "Novedad oficial publicada por Agencia Noticias Argentinas sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "quini6",
-      "etiqueta": "Actualidad",
-      "destacada": false,
-      "fuente": "Agencia Noticias Argentinas",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQRXI2aXVmdG5nRTY2bHlaOVJLeWtnQ0YtRDM4QUZpSmV5aTVHaC1pYXdHTkplc0thNkxnTE1xS2VobGxzcEdnTnpWZzQ5aGhnWnJEbzViYW9GeU5lRTM2Z2ZtWTRPcUZpb01sNllVZURLM21NN3FEazlHOHlVdjEtVEZUc2F5NlNvc1lHUDl3NHJFWHpvWnBkY2RNZ2RhYmViT3pZeWtUMFNoQ3A3bTVwLURQOFdGMm9NTTBJaF9KLUEyeXhUZUJIby1jSVFsVXfSAd4BQVVfeXFMTzJxSnpvbTQ5Y3YxVl9EeDl0SWpjU1RTWlNETnVuUXY0eGdBck9FRGMtWV9tMjFDUS1UZ1J3UHg1ZTJ5UmRVWkRYNks3eEx2Zjd3V3ZXSWRQU241NmRGRGl3cGx2Nk9kY09lMmdtWEUyVHRieXB6R1loWjljVFdVWGtUR2kzaml2bGQtNjJSQlhqc2IybnRNcDlfOWF1a0VMWWRSSG5ZSXJUUWhvendpRlVXUHlVQXZfdnB5b2pYVVQ0YlRfMWV3TjJZLWtTTElqVVdVVDV0NG9CcFVNV2Vn?oc=5",
-      "fecha": "2026-12-28T01:19:04.000Z"
-    },
-    {
-      "id": "n-dGVsZWtpbm8gaG",
-      "titulo": "Telekino hoy: resultados del sorteo 2.460 del domingo 27 de diciembre",
-      "resumen": "Novedad oficial publicada por Agencia Noticias Argentinas sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "telekino",
-      "etiqueta": "Actualidad",
-      "destacada": false,
-      "fuente": "Agencia Noticias Argentinas",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOaVZyeTlWME94eTQyR2gteV9pdElCNG1tUV9SWTE4S1g0Q2xNNjc3QTQ1cDhRSEhfeFJBM2ZPZzRta0JSeVlWLVRla1dsb1VhWEdqVnVDQm9nY05PdVdEMXNSX2Q4aU50UmV4U3c1czJiRGttSlVLdV9RenVZYXBJSUhHNW91OWcxcW1tZDNLVDhWZ1RwZ1Z1aXh3bUtsMTBFUm90Vkd0MW5DV0xmNDhjM0l0SG1DMjBmd3ZRV2VlVWQ0S3JrS3lTVkJZRlQ5TDB30gHfAUFVX3lxTE56RGozMFZhY2o2Smd3ckgzVlhFa3RBX2tCN0kteVdVdWZQYS1yU2NrN28tVWJaRi1Hajh2ZE9lVVk0bk5tOUtTMmZIa1dMX2kzQmU5dmw1eTBQY0R2dG5hYUw3T2h6UlcxMFFDb0FVUENzcXhOTFpnWk5UVUlVUXdIWlNQOFlEV2wxVUl0NlRmaU9LTWU0c0ZZRXhhcVJpRTJVVE9IWnNfZTBXR1pJa1RjVVctVzRJVTkzWF9QeE5yR3EyYzQyUG5YLXAwcnlHT2xqR2Z4dWROYTY2VDhNdDg?oc=5",
-      "fecha": "2026-12-28T01:19:04.000Z"
-    },
-    {
-      "id": "n-bGEgc3VlcnRlIH",
-      "titulo": "¡La suerte sigue buscando dueño! El próximo domingo el Brinco sortea $1.100 MILLONES",
-      "resumen": "Novedad oficial publicada por Loteria de Santa Fe sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "brinco",
-      "etiqueta": "Actualidad",
-      "destacada": false,
-      "fuente": "Loteria de Santa Fe",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPRlJ5VHBTWTVkalJTMFdkVzNmZjhoa3cwcDhxbk5xamRiaVVHQXJKMk02Q2kzQ1U1aEItaVkzekxuWm5xRC13REoxeXhpR3RJeV9LZ1BiTFcyRWh1bThQSWYzelo1SG9wd1pLbDVTNUlaU2RSalR5U0trT0FYem8zcXZ5SkFEbFVZMlUtOUtjZ0JEc1dPenVyWG5zd0E2S0NrY3dlYXRUc3ZVS2dQaVUzSFNYSmk4TG8?oc=5",
-      "fecha": "2026-12-28T00:50:22.000Z"
-    },
-    {
-      "id": "n-cXVpbmkgNiA2Mi",
-      "titulo": "Quini 6: 62 apostadores ganaron más de $7 millones en el Siempre Sale y cinco son de Entre Ríos",
-      "resumen": "Novedad oficial publicada por Elonce.com sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "quini6",
-      "etiqueta": "Actualidad",
-      "destacada": false,
-      "fuente": "Elonce.com",
-      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQRUMycHFwbC1CRWs3SnlGRDdQNEFJRW5SN2w5bGRrVkVmei1QMVRJTkNsTFJHM1B5dnp2QmhRbkZWRkpWdnNZRXRSdzVOSWhSVGxSM3hBaWdtcW1fVFJIUVhIejNSTnNXeko2aFVHVnZGSFBaYVZ3R09Mb0VoQTRpSnpkZXVWck9ZQUx6Z293MS1YNkdmLXpGS3F3RnRCdC1jTjZzUzNodnA5OUJ4b2FQZERvQlA4ODJWdmtIUUZ1cF9WMkJGTG4yUdIBwgFBVV95cUxNS2lQUEdENzVZeGRSUU1rcmVDanUyR09JQVVkZjYwcFM4dkJtVDg3R1VmMlRlRVB1S1lvOGU3RlVyZEpGOXZET2V4MnRXa3NXNENlVHoySE1aajRNbVRLUGx6N0d1VzVJVXpKNl92bWNkcUhPMzhVc2lfUjdjamdfQ1d6MW9KTDVhdk5tR1lyWWZhcWJ2ZkFNR01rVUNzOGxVSDNrMkdkQUh1QzBUMXEta2NlSjA0dWRzQUQ4dDRVZG1SUQ?oc=5",
-      "fecha": "2026-12-28T00:30:07.000Z"
-    },
-    {
-      "id": "n-cXVpbmkgNiBob3",
-      "titulo": "Quini 6 HOY: los resultados del domingo 27 de diciembre de 2026",
-      "resumen": "Novedad oficial publicada por Lmneuquen.com sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "quini6",
-      "etiqueta": "Actualidad",
-      "destacada": false,
-      "fuente": "Lmneuquen.com",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOTmF4cWFhMmNRNFFIR1dWcmhuY0M4anVQdFkxdE5YMno1MW1pUzh6X2M4Z0lreU40d0Ryc24zN1E3WGZyai1HM1ZHVjQzeXZoUFFJUW5FNVIxS1F3dVVBdnVvTFN5azQ3OGxDZGZuWDJoY3ZXbkJESnVBWGc1bVJrXzZ4UzNIRUdqZnBJckh2Q2RySHQ1dEhEc0N3amTSAaIBQVVfeXFMTkprTGt6bnVGZFpad1RxbVJNdk9xLWdHaHpONUlGaUJqZmt3Vk1YOEx5WGtwNlJUQnE2dmhQbkZPVkRSYVg0MnNUU0kzTHVrSkpMRjJLLV9Pb0RBckxwZEhVbWRoMXhsNFd6ek5FN3gwZTB2XzhRdHhCcnJRUUZKalBjdURVckJjX0MybWM3Q1diNHNKUk9TWTZFWDFlcjlVbkl3?oc=5",
-      "fecha": "2026-12-28T00:27:00.000Z"
-    },
-    {
-      "id": "n-dGVsZWtpbm8gc2",
-      "titulo": "Telekino, sorteo del domingo 27 de diciembre",
-      "resumen": "Novedad oficial publicada por entreriosya sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "telekino",
-      "etiqueta": "Actualidad",
-      "destacada": false,
-      "fuente": "entreriosya",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBKMlFOaXUyV3piaUVZV0NndnREMDZxRmhidGgyT3d2d25mUEZlcUo2eVI2LU9oMGJFMEpJSm1Xdk93SEVlREo4UmhFb2dhZE5nY2F5Z2V2SXZmd0VTWEdjekR2YXItdXNXVDdDNDlKYTBHLVdUV1AzY1lwaw?oc=5",
-      "fecha": "2026-12-28T00:09:20.000Z"
-    },
-    {
-      "id": "n-YnJpbmNvIHJlc3",
-      "titulo": "Brinco: resultados del sorteo 1386 del domingo 27 de diciembre",
-      "resumen": "Novedad oficial publicada por Diario UNO sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "brinco",
-      "etiqueta": "Actualidad",
-      "destacada": false,
-      "fuente": "Diario UNO",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPUXpJQjFaTndDX3RlVUg4UGRTQ3UwT2ltVjQ0Qzd6N20wbkJFVWhicUY4Z0ota2o4Z0thVktONzNFU2VXX045Q0hPZ0ZfZjJuTENOeHFTMWVSbUFUTy10a1NtOElOdzNrYkkyZm1scEYzazgzcXFwbGVoUWhrUVhMdjJIQjlOWkZsMEE5NHJyT25KNEFCQ0I0QVdiSlItSy1jck1xQXlpX3HSAa4BQVVfeXFMT1lWOHdESHFfaVZnS1hVbklxby0tNDZXQ1k2eC1YUFBoeHRxT1B4WjZaM2ZNdUZvM0ZqM0J6WGttckh4WlJJZjR2QmQ2SS1nMzRGUnFmUUEwUjFKeEJFVUpCOFhhUmUyLW83OTVJaDZCQzgzb3JxWHVHek43VkJoT2MtY1daVUdFMjVMaGxyUG90UXNULTVxbTRsbEo4M3h6Zl9YeFVtTDJiS0FlZV9n?oc=5",
-      "fecha": "2026-12-28T00:09:00.000Z"
-    },
-    {
-      "id": "n-cXVpbmkgNiBsb3",
-      "titulo": "Quini 6: los números ganadores del sorteo 3.438 de este domingo 27 de diciembre diciembre 2026",
-      "resumen": "Novedad oficial publicada por Canal Showsport sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "quini6",
-      "etiqueta": "Ganadores",
-      "destacada": false,
-      "fuente": "Canal Showsport",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQUWZaOVpETjN0ZjRHVDlucVBaa2VudjNuckZYRFZtZG8zMF9HVEJReFQwRjRQTWxyYmhOaUpPY0RwTmlzRWMzOXA5amdzcDJ1THZWR0xHSEJKc1Q0V2hoNVAzMGRpWHgtVXlLWWxXRjA1aTk2UDFkNk1XZkM4WVlacHlmejhJeXlKaFFFb2EtNzNRcmtfR3lGc1ppeHhSSk4xRnkxVXRHODlFQlo1a0E?oc=5",
-      "fecha": "2026-12-28T00:08:16.000Z"
-    },
-    {
-      "id": "n-cmVzdWx0YWRvcy",
-      "titulo": "Resultados del Brinco hoy: los números ganadores del sorteo 1386 del domingo 27 de diciembre",
-      "resumen": "Novedad oficial publicada por Sitio Andino sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "brinco",
-      "etiqueta": "Ganadores",
-      "destacada": false,
-      "fuente": "Sitio Andino",
-      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPQUM3bmpHeFZXeHJhdkhhVndOeFRBWDBtMnFVYnFYZVpkWHJLdDdOTjZMWm5ZSk9BWGVrSDV0MFlLMkNfeG1LRzRUWGtRMGFCSXZXTnJzdW1CdkpTaE01d1lUcnJWaGVOcDhOWFh1UmxxLVRpN0FjX0FMWjVPX1hpZl93b0hWWEVNTDhNd1lka3h1UVloZGtiOTMxU09QdHp2Tmg1YVZ1YWFMVVREQkdZalp6dkR3OWJSRnFIX0c4UzktUFRaNjZXWWotOTN3dFQ0RzRZ0gHYAUFVX3lxTFBuODBzZ0JsX2VSdGdWVmhtNzR3VlJvcllkMGdwa2s3dktGR3NZbHdmQWZCV0ZQVFE3Mll1OTJXb1RsUlZ6YTU0RldNc29PQTR4aXczYlBrRXFHVnN1MHRPNUxlMW8wbkNBMlpQTmdZdllQSGdzSnJTVUhXM3NqVUp6bnlBUWZaTHQ1ckg3T29OaU1FYmhsTlFhNnczUmpKTG9xNElfbEZlWE9UTzczb0hlX0prbEdQbTQ2NGo2b0V0dnhOcUtwb29tOUE0aWZ5Y2E3amNfNE1JVw?oc=5",
-      "fecha": "2026-12-28T00:07:00.000Z"
     }
   ]
 }
