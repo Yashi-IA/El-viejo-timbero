@@ -1,5 +1,5 @@
 {
-  "actualizadoEl": "2026-12-29T22:51:17-03:00",
+  "actualizadoEl": "2026-12-30T03:19:28-03:00",
   "poceados": {
     "quini6": {
       "nombre": "Quini 6",
@@ -3717,20 +3717,20 @@
               {
                 "aciertos": "8 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 301.265.556,00",
+                "pozo": "$ 301.265.556",
                 "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "7 aciertos",
                 "ganadores": 2,
-                "pozo": "$ 8.016.084,00",
-                "premioIndividual": "$ 8.016.084,00"
+                "pozo": "$ 8.016.084",
+                "premioIndividual": "$ 8.016.084"
               },
               {
                 "aciertos": "6 aciertos",
                 "ganadores": 38,
-                "pozo": "$ 43.182,00",
-                "premioIndividual": "$ 43.182,00"
+                "pozo": "$ 43.182",
+                "premioIndividual": "$ 43.182"
               }
             ]
           }
@@ -4292,26 +4292,26 @@
               {
                 "aciertos": "8 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 412.025.415,00",
+                "pozo": "$ 412.025.415",
                 "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "7 aciertos",
                 "ganadores": 6,
-                "pozo": "$ 2.000.000,00",
-                "premioIndividual": "$ 2.000.000,00"
+                "pozo": "$ 2.000.000",
+                "premioIndividual": "$ 2.000.000"
               },
               {
                 "aciertos": "6 aciertos",
                 "ganadores": 117,
-                "pozo": "$ 50.000,00",
-                "premioIndividual": "$ 50.000,00"
+                "pozo": "$ 50.000",
+                "premioIndividual": "$ 50.000"
               },
               {
                 "aciertos": "5 aciertos",
                 "ganadores": 1160,
-                "pozo": "$ 5.000,00",
-                "premioIndividual": "$ 5.000,00"
+                "pozo": "$ 5.000",
+                "premioIndividual": "$ 5.000"
               }
             ]
           },
@@ -4341,7 +4341,7 @@
             ],
             "premios": [
               {
-                "aciertos": "8 aciertos",
+                "aciertos": "6 aciertos",
                 "ganadores": 67,
                 "pozo": "$ 202.469,10",
                 "premioIndividual": "$ 202.469,10"
@@ -4376,26 +4376,26 @@
               {
                 "aciertos": "8 aciertos",
                 "ganadores": "Vacante",
-                "pozo": "$ 40.000.000,00",
+                "pozo": "$ 40.000.000",
                 "premioIndividual": "Vacante"
               },
               {
                 "aciertos": "7 aciertos",
                 "ganadores": 7,
-                "pozo": "$ 700.000,00",
-                "premioIndividual": "$ 700.000,00"
+                "pozo": "$ 700.000",
+                "premioIndividual": "$ 700.000"
               },
               {
                 "aciertos": "6 aciertos",
                 "ganadores": 115,
-                "pozo": "$ 30.000,00",
-                "premioIndividual": "$ 30.000,00"
+                "pozo": "$ 30.000",
+                "premioIndividual": "$ 30.000"
               },
               {
                 "aciertos": "5 aciertos",
                 "ganadores": 1067,
-                "pozo": "$ 5.000,00",
-                "premioIndividual": "$ 5.000,00"
+                "pozo": "$ 5.000",
+                "premioIndividual": "$ 5.000"
               }
             ]
           }
@@ -7175,6 +7175,7 @@
             "nombre": "Nocturna",
             "hora": "21:00",
             "sorteo": 0,
+            "letras": "F-P-W-Y",
             "extracto": [
               "6527",
               "1454",
@@ -11307,6 +11308,33 @@
               "6635",
               "3543",
               "2186"
+            ]
+          },
+          "turista": {
+            "nombre": "Turista",
+            "hora": "22:15",
+            "sorteo": 0,
+            "extracto": [
+              "7088",
+              "1431",
+              "4559",
+              "6651",
+              "5101",
+              "6997",
+              "6466",
+              "7772",
+              "5192",
+              "6223",
+              "0312",
+              "1600",
+              "4412",
+              "6402",
+              "4950",
+              "2535",
+              "4482",
+              "0378",
+              "9338",
+              "9459"
             ]
           }
         }
