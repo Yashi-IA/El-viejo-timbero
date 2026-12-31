@@ -8,16 +8,23 @@ on:
       - 'scripts/actualizar-sorteos.mjs'
       - '.github/workflows/actualizar-sorteos.yml'
   schedule:
-    # Cada 30 min durante la jornada de sorteos AR (10:12 a 01:42 AR del día siguiente)
-    - cron: '12,42 13-23 * * *'
-    - cron: '12,42 0-4 * * *'
+    # Cada 30 min durante la jornada de sorteos AR (10:05 a 00:35 AR del día siguiente) + reintentos tardíos
+    # Se usan minutos desplazados (5,35 / 15) para reducir demoras y drops del scheduler de GitHub Actions
+    - cron: '5,35 13-23 * * *'
+    - cron: '5,35 0-3 * * *'
+    - cron: '15 4,6 * * *'
 
 permissions:
   contents: write
 
+concurrency:
+  group: actualizar-sorteos-datos
+  cancel-in-progress: false
+
 jobs:
   actualizar-datos:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Descargar repositorio (main)
         uses: actions/checkout@v4
@@ -108,7 +115,11 @@ jobs:
             echo "Sin cambios en resultados.json ni resultados.dat dentro del worktree."
           else
             git commit -m "chore(datos): actualizar resultados oficiales [skip netlify] [skip ci]"
-            git push origin datos
+            if ! git push origin datos; then
+              git fetch origin datos
+              git rebase --autostash origin/datos || true
+              git push origin datos
+            fi
             curl -sS "https://purge.jsdelivr.net/gh/Yashi-IA/El-viejo-timbero@datos/resultados.json" || true
             curl -sS "https://purge.jsdelivr.net/gh/Yashi-IA/El-viejo-timbero@datos/resultados.dat" || true
           fi

@@ -305,9 +305,15 @@ function getMaxDataFreshnessKey(data) {
   }
 
   let maxQuinielaDate = '';
+  let totalQuinielaTurnos = 0;
   for (const p of Object.values(data?.quinielas || {})) {
-    for (const f of Object.keys(p?.fechas || {})) {
+    for (const [f, turnosObj] of Object.entries(p?.fechas || {})) {
       if (f > maxQuinielaDate) maxQuinielaDate = f;
+      for (const t of Object.values(turnosObj || {})) {
+        if (Array.isArray(t?.extracto) && t.extracto.length === 20) {
+          totalQuinielaTurnos += 1;
+        }
+      }
     }
   }
 
@@ -331,6 +337,7 @@ function getMaxDataFreshnessKey(data) {
     poceadoCompleteness,
     maxQuinielaDate,
     latestDateTurnosCount,
+    totalQuinielaTurnos,
     ts
   };
 }
@@ -342,6 +349,7 @@ function compareResultadosFreshnessDesc(a, b) {
   if (kb.sumPoceadoSorteos !== ka.sumPoceadoSorteos) return kb.sumPoceadoSorteos - ka.sumPoceadoSorteos;
   if (kb.maxQuinielaDate !== ka.maxQuinielaDate) return kb.maxQuinielaDate.localeCompare(ka.maxQuinielaDate);
   if (kb.latestDateTurnosCount !== ka.latestDateTurnosCount) return kb.latestDateTurnosCount - ka.latestDateTurnosCount;
+  if (kb.totalQuinielaTurnos !== ka.totalQuinielaTurnos) return kb.totalQuinielaTurnos - ka.totalQuinielaTurnos;
   if (kb.poceadoCompleteness !== ka.poceadoCompleteness) return kb.poceadoCompleteness - ka.poceadoCompleteness;
   return kb.ts - ka.ts;
 }

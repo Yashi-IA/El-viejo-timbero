@@ -47,34 +47,56 @@ function getIsoAR() {
 
 // --- Fetch HTTP resiliente con decodificación correcta (UTF-8 / ISO-8859-1) ---
 
-async function fetchHtml(url, timeoutMs = 18000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const res = await fetch(url, {
-      headers: {
-        'User-Agent': UA,
-        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-        'Accept-Language': 'es-AR,es;q=0.9,en;q=0.5',
-        'Cache-Control': 'no-cache'
-      },
-      redirect: 'follow',
-      signal: controller.signal
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status} en ${url}`);
-    const ct = (res.headers.get('content-type') || '').toLowerCase();
-    const buf = Buffer.from(await res.arrayBuffer());
-    if (ct.includes('iso-8859-1') || ct.includes('windows-1252')) {
-      return new TextDecoder('latin1').decode(buf);
+async function fetchHtml(url, timeoutMs = 18000, maxRetries = 2) {
+  let lastErr = null;
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, {
+        headers: {
+          'User-Agent': UA,
+          'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+          'Accept-Language': 'es-AR,es;q=0.9,en;q=0.5',
+          'Cache-Control': 'no-cache'
+        },
+        redirect: 'follow',
+        signal: controller.signal
+      });
+      if (!res.ok) {
+        const err = new Error(`HTTP ${res.status} en ${url}`);
+        if (attempt < maxRetries && (res.status === 429 || res.status >= 500)) {
+          lastErr = err;
+          await new Promise(r => setTimeout(r, 800 * (attempt + 1)));
+          continue;
+        }
+        throw err;
+      }
+      const ct = (res.headers.get('content-type') || '').toLowerCase();
+      const buf = Buffer.from(await res.arrayBuffer());
+      if (ct.includes('iso-8859-1') || ct.includes('windows-1252')) {
+        return new TextDecoder('latin1').decode(buf);
+      }
+      const utf8 = buf.toString('utf8');
+      if (/charset=["']?\s*(iso-8859-1|windows-1252)/i.test(utf8.slice(0, 2000))) {
+        return new TextDecoder('latin1').decode(buf);
+      }
+      return utf8;
+    } catch (err) {
+      lastErr = err;
+      if (attempt < maxRetries) {
+        const statusMatch = String(err?.message || '').match(/^HTTP (\d{3})\b/);
+        if (!statusMatch || Number(statusMatch[1]) === 429 || Number(statusMatch[1]) >= 500) {
+          await new Promise(r => setTimeout(r, 800 * (attempt + 1)));
+          continue;
+        }
+      }
+      throw err;
+    } finally {
+      clearTimeout(timer);
     }
-    const utf8 = buf.toString('utf8');
-    if (/charset=["']?\s*(iso-8859-1|windows-1252)/i.test(utf8.slice(0, 2000))) {
-      return new TextDecoder('latin1').decode(buf);
-    }
-    return utf8;
-  } finally {
-    clearTimeout(timer);
   }
+  throw lastErr || new Error(`Fallo al consultar ${url}`);
 }
 
 // --- Utilidades de texto, fechas y normalización ---
@@ -2123,8 +2145,74 @@ function normalizeQuinielaExtracto(results) {
   return out;
 }
 
+const MAX_QUINIELA_DATES = 15;
+
+function sanitizeQuinielaTurno(turnoObj) {
+  if (!turnoObj || typeof turnoObj !== 'object') return null;
+  const extracto = normalizeQuinielaExtracto(turnoObj.extracto);
+  if (!extracto) return null;
+  const clean = {
+    nombre: String(turnoObj.nombre || '').trim(),
+    hora: String(turnoObj.hora || '').trim(),
+    sorteo: Number(turnoObj.sorteo || 0) || 0,
+    ...(turnoObj.letras ? { letras: String(turnoObj.letras).trim() } : {}),
+    extracto
+  };
+  return clean;
+}
+
+function sanitizeQuinielaData(quinielas) {
+  let fixed = false;
+  if (!quinielas || typeof quinielas !== 'object') return false;
+  const allowedProvKeys = new Set(['nombre', 'fuente', 'fuenteUrl', 'fechas']);
+  for (const [, prov] of Object.entries(quinielas)) {
+    if (!prov || typeof prov !== 'object') continue;
+    if (!prov.fechas || typeof prov.fechas !== 'object') {
+      prov.fechas = {};
+      fixed = true;
+    }
+    // Rescatar turnos válidos que hayan quedado en claves YYYY-MM-DD sueltas fuera de prov.fechas
+    for (const k of Object.keys(prov)) {
+      if (allowedProvKeys.has(k)) continue;
+      if (isValidIsoDate(k) && prov[k] && typeof prov[k] === 'object') {
+        prov.fechas[k] = prov.fechas[k] || {};
+        for (const [tKey, tVal] of Object.entries(prov[k])) {
+          const cleanT = sanitizeQuinielaTurno(tVal);
+          if (cleanT && !prov.fechas[k][tKey]) {
+            prov.fechas[k][tKey] = cleanT;
+          }
+        }
+      }
+      delete prov[k];
+      fixed = true;
+    }
+    // Limpiar claves extra dentro de cada turno (ej. "cabeza")
+    for (const fecha of Object.keys(prov.fechas)) {
+      if (!isValidIsoDate(fecha) || !prov.fechas[fecha] || typeof prov.fechas[fecha] !== 'object') {
+        delete prov.fechas[fecha];
+        fixed = true;
+        continue;
+      }
+      const dayObj = prov.fechas[fecha];
+      for (const tKey of Object.keys(dayObj)) {
+        const prevT = dayObj[tKey];
+        const cleanT = sanitizeQuinielaTurno(prevT);
+        if (!cleanT) {
+          delete dayObj[tKey];
+          fixed = true;
+        } else if (JSON.stringify(prevT) !== JSON.stringify(cleanT)) {
+          dayObj[tKey] = cleanT;
+          fixed = true;
+        }
+      }
+    }
+  }
+  return fixed;
+}
+
 function mergeQuinielaTurnos(prov, parsedTurnos) {
   let updated = false;
+  prov.fechas = prov.fechas || {};
   for (const item of parsedTurnos) {
     if (!isValidIsoDate(item.fecha)) continue;
     prov.fechas[item.fecha] = prov.fechas[item.fecha] || {};
@@ -2143,9 +2231,9 @@ function mergeQuinielaTurnos(prov, parsedTurnos) {
     }
   }
 
-  // Asegurar que las fechas estén ordenadas y limitar a las 10 más recientes
+  // Asegurar que las fechas estén ordenadas y limitar a las MAX_QUINIELA_DATES más recientes
   const sortedDates = Object.keys(prov.fechas).filter(isValidIsoDate).sort();
-  const keptDates = sortedDates.slice(-10);
+  const keptDates = sortedDates.slice(-MAX_QUINIELA_DATES);
   const nextFechas = {};
   for (const d of keptDates) {
     nextFechas[d] = prov.fechas[d];
@@ -2626,6 +2714,10 @@ async function main() {
   const data = JSON.parse(raw);
   const beforeSnapshot = JSON.stringify({ poceados: data.poceados, quinielas: data.quinielas });
 
+  if (sanitizeQuinielaData(data.quinielas)) {
+    console.log('[SANEAMIENTO] Se corrigieron claves espurias o turnos inválidos en quinielas.');
+  }
+
   for (const [k, g] of Object.entries(data.poceados || {})) {
     sanitizeExistingGameData(k, g);
     if (isStaleOrInconsistentPozo(k, g, g.pozoProximo, g.ultimo, false)) {
@@ -2726,6 +2818,7 @@ export {
   parseClarinPoceadoFromHtml,
   parseQuinielaFromLaNacionHtml,
   parseQuinielaFromLoteriasMundialesHtml,
+  sanitizeQuinielaData,
   mergeQuinielaTurnos,
   archiveIfNewDraw,
   runBestSource
