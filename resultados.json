@@ -1,12 +1,12 @@
 {
-  "actualizadoEl": "2026-12-30T22:50:00-03:00",
+  "actualizadoEl": "2026-12-30T23:16:03-03:00",
   "poceados": {
     "quini6": {
       "nombre": "Quini 6",
       "fuente": "Lotería de Santa Fe",
       "fuenteUrl": "https://www.loteriasantafe.gov.ar/quini-6-2/",
       "estadoFuente": "ok",
-      "pozoProximo": "$ 9.900.000.000",
+      "pozoProximo": "$ 11.700.000.000",
       "rango": [
         0,
         45
@@ -11355,6 +11355,33 @@
               "5228",
               "7252",
               "0828"
+            ]
+          },
+          "nocturna": {
+            "nombre": "Nocturna",
+            "hora": "21:00",
+            "sorteo": 0,
+            "extracto": [
+              "3559",
+              "2347",
+              "5872",
+              "6531",
+              "9152",
+              "5136",
+              "3064",
+              "4102",
+              "4194",
+              "4626",
+              "7478",
+              "6895",
+              "0488",
+              "9973",
+              "2984",
+              "7927",
+              "3690",
+              "8686",
+              "5973",
+              "7177"
             ]
           }
         }
