@@ -1,5 +1,5 @@
 {
-  "actualizadoEl": "2027-01-01T00:51:32-03:00",
+  "actualizadoEl": "2027-01-01T15:55:50-03:00",
   "fuentesConsultadas": 4,
   "destacadoEspecial": {
     "etiqueta": "Sorteo Especial Destacado",
@@ -10,6 +10,17 @@
     "juegoRelacionado": "quini6"
   },
   "articulos": [
+    {
+      "id": "n-cXVpbmllbGEgbm",
+      "titulo": "Quiniela Nacional: resultados en VIVO de hoy, viernes 01 de enero de 2027",
+      "resumen": "Novedad oficial publicada por Radio Mitre sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "quinielas",
+      "etiqueta": "Actualidad",
+      "destacada": false,
+      "fuente": "Radio Mitre",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNOVJseHh0ZS1BX1dHZHZ0Qm85M29ZRE9venZ4QW9MWWlsMGt0MDFIanB4TXR3WjJ3ckZVN0Nqa1IwQUlLZlZSZWI4ZDlLVVRYRmlSblJUYnBDX0hVa25kaHREMVFmb0tVTEFBSU9jNmY0NWVlTFZFa1hmUnZwdlBDS09FRnpBNnl4ZS1qZjFFeDhPTEpLcVU4ZllUYWt4RjhIWkc4ZjdkanVRQjRtclRGUw?oc=5",
+      "fecha": "2027-01-01T11:00:09.000Z"
+    },
     {
       "id": "n-dG9kbyB2YWNhbn",
       "titulo": "¡Todo vacante en el último Quini 6 del año! El próximo domingo sortea un pozo de $11.700 millones",
@@ -64,6 +75,17 @@
       "fuente": "Diario Río Negro",
       "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxONGEwNzVzSXVzVFhLWGFWQVFXdnFfOUxGend6X2hCN1JldHRqU3FBVDhRcUw2T0tYcjl0YU8yenlnZXBLNU93OWtYR180ZDhQMlJRQzl6VVlkTUJFUm91YXhnM1RmRnAwRTRsaTAtcXFXbDFRNm9wdjZ4NlBkakgwbTJKeTJSblZXNVhEWFZrUEVQYzdYR3FuZ2FnOTNucUxJMTZjcjBObG0xdw?oc=5",
       "fecha": "2026-12-31T14:59:25.000Z"
+    },
+    {
+      "id": "n-ZWwgdWx0aW1vIG",
+      "titulo": "El último Cronicazo del año, con los números para jugarle a la Quiniela antes del 2027 - Crónica - Firme junto al pueblo",
+      "resumen": "Novedad oficial publicada por Crónica sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "quinielas",
+      "etiqueta": "Actualidad",
+      "destacada": false,
+      "fuente": "Crónica",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNNUdmRUszckxjbDloVWx3MHBVTDBUTFNWV3NqdmttQWxmZ1FUZDhUVExEYVFPcy1LenlISU16OEtsaVE0SGJLNFAyUTM0T1lnbUpCRldoeHd6VHpsakhhb1hGbnB4elZHelhMdzJxRUxXcnFVZTZqUnRCUlBtSjB6ajFuUE11MU9nSU9nOFREbFZoVTJiSU03SnZPYWN5Z0RNWklxTFo5ZkUtaWluUTlFRVBScXJMaG1HeUR0dHU5ODllOHBIcERUcVhiNGltRXVZ?oc=5",
+      "fecha": "2026-12-31T14:33:00.000Z"
     },
     {
       "id": "n-cXVpbmkgNiBudW",
@@ -209,17 +231,6 @@
       "fecha": "2026-12-31T07:26:04.000Z"
     },
     {
-      "id": "n-bG90ZXJpYSBnb3",
-      "titulo": "Lotería. Gordo de Navidad de Córdoba: sortean 500 mil dólares y el premio mayor sale sí o sí",
-      "resumen": "Novedad oficial publicada por La Voz del Interior sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "especiales",
-      "etiqueta": "Sorteo Especial",
-      "destacada": true,
-      "fuente": "La Voz del Interior",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNeVJYN3R1OWFodkF6emxaMWxTX1lqaG1qLWtiZ2pQcmxJeWNCRWhXN1hjeFZHUE1SX0ZGbEhQVS1vSnduZ3hGbWNrcHlDZ194VVlSVEFxaU5EWVBmVXlPMjhud2xyY01hMFlrQU40ZEtFQmRNX2lPdndyVGpJNFBLTnJqZ2NnSFVMTUp0bDNTT0xGMnBxbDQyd3doUTdXbUI5UFdnbEVlbWd5WDIzMlpLZDgzTXQ0MWM?oc=5",
-      "fecha": "2026-12-31T03:37:29.000Z"
-    },
-    {
       "id": "n-cXVpbmkgNiBsb3",
       "titulo": "Quini 6: los resultados del sorteo 3.439 del miércoles 30 de diciembre de 2026",
       "resumen": "Novedad oficial publicada por C5N sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
@@ -262,17 +273,6 @@
       "fuente": "La Voz del Interior",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQdWgtUDgtNnFuWkR2LXE4RzBtcWMyYTdCMlBvaWtNR3ZLTXZ1R1p2MzR5bE9wZXRadE5wVmJpU05kTjhLUjQyUUl3ZGdBdml6Vl9kZkxmVnFWU2RZSDRwVWhfcUpMaVlJTVJ2YXNkb1JjdmdxVDZMWmhrc1J2S04zcGJKNThwN1pMSXF5LW5QREVTZElhWXpGckwyMHFsbHpWeEZ2Qkd6U0pIRW5vQ2FGeVRVa0FPSlRLQ1E?oc=5",
       "fecha": "2026-12-31T01:17:47.000Z"
-    },
-    {
-      "id": "n-c29ydGVhcm9uIG",
-      "titulo": "Sortearon el Gordo de Navidad en Córdoba: el número ganador",
-      "resumen": "Novedad oficial publicada por Canal C sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "especiales",
-      "etiqueta": "Sorteo Especial",
-      "destacada": true,
-      "fuente": "Canal C",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5TaG5MRUZCR2lqREV5RXFRWUlPTHFfNXdsdHZfQ0VQaFJGeS1fX0pTU21TT2I1NTNQcnNyRENRaEwyYmdjeFcyNVVrTXhwV1AtVVNLYXk3OGoybXdnWUU2bGRZd1otYlpfbzZYN0R1Vklmbmp3X3I3UzZDYw?oc=5",
-      "fecha": "2026-12-31T01:07:02.000Z"
     }
   ]
 }
