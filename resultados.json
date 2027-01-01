@@ -1,5 +1,5 @@
 {
-  "actualizadoEl": "2026-12-31T21:36:02-03:00",
+  "actualizadoEl": "2026-12-31T21:54:51-03:00",
   "poceados": {
     "quini6": {
       "nombre": "Quini 6",
@@ -4362,7 +4362,32 @@
               85,
               94
             ],
-            "premios": []
+            "premios": [
+              {
+                "aciertos": "8 aciertos",
+                "ganadores": "Vacante",
+                "pozo": "$ 469.986.664,89",
+                "premioIndividual": "Vacante"
+              },
+              {
+                "aciertos": "7 aciertos",
+                "ganadores": 2,
+                "pozo": "$ 2.000.000,00",
+                "premioIndividual": "$ 2.000.000,00"
+              },
+              {
+                "aciertos": "6 aciertos",
+                "ganadores": 84,
+                "pozo": "$ 50.000,00",
+                "premioIndividual": "$ 50.000,00"
+              },
+              {
+                "aciertos": "5 aciertos",
+                "ganadores": 980,
+                "pozo": "$ 5.000,00",
+                "premioIndividual": "$ 5.000,00"
+              }
+            ]
           },
           {
             "nombre": "Super Plus",
@@ -4388,7 +4413,14 @@
               92,
               96
             ],
-            "premios": []
+            "premios": [
+              {
+                "aciertos": "8 aciertos",
+                "ganadores": 6,
+                "pozo": "$ 2.200.215,00",
+                "premioIndividual": "$ 2.200.215,00"
+              }
+            ]
           },
           {
             "nombre": "Chance Plus",
@@ -4414,7 +4446,32 @@
               97,
               98
             ],
-            "premios": []
+            "premios": [
+              {
+                "aciertos": "8 aciertos",
+                "ganadores": "Vacante",
+                "pozo": "$ 55.593.162,00",
+                "premioIndividual": "Vacante"
+              },
+              {
+                "aciertos": "7 aciertos",
+                "ganadores": 2,
+                "pozo": "$ 700.000,00",
+                "premioIndividual": "$ 700.000,00"
+              },
+              {
+                "aciertos": "6 aciertos",
+                "ganadores": 70,
+                "pozo": "$ 30.000,00",
+                "premioIndividual": "$ 30.000,00"
+              },
+              {
+                "aciertos": "5 aciertos",
+                "ganadores": 791,
+                "pozo": "$ 5.000,00",
+                "premioIndividual": "$ 5.000,00"
+              }
+            ]
           }
         ]
       },
