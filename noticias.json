@@ -1,5 +1,5 @@
 {
-  "actualizadoEl": "2027-01-01T15:55:50-03:00",
+  "actualizadoEl": "2027-01-02T00:33:13-03:00",
   "fuentesConsultadas": 4,
   "destacadoEspecial": {
     "etiqueta": "Sorteo Especial Destacado",
@@ -10,6 +10,39 @@
     "juegoRelacionado": "quini6"
   },
   "articulos": [
+    {
+      "id": "n-dW5hIGZvcnR1bm",
+      "titulo": "Una fortuna para empezar el año: el primer Quini 6 de 2027 pondrá en juego $11.700 millones",
+      "resumen": "Novedad oficial publicada por Diario de Cuyo sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "quini6",
+      "etiqueta": "Actualidad",
+      "destacada": false,
+      "fuente": "Diario de Cuyo",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQYWdwdUVMeTRfQ0lDSDJPdTRWRTE0ZGpuS04tZGF3QlpEWWg2UnFLMU9LS1BsMlN6WXhKQTJFa2JpTVJEbF9ZOE9xRFBVU3RPa2RuWW1MTGVCTDR0MnNXNnBPdmM2RnJqZ0sweW9YMkxPbWN3QnduaE9CbVpkd1RJSlNaRzdrTkxjZVo5elB6SURnZU5LVHpvcVRxRUYydmNwbkVMLTQyZ1ZBX3RpbWx2Qi1LY1Vqcm8wUzlVWnhOQ2ExNUZQTkE?oc=5",
+      "fecha": "2027-01-01T20:57:17.000Z"
+    },
+    {
+      "id": "n-ZWwgcXVpbmkgNi",
+      "titulo": "El Quini 6 arrancará 2027 con un pozo de $11.700 millones: cuándo será el próximo sorteo",
+      "resumen": "Novedad oficial publicada por Elonce.com sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "quini6",
+      "etiqueta": "Actualidad",
+      "destacada": false,
+      "fuente": "Elonce.com",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPTVNVS1daMFF5dlREQ0VpczU4QzgxQWllOXpYN3I2MHFmYUZhamtyZy0zcnctRFJ4bEE5REtiVm5nSHJzZlQ1THpONGxFRHNjYXB2N0N4MFR2SWs3NTNIZG9vS0o2Rk14cEpEcDgzTnNtZldfNC1qc2M3ckhZcTk4MlJZWnNXbDc1dkRsYlp5bnA5NEJEQ1hUeTAwVWVLd0R4MTY2S2dGMS1wNDlaQnpYSXRCTGhuLUI3T1hxNGJjb9IBuAFBVV95cUxPMlRaRWdsN1FQY2NzNVlhSzB2MUFzb1VYNzVBVl9OejNmcWhBY3RvaEZHNHZjb2t0MEgteldtQ2FxXzFaUDItYjJ0cWlGSF9KLUoxdktwU1lFdER5clcxeGd6MzVOb3ZBV1VZLUhKSVZlWmhXWnA1ellHVkVCeXlFN3BFOWJXSzZITGkyZTBiOHI0LThvUHJlMGI4YXFYUERTaURaNUN5aDVPOHdCMkpIeW82Tzdkdkgz?oc=5",
+      "fecha": "2027-01-01T18:28:00.000Z"
+    },
+    {
+      "id": "n-dGVsZWtpbm8gc2",
+      "titulo": "Telekino sortea $1.700 millones y grandes premios este domingo 3 de enero",
+      "resumen": "Novedad oficial publicada por Info Blanco Sobre Negro sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "categoria": "telekino",
+      "etiqueta": "Actualidad",
+      "destacada": false,
+      "fuente": "Info Blanco Sobre Negro",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNYjlxYzdJcmN0T2piZUp1RFI4TlkzR0Fia3lLaTdTSElTWXNPcmdaSmxRTW56WmZnVEZBSzlmUnB2SmFRaHh3N2ZpTHktbGxoVkxtZHFzOVVDbE9BcktuOG02QnVWS1YxSzZtczk1MFNrcm0xN3BpSElndUp0Q1FmdjNQeVVWQzIxTS1rOXB6dDJXU3RiN3Q4TnJGVXVqbndTRVJnSXprNUV2OWs5MGRJRDQ1QUY1ZVZGdEJLQzhEUQ?oc=5",
+      "fecha": "2027-01-01T16:20:21.000Z"
+    },
     {
       "id": "n-cXVpbmllbGEgbm",
       "titulo": "Quiniela Nacional: resultados en VIVO de hoy, viernes 01 de enero de 2027",
@@ -231,48 +264,15 @@
       "fecha": "2026-12-31T07:26:04.000Z"
     },
     {
-      "id": "n-cXVpbmkgNiBsb3",
-      "titulo": "Quini 6: los resultados del sorteo 3.439 del miércoles 30 de diciembre de 2026",
-      "resumen": "Novedad oficial publicada por C5N sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
+      "id": "n-cXVpbmkgNiB0b2",
+      "titulo": "Quini 6: todos los resultados del sorteo del miércoles 30 de diciembre",
+      "resumen": "Novedad oficial publicada por Ambito sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
       "categoria": "quini6",
       "etiqueta": "Actualidad",
       "destacada": false,
-      "fuente": "C5N",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQcGV5dXAxbDhzVzJjcWN3UjBjcXhwYzlvdllJUzlOa0ZHaGNjXzhHVHpJTnFjNkRWaGJwUFgyWWo1NzJuTG9hdWNwUlFvSHQxX0xGbW44Q3dPZ2xtUG5felQ0LUN2TjM4MVZqOE9wYlg4b2N6NURVaEY4NmVaeTNwV2J5RGJNcWNsVTYzNUxOaFhWMzBTU3F1Q0RPeFBUeElXM09mcmp4RnBvNWfSAbABQVVfeXFMTzFLWWRlODctdkVlTzR4RnBxbE9GTjd6QXY0aWlHUFVvdFRhckI4VVJ1VjhfN2VJYmhWa3M3Vk4welE2dGJNdHNxRUQ2Yk41akwtaXFDaU5NNFZCX3V1VFlnamtMQXItUGNsTTF1ZHpIcXhDZUhhTG9WMFJ4Y3U3djZkbEo4LTl2eW1rcEFHbTh2SkdkUktSdHd0Q3liVWJqQ1Z0bHMtQjZreVpINDdOalI?oc=5",
-      "fecha": "2026-12-31T01:46:00.000Z"
-    },
-    {
-      "id": "n-cXVpbmllbGEgbm",
-      "titulo": "Quiniela Nacional: resultado del sorteo de la Nocturna de hoy, miércoles 30 de diciembre",
-      "resumen": "Novedad oficial publicada por Clarin.com sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "quinielas",
-      "etiqueta": "Actualidad",
-      "destacada": false,
-      "fuente": "Clarin.com",
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOQ3hOWUF6ZDA2dnJ3dDkydWlzVUN3LWVVaG1ybHg2djh5ZV82bGViV0pxVUN2VmtGNFQ4TG5iNl9rVmxGcm5ZMlh3X2JuM1dVV0FHYnI1Xzh4QzR0V05zNV9KREhKUTNsSUFsbGdoLUZKSzNlWm14Q2dlMFdVOGhoTHZURWhlOENKSDlZbWNsWGI2NUxKRmFINXNCcDI0OHViRHlpaEdQTGxUQ2picGN1M3ZjUndjOVNHSnA1RjhoZVp0b0lfRXpYMWcxYWHSAdIBQVVfeXFMTU41NmZaZy1COWw0QWl2b0llelhtc3RIX2RVQ09ZNXoxenN6UjRhbWMxNDJQdS1tT3hCNjdwbU0yUGdZSHNjUEl4d0hDVk00SnRZZzJuN0FaYmJWd1E0dlE2bGRTSG5ibGxRNUJvRm1GT25zNndka05CeE1FVmQtZlYyNXE3WmRYT1RfYUszeTd3LXl4MU92N0dXbVhZd0NLT1l2dFM1SnJMSy0tWTBGbDRDMkNXQXNZbnBZVG9zX3RnTEdPT2lkY28wZGtPeTFlVm9n?oc=5",
-      "fecha": "2026-12-31T01:29:00.000Z"
-    },
-    {
-      "id": "n-YSBjdWFudG8gYX",
-      "titulo": "A cuánto asciende el impresionante pozo acumulado para el primer sorteo del año de Quini 6",
-      "resumen": "Novedad oficial publicada por El Litoral sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "quini6",
-      "etiqueta": "Actualidad",
-      "destacada": false,
-      "fuente": "El Litoral",
-      "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxNeUYwWlFLUk5FTkVIcFl1djZwLW5kZGdkTjlKUzBUcFMxVVZqSVRhX293aG9pazNET2dYXzBEbENrLVJSUnRiYTVzTk5uRVVlTUdNMUF5QXQzYURvRnd2UDFEek16N3V5OTVXb0FabVVabWJUMEw4SFUxN2NfaFR1T3VEM0dmZU9qeEh1aEVCdWViUDdyMktSeDQzWjNFdWEwbEpfaHpDdnllckJCNnhtYjJ4VUY1WVNzY1Z6Q0EzUVlRNU9Zblc4dTVOdUV6enpab0JmUktLX0REOHJ1NnJTRjh2S2oyUTNabDhaNVJDa1dKQV8tZi1NeWJlSmZ3aFNrOUlvSDQ3YlBQSmZTT1h0cXVB?oc=5",
-      "fecha": "2026-12-31T01:26:54.000Z"
-    },
-    {
-      "id": "n-c2Ugc29ydGVvIG",
-      "titulo": "Se sorteó el Gordo de Navidad de Córdoba: cuál fue el número ganador y cuánto recibirán los afortunados",
-      "resumen": "Novedad oficial publicada por La Voz del Interior sobre sorteos, pozos acumulados y resultados de loterías en Argentina.",
-      "categoria": "especiales",
-      "etiqueta": "Sorteo Especial",
-      "destacada": true,
-      "fuente": "La Voz del Interior",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQdWgtUDgtNnFuWkR2LXE4RzBtcWMyYTdCMlBvaWtNR3ZLTXZ1R1p2MzR5bE9wZXRadE5wVmJpU05kTjhLUjQyUUl3ZGdBdml6Vl9kZkxmVnFWU2RZSDRwVWhfcUpMaVlJTVJ2YXNkb1JjdmdxVDZMWmhrc1J2S04zcGJKNThwN1pMSXF5LW5QREVTZElhWXpGckwyMHFsbHpWeEZ2Qkd6U0pIRW5vQ2FGeVRVa0FPSlRLQ1E?oc=5",
-      "fecha": "2026-12-31T01:17:47.000Z"
+      "fuente": "Ambito",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQTldkMGtlUEE5a2QtM1g3Z1ZwWWtQSTJLVFY2NDhUNFNQNDZiRFZFWHZJUjhtX0dEMVEtRFprWFkyX25xRDF1YVZfb1E1X3JlczN5ZHFGQUJ5d002ZFc5S0RjdUptYVlFNjhkS3U3S2FBY0xkcmthTXY5Xzd4cU9pQmk0ZjlIdXd0bmtnZ0lRbXVReV9jYi1wQ2JOWFFqLUc2dkxDOHNrV1dmR3d5UEVNYmxxMFVTd3RVSkHSAb8BQVVfeXFMUGtSQzdwMmlEczd6RnRxakl1blpmS3ZHM2lsRWpKeUxfVGctTXNmanB2bGd6TENadlhBWlJMbGpuYlozeDZyYjA2eFdPdEJFYlI5NjBLQl9ZenJ0YnlnMmJFdmoxWHNQTmd2UVNFUTJ5VnNlWWZKdnhJVGRaRDMwTnh2LUZ6dWRBZW1DM2psU3JUZndvOUhiZUJZOS10cVFxcV9mb2RCaVNuZ19XRHhudl92aXhCcmZVTHlXeGVpQmM?oc=5",
+      "fecha": "2026-12-31T01:49:00.000Z"
     }
   ]
 }
